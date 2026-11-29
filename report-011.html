@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="冷蔵庫の容量帯別に年間消費電力量を比較し、大容量モデルの電気代が安くなるという説を検証したレポート。">
+  <title>冷蔵庫は大きいほうが電気代が安くなるというのは本当か？｜白黒ラボ REPORT 011</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #111;
+      --paper: #fff;
+      --gray-900: #222;
+      --gray-700: #555;
+      --gray-500: #888;
+      --gray-300: #d5d5d5;
+      --gray-200: #e8e8e8;
+      --gray-100: #f4f4f4;
+      --lime: #E8FF47;
+      --content: 960px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP",
+        "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      line-height: 1.85;
+      letter-spacing: .025em;
+    }
+    a { color: inherit; }
+    .portal-bar {
+      display: block;
+      padding: 12px 20px;
+      background: #050505;
+      color: var(--lime);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-decoration: none;
+    }
+    .portal-bar span { max-width: var(--content); display: block; margin: auto; }
+    .portal-bar:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .wrap { width: min(var(--content), calc(100% - 44px)); margin: 0 auto; }
+    .hero { padding: 62px 0 44px; border-bottom: 1px solid var(--gray-300); }
+    .eyebrow {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 22px; font-size: .78rem; font-weight: 800; letter-spacing: .12em;
+    }
+    .report-no { background: var(--lime); padding: 4px 10px; }
+    .tag { border: 1px solid var(--ink); padding: 3px 10px; }
+    .date { color: var(--gray-700); font-weight: 600; }
+    h1 {
+      max-width: 850px; margin: 0; font-size: clamp(2rem, 5.2vw, 3.65rem);
+      line-height: 1.3; letter-spacing: -.045em; font-weight: 900;
+    }
+    .lead { max-width: 760px; margin: 24px 0 0; color: var(--gray-700); font-size: 1.08rem; }
+    main { padding: 42px 0 80px; }
+    section { margin: 0 0 62px; }
+    .section-head {
+      display: flex; align-items: baseline; gap: 14px;
+      border-bottom: 3px solid var(--ink); padding-bottom: 10px; margin-bottom: 22px;
+    }
+    .section-no { font-size: .78rem; font-weight: 900; color: var(--gray-500); letter-spacing: .12em; }
+    h2 { margin: 0; font-size: 1.45rem; line-height: 1.4; font-weight: 900; letter-spacing: -.02em; }
+    h3 { margin: 28px 0 10px; font-size: 1.08rem; font-weight: 850; }
+    p { margin: 0 0 14px; }
+    .finding {
+      padding: 26px 28px; background: var(--gray-100); border-left: 7px solid var(--lime);
+    }
+    .finding-label { margin-bottom: 8px; font-size: .75rem; font-weight: 900; letter-spacing: .12em; }
+    .finding strong { font-size: clamp(1.25rem, 3vw, 1.8rem); line-height: 1.5; }
+    .key-numbers {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px;
+    }
+    .number-card { padding: 18px; border: 1px solid var(--gray-300); background: #fff; }
+    .number-card .label { display: block; color: var(--gray-700); font-size: .78rem; font-weight: 700; }
+    .number-card .value { display: block; margin-top: 5px; font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 900; letter-spacing: -.04em; }
+    .number-card .unit { font-size: .78rem; font-weight: 700; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--gray-300); }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-variant-numeric: tabular-nums; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--gray-200); }
+    th { background: var(--gray-900); color: #fff; font-size: .82rem; font-weight: 800; }
+    td { background: #fff; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr.highlight td { background: #f8fbdc; font-weight: 850; }
+    td.num, th.num { text-align: right; }
+    .table-note, .small { color: var(--gray-700); font-size: .84rem; }
+    .formula {
+      margin: 18px 0 22px; padding: 20px 22px; background: var(--ink); color: #fff;
+      font-size: clamp(1rem, 2.7vw, 1.25rem); font-weight: 850; text-align: center;
+    }
+    .formula em { color: var(--lime); font-style: normal; }
+    .capacity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .capacity {
+      border: 1px solid var(--gray-300); padding: 18px; text-align: center;
+    }
+    .capacity .people { color: var(--gray-700); font-size: .82rem; }
+    .capacity .liters { font-size: 1.8rem; font-weight: 900; letter-spacing: -.04em; }
+    .capacity .liters small { font-size: .85rem; }
+    .insight-list { margin: 0; padding-left: 1.3em; }
+    .insight-list li { margin: 0 0 12px; padding-left: 4px; }
+    .caution {
+      padding: 22px 24px; border: 1px solid var(--gray-300); background: var(--gray-100);
+    }
+    .caution ul { margin: 10px 0 0; padding-left: 1.25em; }
+    .caution li { margin: 0 0 8px; }
+    .source-list { margin: 0; padding-left: 1.25em; }
+    .source-list li { margin-bottom: 8px; }
+    .source-list a { text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .method {
+      display: grid; grid-template-columns: 150px 1fr; border-top: 1px solid var(--gray-300);
+    }
+    .method dt, .method dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--gray-300); }
+    .method dt { font-weight: 850; }
+    .method dd { color: var(--gray-700); }
+    footer { background: #080808; color: #fff; padding: 34px 0 26px; }
+    .footer-inner { width: min(var(--content), calc(100% - 44px)); margin: 0 auto; }
+    .disclaimer { color: #d0d0d0; font-size: .8rem; line-height: 1.9; }
+    .copyright { margin-top: 22px; padding-top: 16px; border-top: 1px solid #444; color: #aaa; font-size: .78rem; }
+    @media (max-width: 640px) {
+      .wrap, .footer-inner { width: min(100% - 32px, var(--content)); }
+      .hero { padding: 42px 0 32px; }
+      main { padding: 32px 0 56px; }
+      section { margin-bottom: 48px; }
+      .key-numbers { grid-template-columns: 1fr; }
+      .number-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .number-card .value { margin: 0; }
+      .capacity-grid { grid-template-columns: 1fr; }
+      .capacity { display: flex; justify-content: space-between; align-items: center; text-align: left; }
+      .method { grid-template-columns: 1fr; }
+      .method dt { padding-bottom: 2px; border-bottom: 0; }
+      .method dd { padding-top: 0; }
+      .finding { padding: 22px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="portal-bar" href="https://ai-kenkyubu.github.io/portal/">
+    <span>AI研究部 PORTAL　↗</span>
+  </a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">
+        <span class="report-no">REPORT 011</span>
+        <span class="tag">買い物・スペック</span>
+        <time class="date" datetime="2026-11-29">2026.11.29</time>
+      </div>
+      <h1>冷蔵庫は大きいほうが電気代が安くなるというのは本当か？</h1>
+      <p class="lead">容量帯ごとの年間消費電力量を集計し、冷蔵庫は大型になるほど電気代が安くなるのかを確認する。容量だけでなく、機種差や本体価格との関係も含めて整理した。</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="conclusion">
+      <div class="section-head">
+        <span class="section-no">01 / RESULT</span>
+        <h2 id="conclusion">検証結果</h2>
+      </div>
+      <div class="finding">
+        <div class="finding-label">CONCLUSION</div>
+        <strong>450〜549L帯の年間消費電力量が最も低い。</strong>
+        <p style="margin:10px 0 0">省エネ型製品情報サイト登録3,874機種の集計では、450〜549L帯の中央値は265kWh。350〜449L帯の332kWhと比べ、年間約2,100円の差となった。</p>
+      </div>
+      <div class="key-numbers">
+        <div class="number-card">
+          <span class="label">最小の中央値</span>
+          <span class="value">265 <span class="unit">kWh/年</span></span>
+        </div>
+        <div class="number-card">
+          <span class="label">電気代の目安</span>
+          <span class="value">約8,200 <span class="unit">円/年</span></span>
+        </div>
+        <div class="number-card">
+          <span class="label">350〜449L帯との差</span>
+          <span class="value">約2,100 <span class="unit">円/年</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="comparison">
+      <div class="section-head">
+        <span class="section-no">02 / DATA</span>
+        <h2 id="comparison">容量帯別の年間消費電力量</h2>
+      </div>
+      <p>容量帯ごとの年間消費電力量の中央値と、電気料金目安単価31円/kWhで換算した年間電気代を比較した。金額は概算で、1円未満を丸めている。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">定格内容積</th>
+              <th scope="col" class="num">年間消費電力量</th>
+              <th scope="col" class="num">年間電気代の目安</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>250〜349L</td><td class="num">329kWh</td><td class="num">約10,200円</td></tr>
+            <tr><td>350〜449L</td><td class="num">332kWh</td><td class="num">約10,300円</td></tr>
+            <tr class="highlight"><td>450〜549L</td><td class="num">265kWh</td><td class="num">約8,200円</td></tr>
+            <tr><td>550〜649L</td><td class="num">275kWh</td><td class="num">約8,500円</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">※各容量帯の値は登録機種の年間消費電力量の中央値。電気代は年間消費電力量 × 31円/kWhで試算。</p>
+    </section>
+
+    <section aria-labelledby="capacity">
+      <div class="section-head">
+        <span class="section-no">03 / GUIDE</span>
+        <h2 id="capacity">人数から見た容量の目安</h2>
+      </div>
+      <p>容量の目安は、世帯人数に常備品と予備スペースを加える次の計算式で示される。</p>
+      <div class="formula"><em>70L × 人数</em> ＋ 常備品100L ＋ 予備70L</div>
+      <div class="capacity-grid">
+        <div class="capacity"><span class="people">2人世帯</span><span class="liters">310<small>L</small></span></div>
+        <div class="capacity"><span class="people">3人世帯</span><span class="liters">380<small>L</small></span></div>
+        <div class="capacity"><span class="people">4人世帯</span><span class="liters">450<small>L</small></span></div>
+      </div>
+      <p class="small" style="margin-top:12px">※あくまで容量を考える際の目安。食材の購入頻度、まとめ買いの量、冷凍食品の利用状況などで必要な容量は変わる。</p>
+    </section>
+
+    <section aria-labelledby="conditions">
+      <div class="section-head">
+        <span class="section-no">04 / ANALYSIS</span>
+        <h2 id="conditions">結果の読み方と条件差</h2>
+      </div>
+      <ul class="insight-list">
+        <li><strong>同じ容量帯でも機種差が大きい。</strong><br>容量帯の中央値は全機種に共通する性能値ではない。製品ごとの省エネ性能、構造、機能などによって年間消費電力量は異なる。</li>
+        <li><strong>550L以上では中央値がやや上がる。</strong><br>今回の集計では450〜549L帯が最小で、550〜649L帯は275kWh/年。容量が大きくなるほど電力量が一方向に下がるわけではない。</li>
+        <li><strong>本体価格差と電気代差は別々に見る必要がある。</strong><br>350〜449L帯と450〜549L帯の年間電気代差は約2,100円。差が10年間続くと単純計算で約21,000円となるが、本体価格の差や使用年数、実際の電力使用量によって総費用の関係は変わる。</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cautions">
+      <div class="section-head">
+        <span class="section-no">05 / NOTES</span>
+        <h2 id="cautions">試算上の注意点</h2>
+      </div>
+      <div class="caution">
+        <ul>
+          <li>年間消費電力量はJIS C 9801-3:2015に基づく測定値。設置環境、周囲温度、扉の開閉頻度、食品の量や設定などにより、実際の消費電力量は変わる。</li>
+          <li>資源エネルギー庁には、冷蔵庫に食品を詰め込みすぎないことで年間43.84kWhの省エネになるという試算がある。これは使い方による差の一例であり、すべての家庭で同じ削減量になることを示すものではない。</li>
+          <li>電気代は31円/kWhで換算した目安。契約プランや地域、燃料費調整額などにより実際の請求額とは異なる。</li>
+          <li>10年間の差額は年間差額を単純に10倍した参考値であり、電気料金や使用条件の変化は織り込んでいない。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="sources">
+      <div class="section-head">
+        <span class="section-no">06 / SOURCE</span>
+        <h2 id="sources">前提と出典</h2>
+      </div>
+      <dl class="method">
+        <dt>集計対象</dt>
+        <dd>資源エネルギー庁「省エネ型製品情報サイト」登録3,874機種</dd>
+        <dt>比較指標</dt>
+        <dd>容量帯別・年間消費電力量の中央値</dd>
+        <dt>電気料金単価</dt>
+        <dd>31円/kWh（電気料金目安単価）</dd>
+        <dt>測定基準</dt>
+        <dd>JIS C 9801-3:2015</dd>
+      </dl>
+      <ul class="source-list" style="margin-top:18px">
+        <li>資源エネルギー庁「省エネ型製品情報サイト」<br><a href="https://seihinjyoho.go.jp/" target="_blank" rel="noopener noreferrer">https://seihinjyoho.go.jp/</a></li>
+        <li>資源エネルギー庁「無理のない省エネ節約」—冷蔵庫の使い方に関する省エネ情報<br><a href="https://www.enecho.meti.go.jp/category/saving_and_new/saving/" target="_blank" rel="noopener noreferrer">https://www.enecho.meti.go.jp/category/saving_and_new/saving/</a></li>
+        <li>電気料金目安単価：31円/kWh</li>
+      </ul>
+      <p class="small" style="margin-top:16px">※本レポートは提示された集計値・前提条件をもとに構成したモデルケースの比較であり、個々の製品の性能や購入後の電気代を保証するものではない。</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+      <p class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</p>
+    </div>
+  </footer>
+</body>
+</html>
