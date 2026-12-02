@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="格安SIMと大手キャリアの料金差と通信速度を比較。月10GB利用を想定し、年間の料金差や昼の通信速度まで数字で検証します。">
+<meta property="og:title" content="格安SIMと大手キャリア、実際の料金差と通信速度はどこまで違うのか？｜AI研究部 白黒ラボ">
+<meta property="og:description" content="月10GB利用の試算では、ドコモeximoからIIJmio 10GBへの切り替えで月6,465円・年間77,580円の料金差。昼12時台の実測速度はIIJmio 16.93Mbps、ahamo 88.92Mbpsでした。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.github.io/shirokuro-lab/report-015.html">
+<meta property="og:image" content="https://ai-kenkyubu.github.io/shirokuro-lab/header.webp">
+<meta name="twitter:card" content="summary_large_image">
+<title>格安SIMと大手キャリア、実際の料金差と通信速度はどこまで違うのか？｜白黒ラボ REPORT 015</title>
+<style>
+:root{--bg:#f7f7f5;--white:#ffffff;--black:#171717;--gray:#666666;--lime:#E8FF47;--border:#deded9;--max-width:900px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);color:var(--lime);padding:10px 20px;font-size:13px;font-weight:800;letter-spacing:.04em}
+.portal-bar a{color:var(--lime);text-decoration:none;display:inline-block}
+.site-header{background:var(--white);border-bottom:1px solid var(--border)}
+.header-inner{max-width:var(--max-width);margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:900;letter-spacing:-.04em;text-decoration:none}
+.logo span{display:block;font-size:10px;font-weight:600;color:var(--gray);letter-spacing:.08em}
+.header-label{font-size:11px;font-weight:800;color:var(--gray);letter-spacing:.12em}
+main{max-width:var(--max-width);margin:0 auto;padding:48px 24px 90px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.report-number{background:var(--black);color:var(--lime);padding:5px 10px}
+.meta-item{color:var(--gray)}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.35;letter-spacing:-.045em;font-weight:900;margin:0 0 28px}
+.lead{font-size:16px;color:#444;margin-bottom:35px;line-height:1.9}
+.conclusion{background:var(--black);color:var(--white);padding:30px;margin:0 0 55px}
+.conclusion::before{content:"CONCLUSION";display:inline-block;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.16em;margin-bottom:12px}
+.conclusion h2{font-size:21px;line-height:1.5;margin:0 0 16px;font-weight:900}
+.conclusion p{margin:0;color:#e7e7e7;font-size:14px}
+.conclusion-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.stat{border-top:1px solid #555;padding-top:14px}
+.stat-label{color:#aaa;font-size:11px;display:block;margin-bottom:5px}
+.stat-value{font-size:clamp(22px,4vw,30px);font-weight:900;line-height:1.3;color:var(--lime);letter-spacing:-.03em}
+.stat-unit{font-size:12px;color:#ddd;margin-left:3px}
+section{margin-bottom:58px}
+.section-heading{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--black);padding-bottom:12px;margin-bottom:24px}
+.section-heading .number{font-size:13px;font-weight:900;background:var(--lime);padding:3px 8px}
+.section-heading h2{font-size:23px;font-weight:900;line-height:1.4;margin:0;letter-spacing:-.03em}
+h3{font-size:18px;font-weight:900;margin:30px 0 12px}
+p{margin:0 0 16px}
+.table-wrap{width:100%;overflow-x:auto;margin:20px 0 12px;border:1px solid var(--border);background:var(--white)}
+table{border-collapse:collapse;width:100%;min-width:590px;font-size:13px;line-height:1.6}
+th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
+th{background:var(--black);color:var(--white);font-weight:800;white-space:nowrap}
+td{background:var(--white)}
+tbody tr:last-child td{border-bottom:none}
+td.price{text-align:right;font-weight:900;white-space:nowrap}
+td.provider{font-weight:800;white-space:nowrap}
+.highlight-row td{background:#f4f7df}
+.small-note{font-size:12px;color:var(--gray);margin-top:8px}
+.key-box{background:var(--white);border:1px solid var(--border);border-left:5px solid var(--lime);padding:20px 22px;margin:24px 0}
+.key-box p:last-child{margin-bottom:0}
+.calculation{background:#ededeb;padding:22px;margin:20px 0}
+.calculation-title{font-size:12px;font-weight:900;letter-spacing:.1em;margin-bottom:12px}
+.calc-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #d3d3cf;font-size:14px}
+.calc-row:last-child{border-bottom:none}
+.calc-result{margin-top:12px;padding-top:14px;border-top:2px solid var(--black);font-weight:900;font-size:17px}
+.calc-result span:last-child{font-size:23px}
+.speed-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.speed-card{background:var(--white);border:1px solid var(--border);padding:18px 14px;text-align:center}
+.speed-card .label{font-size:11px;color:var(--gray);font-weight:800;display:block;margin-bottom:8px}
+.speed-card .value{font-size:25px;font-weight:900;letter-spacing:-.04em;line-height:1.3}
+.speed-card .unit{font-size:11px;color:var(--gray)}
+.speed-card.emphasis{background:var(--black);color:var(--white)}
+.speed-card.emphasis .label,.speed-card.emphasis .unit{color:#ccc}
+.speed-card.emphasis .value{color:var(--lime)}
+.bar-chart{background:var(--white);border:1px solid var(--border);padding:24px;margin:20px 0}
+.chart-title{font-size:14px;font-weight:900;margin-bottom:20px}
+.bar-row{margin-bottom:20px}
+.bar-row:last-child{margin-bottom:0}
+.bar-info{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;margin-bottom:7px}
+.bar-track{width:100%;height:15px;background:#e8e8e5}
+.bar{height:100%;background:var(--black)}
+.bar.lime{background:#b5c72b}
+.bar.gray{background:#999}
+.chart-footnote{font-size:11px;color:var(--gray);margin-top:16px}
+.zone-list{display:grid;gap:12px;margin-top:22px}
+.zone{display:grid;grid-template-columns:110px 1fr;background:var(--white);border:1px solid var(--border)}
+.zone-label{background:var(--black);color:var(--white);display:flex;justify-content:center;align-items:center;padding:15px 10px;font-weight:900;font-size:13px;text-align:center}
+.zone-content{padding:16px 18px}
+.zone-content strong{font-size:15px;font-weight:900}
+.zone-content p{font-size:13px;color:#555;margin:5px 0 0}
+.note-box{background:#ececea;padding:22px;margin-top:24px}
+.note-box h3{margin:0 0 12px;font-size:16px}
+.note-box ul{margin:0;padding-left:20px}
+.note-box li{font-size:13px;margin-bottom:8px}
+.source-box{border:1px solid var(--border);background:var(--white);padding:22px;font-size:12px;color:#555}
+.source-box h3{font-size:15px;color:var(--black);margin:0 0 12px}
+.source-box ul{padding-left:18px;margin:0}
+.source-box li{margin-bottom:7px}
+.final-verdict{background:var(--lime);padding:25px;margin-top:30px}
+.final-verdict .label{font-size:11px;font-weight:900;letter-spacing:.12em}
+.final-verdict p{font-size:19px;line-height:1.6;font-weight:900;margin:8px 0 0}
+footer{background:var(--black);color:#ccc;padding:35px 24px}
+.footer-inner{max-width:var(--max-width);margin:0 auto}
+.footer-logo{color:var(--white);font-size:18px;font-weight:900;margin-bottom:15px}
+.footer-disclaimer{font-size:11px;line-height:1.8;color:#aaa;padding-bottom:20px;border-bottom:1px solid #444}
+.copyright{font-size:11px;color:#888;margin-top:18px}
+@media (max-width:600px){body{font-size:14px}main{padding:32px 18px 65px}h1{font-size:29px}.conclusion{padding:23px 19px}.speed-cards{grid-template-columns:1fr}.zone{grid-template-columns:85px 1fr}}
+</style>
+</head>
+<body>
+
+<div class="portal-bar">
+  <a href="https://ai-kenkyubu.github.io/portal/">← AI研究部 ポータルへ</a>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a>
+    <div class="header-label">AI研究部 HP実験室</div>
+  </div>
+</header>
+
+<main>
+
+  <div class="report-meta">
+    <span class="report-number">REPORT 015</span>
+    <span class="meta-item">お金・節約</span>
+    <span class="meta-item">2026.12.02</span>
+  </div>
+
+  <h1>格安SIMと大手キャリア、実際の料金差と通信速度はどこまで違うのか？</h1>
+
+  <p class="lead">
+    スマホ代を安くするなら格安SIMが有利。でも、安さと引き換えに通信速度が大きく落ちるのでは？
+    今回は大手キャリアと格安SIMの月額料金を比較し、実測データから通信速度の違いも検証しました。
+    年間でいくら差が出るのか、そして昼の速度はどうなるのか。数字で確認します。
+  </p>
+
+  <div class="conclusion">
+    <h2>月10GBなら、年間約7.8万円の差。<br>ただし昼の通信速度には注意。</h2>
+    <p>
+      ドコモeximo（割引前）からIIJmioギガプラン10GBへ切り替えた場合、月額料金は7,865円から1,400円に。
+      料金差は月6,465円、年間では77,580円になりました。
+      一方、通信速度は全体平均だけでなく、昼休みの時間帯にも注目する必要があるという結果でした。
+    </p>
+    <div class="conclusion-stats">
+      <div class="stat">
+        <span class="stat-label">年間の料金差</span>
+        <span class="stat-value">77,580<span class="stat-unit">円</span></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">月額の料金差</span>
+        <span class="stat-value">6,465<span class="stat-unit">円</span></span>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-heading"><span class="number">01</span><h2>まずは月額料金を比較する</h2></div>
+    <p>今回は大手キャリアのドコモと、格安SIMのIIJmio・mineoを中心に比較しました。データ容量ごとの料金を見ると、同じような容量でもサービスによって価格に大きな違いがありました。</p>
+    <h3>大手キャリア・オンライン専用プラン</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>サービス</th><th>データ容量</th><th>月額料金（税込）</th><th>備考</th></tr></thead>
+      <tbody>
+        <tr><td class="provider">ドコモ eximo</td><td>3GB超〜無制限</td><td class="price">7,865円</td><td>割引前（2026年12月利用分から）</td></tr>
+        <tr><td class="provider">ドコモ irumo</td><td>3GB</td><td class="price">2,497円</td><td>小容量プラン（割引前）</td></tr>
+        <tr><td class="provider">ahamo</td><td>30GB</td><td class="price">2,970円</td><td>5分通話定額込み</td></tr>
+      </tbody>
+    </table></div>
+    <h3>格安SIM</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>サービス</th><th>データ容量</th><th>月額料金（税込）</th></tr></thead>
+      <tbody>
+        <tr><td class="provider">IIJmio</td><td>5GB</td><td class="price">950円</td></tr>
+        <tr><td class="provider">IIJmio</td><td>10GB</td><td class="price">1,400円</td></tr>
+        <tr><td class="provider">IIJmio</td><td>15GB</td><td class="price">1,600円</td></tr>
+        <tr><td class="provider">IIJmio</td><td>25GB</td><td class="price">2,000円</td></tr>
+        <tr><td class="provider">mineo マイピタ</td><td>15GB</td><td class="price">1,958円</td></tr>
+        <tr><td class="provider">mineo マイピタ</td><td>30GB</td><td class="price">2,178円</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small-note">※すべて税込・割引前の基本料金。通話定額などのオプション料金は含みません。</p>
+    <div class="key-box">
+      <strong>料金だけで見ると、格安SIMの方が低い水準でした。</strong>
+      <p>IIJmioなら10GBで月1,400円。25GBでも月2,000円に収まります。大手キャリアの無制限プランと比較すると、データ容量に対する料金の差はかなり大きい結果でした。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">02</span><h2>月10GB利用なら年間いくら変わる？</h2></div>
+    <p>具体的な差額を計算するため、月10GB程度を利用するケースをモデルにしました。比較対象はドコモeximoとIIJmioギガプラン10GBです。</p>
+    <div class="calculation">
+      <div class="calculation-title">MONTHLY COST COMPARISON</div>
+      <div class="calc-row"><span>ドコモ eximo</span><strong>7,865円</strong></div>
+      <div class="calc-row"><span>IIJmio 10GB</span><strong>1,400円</strong></div>
+      <div class="calc-row"><span>月額の差額</span><strong>6,465円</strong></div>
+      <div class="calc-row calc-result"><span>年間の差額</span><span>77,580円</span></div>
+    </div>
+    <h3>年間で見ると、約7.8万円の差</h3>
+    <div class="bar-chart">
+      <div class="chart-title">年間通信料金の比較</div>
+      <div class="bar-row"><div class="bar-info"><span>ドコモ eximo</span><span>94,380円</span></div><div class="bar-track"><div class="bar" style="width:100%"></div></div></div>
+      <div class="bar-row"><div class="bar-info"><span>IIJmio 10GB</span><span>16,800円</span></div><div class="bar-track"><div class="bar lime" style="width:17.8%"></div></div></div>
+      <div class="bar-row"><div class="bar-info"><span>年間の差額</span><span>77,580円</span></div><div class="bar-track"><div class="bar gray" style="width:82.2%"></div></div></div>
+      <p class="chart-footnote">※月額料金×12か月で算出。通話料・オプション・初期費用などは含みません。</p>
+    </div>
+    <div class="key-box">
+      <strong>ただし、これは割引前の料金で比較したモデルケースです。</strong>
+      <p>ドコモの家族割引や光回線とのセット割引などが適用される場合、実際の支払額は下がります。現在の契約内容によって結果は変わります。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">03</span><h2>通信速度はどこまで違う？</h2></div>
+    <p>料金だけなら格安SIMが低い水準ですが、気になるのは通信速度です。特に昼休みなど、多くの人がスマホを使う時間帯は速度が落ちることがあります。</p>
+    <h3>全体平均の通信速度</h3>
+    <div class="speed-cards">
+      <div class="speed-card"><span class="label">大手キャリア平均</span><span class="value">132.0</span><span class="unit">Mbps</span></div>
+      <div class="speed-card"><span class="label">格安SIM平均</span><span class="value">83.5</span><span class="unit">Mbps</span></div>
+      <div class="speed-card emphasis"><span class="label">平均速度の差</span><span class="value">48.5</span><span class="unit">Mbps</span></div>
+    </div>
+    <div class="bar-chart">
+      <div class="chart-title">全体平均ダウンロード速度</div>
+      <div class="bar-row"><div class="bar-info"><span>大手キャリア</span><span>132.0Mbps</span></div><div class="bar-track"><div class="bar" style="width:100%"></div></div></div>
+      <div class="bar-row"><div class="bar-info"><span>格安SIM</span><span>83.5Mbps</span></div><div class="bar-track"><div class="bar lime" style="width:63.3%"></div></div></div>
+      <p class="chart-footnote">※みんなのネット回線速度の集計値。2026年11月14日時点。</p>
+    </div>
+    <p>全体平均では、大手キャリアが132.0Mbps、格安SIMが83.5Mbpsでした。数字上は大手キャリアが上回っています。ただし、格安SIMの83.5Mbpsも平均値としては、一般的なWeb閲覧や動画視聴で使う分には不足のない水準でした。</p>
+    <h3>差が開くのは昼12時台</h3>
+    <p>格安SIMで特に差が出たのが、昼休みの時間帯でした。利用者が集中することで、通信速度が低下する結果が出ています。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>サービス</th><th>昼12時台の速度</th><th>特徴</th></tr></thead>
+      <tbody>
+        <tr><td class="provider">IIJmio</td><td class="price">16.93Mbps</td><td>混雑時に低下</td></tr>
+        <tr><td class="provider">mineo</td><td class="price">20.91Mbps</td><td>混雑時に低下</td></tr>
+        <tr class="highlight-row"><td class="provider">ahamo</td><td class="price">88.92Mbps</td><td>昼でも比較的安定</td></tr>
+      </tbody>
+    </table></div>
+    <div class="bar-chart">
+      <div class="chart-title">昼12時台のダウンロード速度比較</div>
+      <div class="bar-row"><div class="bar-info"><span>IIJmio</span><span>16.93Mbps</span></div><div class="bar-track"><div class="bar gray" style="width:19.1%"></div></div></div>
+      <div class="bar-row"><div class="bar-info"><span>mineo</span><span>20.91Mbps</span></div><div class="bar-track"><div class="bar gray" style="width:23.5%"></div></div></div>
+      <div class="bar-row"><div class="bar-info"><span>ahamo</span><span>88.92Mbps</span></div><div class="bar-track"><div class="bar lime" style="width:100%"></div></div></div>
+      <p class="chart-footnote">※2026年11月14日時点の集計値。各サービスの昼12時台の測定結果。</p>
+    </div>
+    <p>IIJmioは16.93Mbps、mineoは20.91Mbpsまで低下している一方、ahamoは88.92Mbpsを維持していました。料金の安さだけでなく、どの時間帯にスマホをよく使うかも判断材料になるという結果でした。</p>
+    <div class="key-box">
+      <strong>昼休みにスマホを多用する場合は、この低下が体感に影響するかもしれません。</strong>
+      <p>動画視聴や大容量ファイルのダウンロードなどを昼に行う場合、通信速度の低下が気になる可能性があります。料金と昼の速度の両方を比べると、ahamoのような中間の選択肢も比較対象に入る結果でした。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">04</span><h2>利用条件によって、結果は変わる</h2></div>
+    <p>月間データ使用量や、スマホを使う時間帯によって、料金と速度のバランスは変わります。</p>
+    <div class="zone-list">
+      <div class="zone"><div class="zone-label">3GB以内</div><div class="zone-content"><strong>小容量プランの水準</strong><p>irumo 3GBは2,497円、IIJmio 5GBは950円。使用量が少ない場合は、無制限プランとの料金差がそのまま残ります。</p></div></div>
+      <div class="zone"><div class="zone-label">10〜25GB</div><div class="zone-content"><strong>格安SIMとの料金差が大きい帯域</strong><p>IIJmioなら10GBで1,400円、25GBでも2,000円。eximoは3GB超で7,865円となるため、割引前の料金差が大きくなります。</p></div></div>
+      <div class="zone"><div class="zone-label">速度重視</div><div class="zone-content"><strong>ahamoという中間の結果</strong><p>30GBで2,970円、5分通話定額込み。昼12時台の速度も88.92Mbpsという結果で、料金と通信速度のバランスを取りたいケースに向いているかもしれません。</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">05</span><h2>確認したい注意点</h2></div>
+    <div class="note-box">
+      <h3>今回の比較で見落としたくないポイント</h3>
+      <ul>
+        <li><strong>大手キャリアの割引適用：</strong>今回の大手キャリア料金は割引適用前です。家族割引や光回線とのセット割引などの条件を満たせば、実際の支払額は下がります。</li>
+        <li><strong>通話料金：</strong>IIJmio・mineoの基本料金には通話定額が含まれません。通話が多い場合は、通話料やオプション料金も加えて比較する必要があります。</li>
+        <li><strong>通信速度の変動：</strong>実測速度は場所・時間帯・利用環境によって変動します。今回の数値がすべての利用環境に当てはまるわけではありません。</li>
+        <li><strong>付帯サービス：</strong>大手キャリアには店頭サポートやキャリアメールなどの付帯サービスがあり、料金だけで単純比較はできません。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">06</span><h2>今回の検証結果</h2></div>
+    <p>今回の比較では、料金面では格安SIMが低い水準という結果になりました。月10GB利用のモデルケースでは、ドコモeximoからIIJmioへ変更することで、年間77,580円の差が生まれます。</p>
+    <p>ただし、通信速度は料金ほど単純ではありませんでした。全体平均では大手キャリアが上回り、特に昼12時台ではIIJmioやmineoの速度低下が確認できました。一方、ahamoは昼の速度を比較的維持しており、料金と速度の中間に位置する結果でした。</p>
+    <div class="final-verdict">
+      <div class="label">FINAL JUDGMENT</div>
+      <p>月10GB程度なら、料金差は年間約7.8万円。ただし、昼の通信速度をどこまで許容できるかが判断の分かれ目になるという結果でした。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">07</span><h2>前提条件・出典</h2></div>
+    <div class="source-box">
+      <h3>検証条件</h3>
+      <ul>
+        <li>レポート番号：REPORT 015</li>
+        <li>調査領域：お金・節約</li>
+        <li>調査日：2026年12月2日</li>
+        <li>料金はすべて税込・割引前の基本料金。</li>
+        <li>月10GB利用の試算は、ドコモeximo 7,865円とIIJmio 10GB 1,400円の比較。</li>
+        <li>年間料金差は月額料金の差額に12か月を掛けて算出。</li>
+        <li>eximoは2026年12月利用分からの改定後価格。</li>
+        <li>通話料・オプション料金・初期費用などは含みません。</li>
+      </ul>
+      <h3>主な出典</h3>
+      <ul>
+        <li>NTTドコモ公式サイト：料金プラン・料金表（2026年12月時点）</li>
+        <li>ahamo公式サイト：料金プラン（2026年12月時点）</li>
+        <li>IIJmio公式サイト：ギガプラン料金表（2026年12月時点）</li>
+        <li>mineo公式サイト：マイピタ料金表（2026年12月時点）</li>
+        <li>みんなのネット回線速度：通信速度集計データ（2026年11月14日時点）</li>
+      </ul>
+      <p class="small-note">※料金・通信速度は調査時点の情報です。サービス内容や料金体系は変更される場合があります。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">AI研究部 白黒ラボ</div>
+    <div class="footer-disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</div>
+    <div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div>
+  </div>
+</footer>
+
+</body>
+</html>
