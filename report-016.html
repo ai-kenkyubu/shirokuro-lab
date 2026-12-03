@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="日用品の大容量まとめ買いパックと1個買いを単価で比較。調べた3組すべてで4個セットが1個買いより高いという結果を、数字で検証します。">
+<meta property="og:title" content="大容量のまとめ買いパックは本当に安いのか？ 日用品3組で単価を比べてみた｜AI研究部 白黒ラボ">
+<meta property="og:description" content="1個買いと4個セットを比べた3組すべてで、セットの方が高い結果でした。最大の差は1個あたり145円、4個で580円でした（2026年11月30日時点の価格）。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.github.io/shirokuro-lab/report-016.html">
+<meta property="og:image" content="https://ai-kenkyubu.github.io/shirokuro-lab/header.webp">
+<meta name="twitter:card" content="summary_large_image">
+<title>大容量のまとめ買いパックは本当に安いのか？ 日用品3組で単価を比べてみた｜白黒ラボ REPORT 016</title>
+<style>
+:root{--bg:#f7f7f5;--white:#ffffff;--black:#171717;--gray:#666666;--lime:#E8FF47;--border:#deded9;--max-width:900px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);color:var(--lime);padding:10px 20px;font-size:13px;font-weight:800;letter-spacing:.04em}
+.portal-bar a{color:var(--lime);text-decoration:none;display:inline-block}
+.site-header{background:var(--white);border-bottom:1px solid var(--border)}
+.header-inner{max-width:var(--max-width);margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:900;letter-spacing:-.04em;text-decoration:none}
+.logo span{display:block;font-size:10px;font-weight:600;color:var(--gray);letter-spacing:.08em}
+.header-label{font-size:11px;font-weight:800;color:var(--gray);letter-spacing:.12em}
+main{max-width:var(--max-width);margin:0 auto;padding:48px 24px 90px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.report-number{background:var(--black);color:var(--lime);padding:5px 10px}
+.meta-item{color:var(--gray)}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.35;letter-spacing:-.045em;font-weight:900;margin:0 0 28px}
+.lead{font-size:16px;color:#444;margin-bottom:35px;line-height:1.9}
+.conclusion{background:var(--black);color:var(--white);padding:30px;margin:0 0 55px}
+.conclusion::before{content:"CONCLUSION";display:inline-block;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.16em;margin-bottom:12px}
+.conclusion h2{font-size:21px;line-height:1.5;margin:0 0 16px;font-weight:900}
+.conclusion p{margin:0;color:#e7e7e7;font-size:14px}
+.conclusion-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.stat{border-top:1px solid #555;padding-top:14px}
+.stat-label{color:#aaa;font-size:11px;display:block;margin-bottom:5px}
+.stat-value{font-size:clamp(22px,4vw,30px);font-weight:900;line-height:1.3;color:var(--lime);letter-spacing:-.03em}
+.stat-unit{font-size:12px;color:#ddd;margin-left:3px}
+section{margin-bottom:58px}
+.section-heading{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--black);padding-bottom:12px;margin-bottom:24px}
+.section-heading .number{font-size:13px;font-weight:900;background:var(--lime);padding:3px 8px}
+.section-heading h2{font-size:23px;font-weight:900;line-height:1.4;margin:0;letter-spacing:-.03em}
+h3{font-size:18px;font-weight:900;margin:30px 0 12px}
+p{margin:0 0 16px}
+.table-wrap{width:100%;overflow-x:auto;margin:20px 0 12px;border:1px solid var(--border);background:var(--white)}
+table{border-collapse:collapse;width:100%;min-width:590px;font-size:13px;line-height:1.6}
+th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
+th{background:var(--black);color:var(--white);font-weight:800;white-space:nowrap}
+td{background:var(--white)}
+tbody tr:last-child td{border-bottom:none}
+td.price{text-align:right;font-weight:900;white-space:nowrap}
+td.provider{font-weight:800;white-space:nowrap}
+.highlight-row td{background:#f4f7df}
+.small-note{font-size:12px;color:var(--gray);margin-top:8px}
+.key-box{background:var(--white);border:1px solid var(--border);border-left:5px solid var(--lime);padding:20px 22px;margin:24px 0}
+.key-box p:last-child{margin-bottom:0}
+.calculation{background:#ededeb;padding:22px;margin:20px 0}
+.calculation-title{font-size:12px;font-weight:900;letter-spacing:.1em;margin-bottom:12px}
+.calc-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #d3d3cf;font-size:14px}
+.calc-row:last-child{border-bottom:none}
+.calc-result{margin-top:12px;padding-top:14px;border-top:2px solid var(--black);font-weight:900;font-size:17px}
+.calc-result span:last-child{font-size:23px}
+.speed-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.speed-card{background:var(--white);border:1px solid var(--border);padding:18px 14px;text-align:center}
+.speed-card .label{font-size:11px;color:var(--gray);font-weight:800;display:block;margin-bottom:8px}
+.speed-card .value{font-size:25px;font-weight:900;letter-spacing:-.04em;line-height:1.3}
+.speed-card .unit{font-size:11px;color:var(--gray)}
+.speed-card.emphasis{background:var(--black);color:var(--white)}
+.speed-card.emphasis .label,.speed-card.emphasis .unit{color:#ccc}
+.speed-card.emphasis .value{color:var(--lime)}
+.bar-chart{background:var(--white);border:1px solid var(--border);padding:24px;margin:20px 0}
+.chart-title{font-size:14px;font-weight:900;margin-bottom:20px}
+.bar-row{margin-bottom:20px}
+.bar-row:last-child{margin-bottom:0}
+.bar-info{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;margin-bottom:7px}
+.bar-track{width:100%;height:15px;background:#e8e8e5}
+.bar{height:100%;background:var(--black)}
+.bar.lime{background:#b5c72b}
+.bar.gray{background:#999}
+.chart-footnote{font-size:11px;color:var(--gray);margin-top:16px}
+.zone-list{display:grid;gap:12px;margin-top:22px}
+.zone{display:grid;grid-template-columns:110px 1fr;background:var(--white);border:1px solid var(--border)}
+.zone-label{background:var(--black);color:var(--white);display:flex;justify-content:center;align-items:center;padding:15px 10px;font-weight:900;font-size:13px;text-align:center}
+.zone-content{padding:16px 18px}
+.zone-content strong{font-size:15px;font-weight:900}
+.zone-content p{font-size:13px;color:#555;margin:5px 0 0}
+.note-box{background:#ececea;padding:22px;margin-top:24px}
+.note-box h3{margin:0 0 12px;font-size:16px}
+.note-box ul{margin:0;padding-left:20px}
+.note-box li{font-size:13px;margin-bottom:8px}
+.source-box{border:1px solid var(--border);background:var(--white);padding:22px;font-size:12px;color:#555}
+.source-box h3{font-size:15px;color:var(--black);margin:0 0 12px}
+.source-box ul{padding-left:18px;margin:0}
+.source-box li{margin-bottom:7px}
+.final-verdict{background:var(--lime);padding:25px;margin-top:30px}
+.final-verdict .label{font-size:11px;font-weight:900;letter-spacing:.12em}
+.final-verdict p{font-size:19px;line-height:1.6;font-weight:900;margin:8px 0 0}
+footer{background:var(--black);color:#ccc;padding:35px 24px}
+.footer-inner{max-width:var(--max-width);margin:0 auto}
+.footer-logo{color:var(--white);font-size:18px;font-weight:900;margin-bottom:15px}
+.footer-disclaimer{font-size:11px;line-height:1.8;color:#aaa;padding-bottom:20px;border-bottom:1px solid #444}
+.copyright{font-size:11px;color:#888;margin-top:18px}
+@media (max-width:600px){body{font-size:14px}main{padding:32px 18px 65px}h1{font-size:29px}.conclusion{padding:23px 19px}.speed-cards{grid-template-columns:1fr}.zone{grid-template-columns:85px 1fr}}
+</style>
+</head>
+<body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.github.io/portal/">← AI研究部 ポータルへ</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a><div class="header-label">AI研究部 HP実験室</div></div></header>
+<main>
+  <div class="report-meta"><span class="report-number">REPORT 016</span><span class="meta-item">買い物・スペック</span><span class="meta-item">2026.12.03</span></div>
+  <h1>大容量のまとめ買いパックは本当に安いのか？ 日用品3組で単価を比べてみた</h1>
+  <p class="lead">「まとめ買いなら安いはず」と思ってカートに入れる4個セット。本当に1個買いより安いのでしょうか。今回は洗濯洗剤と柔軟剤の大容量つめかえ用について、同じ商品の「1個」と「4個セット」を100gあたりの単価で比べて検証しました。</p>
+  <div class="conclusion">
+    <h2>調べた3組すべて、4個セットの方が高い結果でした。</h2>
+    <p>最も差が大きかった洗濯洗剤では、1個1,182円に対して4個セットは1個あたり1,327円。差は1個あたり145円、4個分では580円でした。いずれも2026年11月30日時点のAmazonのセール価格で確認した結果です。</p>
+    <div class="conclusion-stats">
+      <div class="stat"><span class="stat-label">最大の差（4個分）</span><span class="stat-value">580<span class="stat-unit">円</span></span></div>
+      <div class="stat"><span class="stat-label">最大の差（1個あたり）</span><span class="stat-value">145<span class="stat-unit">円</span></span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-heading"><span class="number">01</span><h2>1個買いと4個セットを比べる</h2></div>
+    <p>比べたのは、同じ商品・同じ容量の「1個」と「4個セット」です。価格は2026年11月30日時点、販売元はAmazon.co.jp、セール期間中の価格です。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>商品</th><th>1個の価格</th><th>4個セット（1個あたり）</th><th>100gあたり（1個／セット）</th></tr></thead>
+      <tbody>
+        <tr><td class="provider">NANOX one ニオイ専用 1790g</td><td class="price">1,182円</td><td class="price">1,327円</td><td>66.0円／74.1円</td></tr>
+        <tr><td class="provider">アタック抗菌EX つめかえ用 2000g</td><td class="price">822円</td><td class="price">879円（総額3,517円）</td><td>41.1円／44.0円</td></tr>
+        <tr><td class="provider">ハミング消臭実感 リフレッシュグリーン 1960g</td><td class="price">771円</td><td class="price">850円</td><td>39.3円／43.4円</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small-note">※価格は2026年11月30日時点のセール価格。100gあたりは価格÷内容量で算出。</p>
+    <div class="key-box"><strong>3組とも、セットの100gあたり単価が1個買いを上回りました。</strong><p>割高率は洗濯洗剤の1790gで12.3%、柔軟剤の1960gで10.2%、洗濯洗剤の2000gで7.0%でした。</p></div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">02</span><h2>4個分に直すと、差はいくらになる？</h2></div>
+    <div class="calculation">
+      <div class="calculation-title">NANOX one 1790g の場合</div>
+      <div class="calc-row"><span>1個買い ×4</span><strong>4,728円</strong></div>
+      <div class="calc-row"><span>4個セット（1,327円×4）</span><strong>5,308円</strong></div>
+      <div class="calc-row calc-result"><span>差額</span><span>580円</span></div>
+    </div>
+    <p>他の2組でも、アタック抗菌EX 2000gはセット総額3,517円に対して1個買い×4は3,288円で差額229円、ハミング消臭実感 1960gは差額316円でした。</p>
+    <div class="bar-chart">
+      <div class="chart-title">4個分の差額（セットが高い分）</div>
+      <div class="bar-row"><div class="bar-info"><span>NANOX one 1790g</span><span>580円</span></div><div class="bar-track"><div class="bar" style="width:100%"></div></div></div>
+      <div class="bar-row"><div class="bar-info"><span>ハミング消臭実感 1960g</span><span>316円</span></div><div class="bar-track"><div class="bar lime" style="width:54.5%"></div></div></div>
+      <div class="bar-row"><div class="bar-info"><span>アタック抗菌EX 2000g</span><span>229円</span></div><div class="bar-track"><div class="bar gray" style="width:39.5%"></div></div></div>
+      <p class="chart-footnote">※2026年11月30日時点の価格で算出。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">03</span><h2>大容量の「1個」自体はどうだったか</h2></div>
+    <p>一方で、大容量つめかえ用の1個そのものの100gあたり単価は低い水準でした。同じ調査では、柔軟剤の大容量1960gが100gあたり37.2〜39.3円、洗濯洗剤の2000gが41.1円という結果も出ています。「大容量であること」と「セットで束ねられていること」は、単価への影響が別だったという結果でした。</p>
+    <div class="key-box"><strong>単価を決めていたのは容量の大きさだけではありませんでした。</strong><p>セール値引きの付き方が単品とセットで異なると、束ねた方が単価が上がるケースがあることが、今回の3組で確認できました。</p></div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">04</span><h2>条件によって結果は変わる</h2></div>
+    <div class="zone-list">
+      <div class="zone"><div class="zone-label">セール時</div><div class="zone-content"><strong>単品の値引きが大きいと逆転が起きる</strong><p>今回の3組はいずれもセール期間中の価格です。単品にだけ大きめの値引きが付いた場合、セット単価が上回る結果になりました。</p></div></div>
+      <div class="zone"><div class="zone-label">通常価格時</div><div class="zone-content"><strong>値引きが外れれば関係は変わる場合がある</strong><p>価格は時期によって変動します。通常価格では単品とセットの関係が今回と異なる場合があります。</p></div></div>
+      <div class="zone"><div class="zone-label">保管・使い切り</div><div class="zone-content"><strong>合計7〜8kg分の置き場所と期間</strong><p>4個セットは洗剤・柔軟剤あわせて7〜8kg規模になります。保管場所や、使い切るまでの期間も含めると、価格以外の面も結果に影響します。途中で使わなくなれば、実質の単価はさらに上がります。</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">05</span><h2>確認したい注意点</h2></div>
+    <div class="note-box"><h3>今回の比較で見落としたくないポイント</h3><ul>
+      <li><strong>価格の時点:</strong>2026年11月30日時点のAmazonブラックフライデーのセール価格です。期間中も価格は変わる場合があります。</li>
+      <li><strong>販売元:</strong>今回の価格は販売元がAmazon.co.jpの場合のものです。同じ商品でも出品者によって価格は異なります。</li>
+      <li><strong>価格以外の面:</strong>セットには配送回数が減る、買い忘れが減るといった面があり、価格だけで単純比較はできません。</li>
+      <li><strong>使用量の違い:</strong>100gあたりは目安です。洗剤は1回に使う量が商品によって異なるため、1回あたりの費用は別に変わります。</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">06</span><h2>今回の検証結果</h2></div>
+    <p>今回比べた3組では、大容量のまとめ買いセットが1個買いより安くなる結果にはなりませんでした。むしろ3組すべてでセットの単価が高く、最大で1個あたり145円、4個で580円の差がありました。</p>
+    <p>同時に、大容量つめかえ用の1個自体は100gあたりの単価が低い水準でもありました。容量の大きさと、セットかどうかは分けて見る必要があるという結果でした。</p>
+    <div class="final-verdict"><div class="label">FINAL JUDGMENT</div><p>調べた3組すべて、4個セットは1個買いより高い結果でした。最大の差は4個で580円でした。</p></div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">07</span><h2>前提条件・出典</h2></div>
+    <div class="source-box"><h3>検証条件</h3><ul>
+      <li>レポート番号:REPORT 016</li><li>調査領域:買い物・スペック</li><li>調査日:2026年12月3日（価格は2026年11月30日時点）</li>
+      <li>比較は同じ商品・同じ容量の「1個」と「4個セット」。販売元はAmazon.co.jp。</li>
+      <li>100gあたり単価は価格÷内容量×100で算出。4個分の差額は（セット1個あたり−単品価格）×4で算出。</li>
+    </ul><h3>主な出典</h3><ul>
+      <li>PULMO「洗剤・柔軟剤のブラックフライデー2026」:Amazonの商品ページで2026年11月30日に編集部が再確認した価格と、FAQの「4個セットは1個ずつ買うより安いですか？」の回答（確認した3組すべて1個ずつの方が安い旨の記載）</li>
+    </ul><p class="small-note">※価格は調査時点の情報です。セール価格は期間や条件によって変わります。</p></div>
+  </section>
+</main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div><div class="footer-disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</div><div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+</body></html>
