@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ネットスーパーと実店舗を時間とお金で比較。1回40分の短縮、時間換算約853円、配送料330円なら約568円のプラス、4,000円の少額注文では約32円のマイナスという結果を検証します。">
+<meta property="og:title" content="ネットスーパーと実店舗、時間とお金を合わせて比べるとどう違うのか？｜AI研究部 白黒ラボ">
+<meta property="og:description" content="実店舗55分に対してネットは15分で40分の短縮。配送料330円なら約568円のプラス、イトーヨーカドーで4,000円だけ買うと930円かかって約32円のマイナスでした。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.github.io/shirokuro-lab/report-017.html">
+<meta property="og:image" content="https://ai-kenkyubu.github.io/shirokuro-lab/header.webp">
+<meta name="twitter:card" content="summary_large_image">
+<title>ネットスーパーと実店舗、時間とお金を合わせて比べるとどう違うのか？｜白黒ラボ REPORT 017</title>
+<style>
+:root{--bg:#f7f7f5;--white:#ffffff;--black:#171717;--gray:#666666;--lime:#E8FF47;--border:#deded9;--max-width:900px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);color:var(--lime);padding:10px 20px;font-size:13px;font-weight:800;letter-spacing:.04em}
+.portal-bar a{color:var(--lime);text-decoration:none;display:inline-block}
+.site-header{background:var(--white);border-bottom:1px solid var(--border)}
+.header-inner{max-width:var(--max-width);margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:900;letter-spacing:-.04em;text-decoration:none}
+.logo span{display:block;font-size:10px;font-weight:600;color:var(--gray);letter-spacing:.08em}
+.header-label{font-size:11px;font-weight:800;color:var(--gray);letter-spacing:.12em}
+main{max-width:var(--max-width);margin:0 auto;padding:48px 24px 90px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.report-number{background:var(--black);color:var(--lime);padding:5px 10px}
+.meta-item{color:var(--gray)}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.35;letter-spacing:-.045em;font-weight:900;margin:0 0 28px}
+.lead{font-size:16px;color:#444;margin-bottom:35px;line-height:1.9}
+.conclusion{background:var(--black);color:var(--white);padding:30px;margin:0 0 55px}
+.conclusion::before{content:"CONCLUSION";display:inline-block;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.16em;margin-bottom:12px}
+.conclusion h2{font-size:21px;line-height:1.5;margin:0 0 16px;font-weight:900}
+.conclusion p{margin:0;color:#e7e7e7;font-size:14px}
+.conclusion-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.stat{border-top:1px solid #555;padding-top:14px}
+.stat-label{color:#aaa;font-size:11px;display:block;margin-bottom:5px}
+.stat-value{font-size:clamp(22px,4vw,30px);font-weight:900;line-height:1.3;color:var(--lime);letter-spacing:-.03em}
+.stat-unit{font-size:12px;color:#ddd;margin-left:3px}
+section{margin-bottom:58px}
+.section-heading{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--black);padding-bottom:12px;margin-bottom:24px}
+.section-heading .number{font-size:13px;font-weight:900;background:var(--lime);padding:3px 8px}
+.section-heading h2{font-size:23px;font-weight:900;line-height:1.4;margin:0;letter-spacing:-.03em}
+h3{font-size:18px;font-weight:900;margin:30px 0 12px}
+p{margin:0 0 16px}
+.table-wrap{width:100%;overflow-x:auto;margin:20px 0 12px;border:1px solid var(--border);background:var(--white)}
+table{border-collapse:collapse;width:100%;min-width:590px;font-size:13px;line-height:1.6}
+th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
+th{background:var(--black);color:var(--white);font-weight:800;white-space:nowrap}
+td{background:var(--white)}
+tbody tr:last-child td{border-bottom:none}
+td.price{text-align:right;font-weight:900;white-space:nowrap}
+td.provider{font-weight:800;white-space:nowrap}
+.highlight-row td{background:#f4f7df}
+.small-note{font-size:12px;color:var(--gray);margin-top:8px}
+.key-box{background:var(--white);border:1px solid var(--border);border-left:5px solid var(--lime);padding:20px 22px;margin:24px 0}
+.key-box p:last-child{margin-bottom:0}
+.calculation{background:#ededeb;padding:22px;margin:20px 0}
+.calculation-title{font-size:12px;font-weight:900;letter-spacing:.1em;margin-bottom:12px}
+.calc-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #d3d3cf;font-size:14px}
+.calc-row:last-child{border-bottom:none}
+.calc-result{margin-top:12px;padding-top:14px;border-top:2px solid var(--black);font-weight:900;font-size:17px}
+.calc-result span:last-child{font-size:23px}
+.speed-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.speed-card{background:var(--white);border:1px solid var(--border);padding:18px 14px;text-align:center}
+.speed-card .label{font-size:11px;color:var(--gray);font-weight:800;display:block;margin-bottom:8px}
+.speed-card .value{font-size:25px;font-weight:900;letter-spacing:-.04em;line-height:1.3}
+.speed-card .unit{font-size:11px;color:var(--gray)}
+.speed-card.emphasis{background:var(--black);color:var(--white)}
+.speed-card.emphasis .label,.speed-card.emphasis .unit{color:#ccc}
+.speed-card.emphasis .value{color:var(--lime)}
+.bar-chart{background:var(--white);border:1px solid var(--border);padding:24px;margin:20px 0}
+.chart-title{font-size:14px;font-weight:900;margin-bottom:20px}
+.bar-row{margin-bottom:20px}
+.bar-row:last-child{margin-bottom:0}
+.bar-info{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;margin-bottom:7px}
+.bar-track{width:100%;height:15px;background:#e8e8e5}
+.bar{height:100%;background:var(--black)}
+.bar.lime{background:#b5c72b}
+.bar.gray{background:#999}
+.chart-footnote{font-size:11px;color:var(--gray);margin-top:16px}
+.zone-list{display:grid;gap:12px;margin-top:22px}
+.zone{display:grid;grid-template-columns:110px 1fr;background:var(--white);border:1px solid var(--border)}
+.zone-label{background:var(--black);color:var(--white);display:flex;justify-content:center;align-items:center;padding:15px 10px;font-weight:900;font-size:13px;text-align:center}
+.zone-content{padding:16px 18px}
+.zone-content strong{font-size:15px;font-weight:900}
+.zone-content p{font-size:13px;color:#555;margin:5px 0 0}
+.note-box{background:#ececea;padding:22px;margin-top:24px}
+.note-box h3{margin:0 0 12px;font-size:16px}
+.note-box ul{margin:0;padding-left:20px}
+.note-box li{font-size:13px;margin-bottom:8px}
+.source-box{border:1px solid var(--border);background:var(--white);padding:22px;font-size:12px;color:#555}
+.source-box h3{font-size:15px;color:var(--black);margin:0 0 12px}
+.source-box ul{padding-left:18px;margin:0}
+.source-box li{margin-bottom:7px}
+.final-verdict{background:var(--lime);padding:25px;margin-top:30px}
+.final-verdict .label{font-size:11px;font-weight:900;letter-spacing:.12em}
+.final-verdict p{font-size:19px;line-height:1.6;font-weight:900;margin:8px 0 0}
+footer{background:var(--black);color:#ccc;padding:35px 24px}
+.footer-inner{max-width:var(--max-width);margin:0 auto}
+.footer-logo{color:var(--white);font-size:18px;font-weight:900;margin-bottom:15px}
+.footer-disclaimer{font-size:11px;line-height:1.8;color:#aaa;padding-bottom:20px;border-bottom:1px solid #444}
+.copyright{font-size:11px;color:#888;margin-top:18px}
+@media (max-width:600px){body{font-size:14px}main{padding:32px 18px 65px}h1{font-size:29px}.conclusion{padding:23px 19px}.speed-cards{grid-template-columns:1fr}.zone{grid-template-columns:85px 1fr}}
+</style>
+
+</head>
+<body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.github.io/portal/">← AI研究部 ポータルへ</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a><div class="header-label">AI研究部 HP実験室</div></div></header>
+<main>
+  <div class="report-meta"><span class="report-number">REPORT 017</span><span class="meta-item">時間・タイパ</span><span class="meta-item">2026.12.04</span></div>
+  <h1>ネットスーパーと実店舗、時間とお金を合わせて比べるとどう違うのか？</h1>
+  <p class="lead">店に行く買い物と、ネットスーパーで注文する買い物。配送料がかかる分、ネットは割高に見えることがあります。今回は所要時間まで金額に換算して、配送料・ガソリン代と合わせて比べて検証しました。</p>
+  <div class="conclusion">
+    <h2>実店舗55分に対してネットは15分で、1回40分の短縮でした。注文金額によって結果は逆転する形でした。</h2>
+    <p>40分を東京都の最低賃金1,280円で換算すると約853円分です。配送料330円の場合はガソリン代約45円を合わせて差し引き約568円のプラスでした。一方、イトーヨーカドーで4,000円だけ買った場合は配送料と手数料の合計が930円となり、差し引きは約32円のマイナスでした。</p>
+    <div class="conclusion-stats">
+      <div class="stat"><span class="stat-label">時間の短縮（1回）</span><span class="stat-value">40<span class="stat-unit">分</span></span></div>
+      <div class="stat"><span class="stat-label">配送料330円の場合</span><span class="stat-value">+568<span class="stat-unit">円</span></span></div>
+      <div class="stat"><span class="stat-label">時間換算</span><span class="stat-value">853<span class="stat-unit">円</span></span></div>
+      <div class="stat"><span class="stat-label">4,000円少額注文の場合</span><span class="stat-value">-32<span class="stat-unit">円</span></span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-heading"><span class="number">01</span><h2>比較表</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>項目</th><th>実店舗</th><th>ネット（配送料330円）</th><th>ネット（西友5,500円以上）</th><th>ネット（イトーヨーカドー4,000円）</th></tr></thead>
+      <tbody>
+        <tr><td class="provider">所要時間</td><td>55分</td><td>15分</td><td>15分</td><td>15分</td></tr>
+        <tr><td class="provider">配送料・交通費</td><td>ガソリン約45円（往復4km）</td><td>配送料330円</td><td>0円</td><td>930円（490円＋手数料440円）</td></tr>
+        <tr><td class="provider">商品価格</td><td>店頭価格、特売・見切りあり</td><td>通常価格とほぼ同額、特売・見切りなし</td><td>同左</td><td>同左</td></tr>
+        <tr class="highlight-row"><td class="provider">時間換算を加えた差し引き</td><td>基準</td><td class="price">+約568円</td><td class="price">+約898円</td><td class="price">-約32円</td></tr>
+      </tbody></table></div>
+    <p class="small-note">差し引きの計算：時間換算853円 − 配送料 ＋ ガソリン代45円。商品代金そのものの差は含みません。</p>
+    <div class="calculation"><div class="calculation-title">検算</div>
+      <div class="calc-row"><span>時間換算（40分 ÷ 60 × 1,280円）</span><span>約853円</span></div>
+      <div class="calc-row"><span>配送料330円の場合（853 − 330 ＋ 45）</span><span>約568円</span></div>
+      <div class="calc-row"><span>送料無料の場合（853 − 0 ＋ 45）</span><span>約898円</span></div>
+      <div class="calc-row"><span>930円の場合（853 − 930 ＋ 45）</span><span>約-32円</span></div>
+      <div class="calc-result"><span>損益分岐は送料等の合計 約898円</span><span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">02</span><h2>各社の配送料と無料ライン</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>サービス</th><th>配送料</th><th>無料ライン</th></tr></thead>
+      <tbody>
+        <tr><td class="provider">西友ネットスーパー</td><td>330円</td><td>税込5,500円以上（一部エリアを除く）</td></tr>
+        <tr><td class="provider">イオンネットスーパー</td><td>4,000円未満550円／4,000〜10,000円未満330円／10,000円以上165円（店舗例）</td><td>宅配の無料ラインなし、店舗受取は無料</td></tr>
+        <tr><td class="provider">イトーヨーカドー by OniGO</td><td>6,000円未満490円／6,000〜12,000円未満330円、別途7,000円未満は手数料110〜440円</td><td>税込12,000円以上</td></tr>
+        <tr><td class="provider">楽天マート</td><td>未加入は330〜1,100円、応援プラン（月550円）加入で条件が変わる</td><td>未加入10,000円以上／プラン加入3,500円以上</td></tr>
+        <tr><td class="provider">ライフネットスーパー</td><td>220〜440円</td><td>税抜8,000円以上</td></tr>
+      </tbody></table></div>
+    <p>商品の値段そのものは、総務省の分析でもネットと実店舗でおおむね同じという結果でした。店舗出荷型では店頭の通常価格が原則で、チラシの特売も対象になる場合がありますが、店舗独自の見切り品などは対象外です。</p>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">03</span><h2>条件によって結果がどう変わるか</h2></div>
+    <div class="zone-list">
+      <div class="zone"><div class="zone-label">距離</div><div class="zone-content"><strong>店が遠いほど、実店舗側の時間とガソリン代が増える形でした</strong><p>往復10kmではガソリン代は約117円、往復20kmでは約233円（170円/L・実燃費15km/Lで計算）。移動時間も往復で長くなります。</p></div></div>
+      <div class="zone"><div class="zone-label">特売</div><div class="zone-content"><strong>実店舗で特売・見切りを組み合わせると、現金支出では差が出る場合がありました</strong><p>6,000円の買い物で300〜900円程度の価格差が出ると、時間換算を加えた568円のプラスが相殺される計算です。</p></div></div>
+      <div class="zone"><div class="zone-label">注文額</div><div class="zone-content"><strong>無料ラインを超えるかどうかで、配送料分がそのまま差になりました</strong><p>重いものや日用品のまとめ買いはネット、生鮮や特売は実店舗という分け方も考えられるかもしれません。</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">04</span><h2>注意点</h2></div>
+    <div class="note-box"><h3>数字を読むときの前提</h3><ul>
+      <li>配送料・無料ラインはサービス、店舗、エリア、配送日時で異なります。注文画面の表示が最終的な条件です。</li>
+      <li>時間換算は東京都の最低賃金を使ったモデル試算です。空いた時間がそのまま収入になるという意味ではありません。</li>
+      <li>実店舗55分・ネット15分はモデルケースです。距離、混雑、注文の慣れで変わります。</li>
+      <li>ネットでは生鮮の大きさや状態を自分で選べません。置き配の可否や再配達の手数料（440円程度の例あり）もサービスで異なります。</li>
+      <li>無料ラインに合わせた追加購入で食品ロスが出ると、試算は変わります。</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">05</span><h2>試算の前提と出典</h2></div>
+    <div class="source-box"><h3>出典・前提（調査時点：2026年12月）</h3><ul>
+      <li>各社公式ガイド：イオンネットスーパー、西友ネットスーパー（楽天全国スーパー）、イトーヨーカドーネットスーパー by OniGO、楽天マート、ライフネットスーパー</li>
+      <li>総務省統計局「令和3年 社会生活基本調査」（買い物の行動者平均など）、「民間データを用いた店舗形態別価格等に関する分析（2020）」（ネットと実店舗の価格一致）</li>
+      <li>全国スーパーマーケット協会「スーパーマーケット白書」（店内滞在時間）</li>
+      <li>資源エネルギー庁「石油製品価格調査」（レギュラー全国平均170円台）、実燃費15km/Lで1kmあたり約11.3円として計算</li>
+      <li>厚生労働省：東京都最低賃金1,280円（2026年10月1日から）</li>
+      <li>モデル：実店舗55分（移動往復約24分＋店内・レジ約31分）、ネット15分（注文約13分＋受取約2分）、車は往復4km</li>
+    </ul></div>
+    <div class="final-verdict"><span class="label">RESULT</span><p>1回40分の短縮、時間換算で約853円。配送料330円なら約568円のプラス、4,000円の少額注文で930円かかると約32円のマイナスという結果でした。</p></div>
+  </section>
+</main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div><p class="footer-disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p><div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+</body>
+</html>
