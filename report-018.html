@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="同じ緑茶でも100mlあたりの値段は買い方で最大約3.4倍。容量・ケース入数・販売店で単価がどこまで開くか、販売店の表示価格で検証します。">
+<meta property="og:title" content="同じ商品でも「単価」で比べるとどれだけ違うのか？ 容量と買う場所で追ってみた｜AI研究部 白黒ラボ">
+<meta property="og:description" content="同じ緑茶を同じ通販店で買っても、100mlあたり38.6円と11.4円で約3.4倍の差。2リットル分で約540円の差、同じ2Lボトルでも店によって1本約95円の差でした。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.github.io/shirokuro-lab/report-018.html">
+<meta property="og:image" content="https://ai-kenkyubu.github.io/shirokuro-lab/header.webp">
+<meta name="twitter:card" content="summary_large_image">
+<title>同じ商品でも「単価」で比べるとどれだけ違うのか？ 容量と買う場所で追ってみた｜白黒ラボ REPORT 018</title>
+<style>
+:root{--bg:#f7f7f5;--white:#ffffff;--black:#171717;--gray:#666666;--lime:#E8FF47;--border:#deded9;--max-width:900px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);color:var(--lime);padding:10px 20px;font-size:13px;font-weight:800;letter-spacing:.04em}
+.portal-bar a{color:var(--lime);text-decoration:none;display:inline-block}
+.site-header{background:var(--white);border-bottom:1px solid var(--border)}
+.header-inner{max-width:var(--max-width);margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:900;letter-spacing:-.04em;text-decoration:none}
+.logo span{display:block;font-size:10px;font-weight:600;color:var(--gray);letter-spacing:.08em}
+.header-label{font-size:11px;font-weight:800;color:var(--gray);letter-spacing:.12em}
+main{max-width:var(--max-width);margin:0 auto;padding:48px 24px 90px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.report-number{background:var(--black);color:var(--lime);padding:5px 10px}
+.meta-item{color:var(--gray)}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.35;letter-spacing:-.045em;font-weight:900;margin:0 0 28px}
+.lead{font-size:16px;color:#444;margin-bottom:35px;line-height:1.9}
+.conclusion{background:var(--black);color:var(--white);padding:30px;margin:0 0 55px}
+.conclusion::before{content:"CONCLUSION";display:inline-block;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.16em;margin-bottom:12px}
+.conclusion h2{font-size:21px;line-height:1.5;margin:0 0 16px;font-weight:900}
+.conclusion p{margin:0;color:#e7e7e7;font-size:14px}
+.conclusion-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.stat{border-top:1px solid #555;padding-top:14px}
+.stat-label{color:#aaa;font-size:11px;display:block;margin-bottom:5px}
+.stat-value{font-size:clamp(22px,4vw,30px);font-weight:900;line-height:1.3;color:var(--lime);letter-spacing:-.03em}
+.stat-unit{font-size:12px;color:#ddd;margin-left:3px}
+section{margin-bottom:58px}
+.section-heading{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--black);padding-bottom:12px;margin-bottom:24px}
+.section-heading .number{font-size:13px;font-weight:900;background:var(--lime);padding:3px 8px}
+.section-heading h2{font-size:23px;font-weight:900;line-height:1.4;margin:0;letter-spacing:-.03em}
+h3{font-size:18px;font-weight:900;margin:30px 0 12px}
+p{margin:0 0 16px}
+.table-wrap{width:100%;overflow-x:auto;margin:20px 0 12px;border:1px solid var(--border);background:var(--white)}
+table{border-collapse:collapse;width:100%;min-width:590px;font-size:13px;line-height:1.6}
+th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
+th{background:var(--black);color:var(--white);font-weight:800;white-space:nowrap}
+td{background:var(--white)}
+tbody tr:last-child td{border-bottom:none}
+td.price{text-align:right;font-weight:900;white-space:nowrap}
+td.provider{font-weight:800;white-space:nowrap}
+.highlight-row td{background:#f4f7df}
+.small-note{font-size:12px;color:var(--gray);margin-top:8px}
+.key-box{background:var(--white);border:1px solid var(--border);border-left:5px solid var(--lime);padding:20px 22px;margin:24px 0}
+.key-box p:last-child{margin-bottom:0}
+.calculation{background:#ededeb;padding:22px;margin:20px 0}
+.calculation-title{font-size:12px;font-weight:900;letter-spacing:.1em;margin-bottom:12px}
+.calc-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #d3d3cf;font-size:14px}
+.calc-row:last-child{border-bottom:none}
+.calc-result{margin-top:12px;padding-top:14px;border-top:2px solid var(--black);font-weight:900;font-size:17px}
+.calc-result span:last-child{font-size:23px}
+.bar-chart{background:var(--white);border:1px solid var(--border);padding:24px;margin:20px 0}
+.chart-title{font-size:14px;font-weight:900;margin-bottom:20px}
+.bar-row{margin-bottom:20px}
+.bar-row:last-child{margin-bottom:0}
+.bar-info{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;margin-bottom:7px}
+.bar-track{width:100%;height:15px;background:#e8e8e5}
+.bar{height:100%;background:var(--black)}
+.bar.lime{background:#b5c72b}
+.bar.gray{background:#999}
+.chart-footnote{font-size:11px;color:var(--gray);margin-top:16px}
+.zone-list{display:grid;gap:12px;margin-top:22px}
+.zone{display:grid;grid-template-columns:110px 1fr;background:var(--white);border:1px solid var(--border)}
+.zone-label{background:var(--black);color:var(--white);display:flex;justify-content:center;align-items:center;padding:15px 10px;font-weight:900;font-size:13px;text-align:center}
+.zone-content{padding:16px 18px}
+.zone-content strong{font-size:15px;font-weight:900}
+.zone-content p{font-size:13px;color:#555;margin:5px 0 0}
+.note-box{background:#ececea;padding:22px;margin-top:24px}
+.note-box h3{margin:0 0 12px;font-size:16px}
+.note-box ul{margin:0;padding-left:20px}
+.note-box li{font-size:13px;margin-bottom:8px}
+.source-box{border:1px solid var(--border);background:var(--white);padding:22px;font-size:12px;color:#555}
+.source-box h3{font-size:15px;color:var(--black);margin:0 0 12px}
+.source-box ul{padding-left:18px;margin:0}
+.source-box li{margin-bottom:7px}
+.final-verdict{background:var(--lime);padding:25px;margin-top:30px}
+.final-verdict .label{font-size:11px;font-weight:900;letter-spacing:.12em}
+.final-verdict p{font-size:19px;line-height:1.6;font-weight:900;margin:8px 0 0}
+footer{background:var(--black);color:#ccc;padding:35px 24px}
+.footer-inner{max-width:var(--max-width);margin:0 auto}
+.footer-logo{color:var(--white);font-size:18px;font-weight:900;margin-bottom:15px}
+.footer-disclaimer{font-size:11px;line-height:1.8;color:#aaa;padding-bottom:20px;border-bottom:1px solid #444}
+.copyright{font-size:11px;color:#888;margin-top:18px}
+@media (max-width:600px){body{font-size:14px}main{padding:32px 18px 65px}h1{font-size:29px}.conclusion{padding:23px 19px}.zone{grid-template-columns:85px 1fr}}
+</style>
+
+</head>
+<body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.github.io/portal/">← AI研究部 ポータルへ</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a><div class="header-label">AI研究部 HP実験室</div></div></header>
+<main>
+  <div class="report-meta"><span class="report-number">REPORT 018</span><span class="meta-item">買い物・スペック</span><span class="meta-item">2026.12.04</span></div>
+  <h1>同じ商品でも「単価」で比べるとどれだけ違うのか？ 容量と買う場所で追ってみた</h1>
+  <p class="lead">「大容量のほうが単価は安い」とはよく言われますが、実際にどれくらい違うのか。また、同じ商品・同じ容量でも買う場所で単価は変わるのか。今回は緑茶のペットボトルを例に、販売店の表示価格をすべて「100mlあたり」に直して比べて検証しました。</p>
+  <div class="conclusion">
+    <h2>同じ緑茶でも、100mlあたりの値段は買い方で最大約3.4倍の開きがありました。</h2>
+    <p>同じ通販店（たのめーる）で比べると、280mlボトルは100mlあたり38.6円、2Lボトルは11.4円でした。2リットル分に換算すると約771円と228.9円で、差は約540円です。さらに同じ2Lボトルでも、販売店によって1本228.9円から323.7円まで約95円の差がありました。</p>
+    <div class="conclusion-stats">
+      <div class="stat"><span class="stat-label">100ml単価の最大差（同じ店内）</span><span class="stat-value">約3.4<span class="stat-unit">倍</span></span></div>
+      <div class="stat"><span class="stat-label">2リットル分の差額</span><span class="stat-value">約540<span class="stat-unit">円</span></span></div>
+      <div class="stat"><span class="stat-label">最も安い100ml単価（2L・たのめーる）</span><span class="stat-value">11.4<span class="stat-unit">円</span></span></div>
+      <div class="stat"><span class="stat-label">同じ2Lボトルの店ごとの差</span><span class="stat-value">約95<span class="stat-unit">円／本</span></span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-heading"><span class="number">01</span><h2>容量で単価はどう変わるか</h2></div>
+    <p>対象はサントリー緑茶「伊右衛門」。同じ商品で容量だけが違う3サイズを、たのめーるの表示価格（税込、2026年12月4日確認）で比べました。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>容量（ケース入数）</th><th>ケース価格</th><th>1本あたり</th><th>100mlあたり</th></tr></thead>
+      <tbody>
+        <tr><td class="provider">280ml（24本）</td><td class="price">2,592円</td><td class="price">108.0円</td><td class="price">38.6円</td></tr>
+        <tr><td class="provider">600ml（24本）</td><td class="price">2,643円</td><td class="price">110.1円</td><td class="price">18.4円</td></tr>
+        <tr class="highlight-row"><td class="provider">2L（9本）</td><td class="price">2,060円</td><td class="price">228.9円</td><td class="price">11.4円</td></tr>
+      </tbody></table></div>
+    <div class="bar-chart"><div class="chart-title">100mlあたりの値段（たのめーる・税込）</div>
+      <div class="bar-row"><div class="bar-info"><span>280ml</span><span>38.6円</span></div><div class="bar-track"><div class="bar" style="width:100%"></div></div></div>
+      <div class="bar-row"><div class="bar-info"><span>600ml</span><span>18.4円</span></div><div class="bar-track"><div class="bar gray" style="width:47.7%"></div></div></div>
+      <div class="bar-row"><div class="bar-info"><span>2L</span><span>11.4円</span></div><div class="bar-track"><div class="bar lime" style="width:29.5%"></div></div></div>
+      <p class="chart-footnote">同じ商品・同じ販売店での比較です。送料は含みません。</p>
+    </div>
+    <div class="key-box"><p>注目したいのは「1本あたり」の列です。280mlは108.0円、600mlは110.1円とほぼ同じなのに、容量は2.1倍違います。「1本の値段」だけを見ていると、単価の差には気づきにくい形でした。</p></div>
+    <div class="calculation"><div class="calculation-title">検算</div>
+      <div class="calc-row"><span>280mlの100ml単価（108.0円 ÷ 280ml × 100）</span><span>38.6円</span></div>
+      <div class="calc-row"><span>2Lの100ml単価（228.9円 ÷ 2,000ml × 100）</span><span>11.4円</span></div>
+      <div class="calc-row"><span>単価の比率（38.6 ÷ 11.4）</span><span>約3.4倍</span></div>
+      <div class="calc-row"><span>2リットル分を280mlで買った場合（38.6円 × 20）</span><span>約771円</span></div>
+      <div class="calc-result"><span>2リットル分の差額（771 − 228.9）</span><span>約540円</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">02</span><h2>同じ2Lボトルでも、店で違う</h2></div>
+    <p>容量が同じでも、販売店が違えば単価は変わりました。伊右衛門2Lを3つの通販店で比べた結果です。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>販売店（ケース入数）</th><th>ケース価格</th><th>1本あたり</th><th>100mlあたり</th></tr></thead>
+      <tbody>
+        <tr class="highlight-row"><td class="provider">たのめーる（9本）</td><td class="price">2,060円</td><td class="price">228.9円</td><td class="price">11.4円</td></tr>
+        <tr><td class="provider">カウネット（6本）</td><td class="price">1,788円</td><td class="price">298円</td><td class="price">14.9円</td></tr>
+        <tr><td class="provider">モノタロウ（6本）</td><td class="price">1,942円</td><td class="price">323.7円</td><td class="price">16.2円</td></tr>
+      </tbody></table></div>
+    <p class="small-note">たのめーる・カウネットは2026年12月4日に商品ページで確認した税込表示価格。モノタロウは2026年11月10日時点のページ表示（税込）。入数が異なるため、1本あたりに換算して比較しています。送料は含みません。</p>
+    <p>最大と最小で約1.4倍、1本あたり94.8円の差でした。「同じ商品・同じ容量」でも、単価は店ごとに違うという結果です。</p>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">03</span><h2>同じ店・同じ容量でも、入数で違う</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>容量・入数（カウネット）</th><th>ケース価格</th><th>1本あたり</th><th>100mlあたり</th></tr></thead>
+      <tbody>
+        <tr><td class="provider">600ml×24本</td><td class="price">3,888円</td><td class="price">162円</td><td class="price">27.0円</td></tr>
+        <tr><td class="provider">600ml×48本</td><td class="price">6,144円</td><td class="price">128円</td><td class="price">21.3円</td></tr>
+        <tr><td class="provider">2L×6本</td><td class="price">1,788円</td><td class="price">298円</td><td class="price">14.9円</td></tr>
+        <tr><td class="provider">2L×24本</td><td class="price">6,504円</td><td class="price">271円</td><td class="price">13.6円</td></tr>
+        <tr><td class="provider">280ml×24本</td><td class="price">2,280円</td><td class="price">95円</td><td class="price">33.9円</td></tr>
+      </tbody></table></div>
+    <p>カウネット店内でも、280ml（100mlあたり33.9円）と2L×24本（13.6円）では約2.5倍の開きがありました。同じ600mlでも、ケースの入数を増やすと1本あたり162円から128円へ、34円下がりました。</p>
+    <h3>メーカー希望小売価格の段階でも差がある</h3>
+    <p>サントリーの希望小売価格（2026年11月改定後・税別）は、2Lが490円（100mlあたり24.5円）、600mlが220円（100mlあたり36.7円）です。定価の設計自体、小さいボトルほど100mlあたりが高い構造で、600mlは2Lの約1.5倍でした。</p>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">04</span><h2>第2事例：トイレットペーパーは「1ロールあたり」に注意</h2></div>
+    <p>単価の落とし穴は飲料だけではありませんでした。カウネットで大王製紙イーナトイレット2倍巻（同一シリーズ・税込）を比べると、シングル100m・12ロールとダブル50m・12ロールは、どちらも1パック1,336円、「1ロールあたり111.4円」と表示されます。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>仕様（12ロール入）</th><th>1パック</th><th>1ロールあたり</th><th>1mあたり</th></tr></thead>
+      <tbody>
+        <tr><td class="provider">シングル 100m</td><td class="price">1,336円</td><td class="price">111.4円</td><td class="price">1.11円</td></tr>
+        <tr><td class="provider">ダブル 50m</td><td class="price">1,336円</td><td class="price">111.4円</td><td class="price">2.23円</td></tr>
+      </tbody></table></div>
+    <p>長さで割ると2倍の差でした（シングルとダブルは厚みの違う別仕様です）。「1個あたり」の表示だけでは、量の違いは見えてきません。また、18ロール入は1ロールあたり115.6円で、12ロール入（111.4円）より約3.8%高い表示でした。大きいパックほど1個あたりが安い、とは限らない例もありました。</p>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">05</span><h2>条件によって結果がどう変わるか</h2></div>
+    <div class="zone-list">
+      <div class="zone"><div class="zone-label">送料</div><div class="zone-content"><strong>送料込みで比べると、差は縮む場合がありました</strong><p>ケース買いには送料が別途かかる販売店もあります。本ページの比較は商品価格のみで、送料は含んでいません。</p></div></div>
+      <div class="zone"><div class="zone-label">使い切り</div><div class="zone-content"><strong>大容量は単価が下がる一方、飲み切れなければ実質単価は上がります</strong><p>保管場所や賞味期限との兼ね合いがあります。使い切れる量かどうかも単価と並ぶ判断材料です。</p></div></div>
+      <div class="zone"><div class="zone-label">場面</div><div class="zone-content"><strong>小さいボトルが向いている場面もあります</strong><p>持ち運びや来客用など、容量の小ささ自体に意味がある場面では、単価だけで選ぶ形にはならないかもしれません。</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">06</span><h2>注意点</h2></div>
+    <div class="note-box"><h3>数字を読むときの前提</h3><ul>
+      <li>価格はいずれもオフィス向け通販の表示価格です。一般向けスーパーやコンビニの店頭価格とは異なります。</li>
+      <li>希望小売価格は税別、販売店の表示価格は税込です。混同しないよう分けて記載しています。</li>
+      <li>モノタロウのみ2026年11月10日時点のページ表示で、他店（12月4日確認）より時点が古い値です。</li>
+      <li>単価は価格の見方の一つです。味や使い勝手、鮮度、保管のしやすさは含んでいません。</li>
+      <li>価格は変動します。購入時点の表示が最終的な条件です。</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">07</span><h2>試算の前提と出典</h2></div>
+    <div class="source-box"><h3>出典・前提（調査時点：2026年12月）</h3><ul>
+      <li>たのめーる（大塚商会）「サントリー 伊右衛門 ペットボトル」商品ページの表示価格（2026年12月4日確認、税込）</li>
+      <li>カウネット「サントリー 伊右衛門」「大王製紙 イーナトイレット 2倍巻」商品ページの表示価格（2026年12月4日確認、税込）</li>
+      <li>モノタロウ「伊右衛門 緑茶 サントリー」商品ページの表示価格（2026年11月10日時点、税込）</li>
+      <li>サントリービバレッジ＆フードの価格改定発表（2026年11月1日出荷分から、伊右衛門2L 490円・600ml 220円、いずれも税別）を報じたFNNプライムオンライン・日本経済新聞・朝日新聞の記事</li>
+      <li>100mlあたり単価・1mあたり単価は、上記の表示価格から割り算で算出（検算済み）</li>
+    </ul></div>
+    <div class="final-verdict"><span class="label">RESULT</span><p>同じ緑茶でも100mlあたりの値段は買い方で最大約3.4倍。2リットル分で約540円の差、同じ2Lボトルでも店によって1本約95円の差という結果でした。</p></div>
+  </section>
+</main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div><p class="footer-disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p><div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+</body>
+</html>
