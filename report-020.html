@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="同じ飲み物を6本そろえる総額は、買う場所で最大約890円の差。伊右衛門と天然水の2Lボトルを、販売店の表示価格で比べて検証します。">
+<meta property="og:title" content="同じ商品、買う場所で総額はいくら変わるのか？ 販売店ごとに比べてみた｜AI研究部 白黒ラボ">
+<meta property="og:description" content="同じ伊右衛門2Lを6本そろえる総額は約1,373円から1,942円まで約570円の差。天然水ではセール価格を含むと最大約890円の差がありました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.github.io/shirokuro-lab/report-020.html">
+<meta property="og:image" content="https://ai-kenkyubu.github.io/shirokuro-lab/header.webp">
+<meta name="twitter:card" content="summary_large_image">
+<title>同じ商品、買う場所で総額はいくら変わるのか？ 販売店ごとに比べてみた｜白黒ラボ REPORT 020</title>
+<style>
+:root{--bg:#f7f7f5;--white:#ffffff;--black:#171717;--gray:#666666;--lime:#E8FF47;--border:#deded9;--max-width:900px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);color:var(--lime);padding:10px 20px;font-size:13px;font-weight:800;letter-spacing:.04em}
+.portal-bar a{color:var(--lime);text-decoration:none;display:inline-block}
+.site-header{background:var(--white);border-bottom:1px solid var(--border)}
+.header-inner{max-width:var(--max-width);margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:900;letter-spacing:-.04em;text-decoration:none}
+.logo span{display:block;font-size:10px;font-weight:600;color:var(--gray);letter-spacing:.08em}
+.header-label{font-size:11px;font-weight:800;color:var(--gray);letter-spacing:.12em}
+main{max-width:var(--max-width);margin:0 auto;padding:48px 24px 90px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.report-number{background:var(--black);color:var(--lime);padding:5px 10px}
+.meta-item{color:var(--gray)}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.35;letter-spacing:-.045em;font-weight:900;margin:0 0 28px}
+.lead{font-size:16px;color:#444;margin-bottom:35px;line-height:1.9}
+.conclusion{background:var(--black);color:var(--white);padding:30px;margin:0 0 55px}
+.conclusion::before{content:"CONCLUSION";display:inline-block;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.16em;margin-bottom:12px}
+.conclusion h2{font-size:21px;line-height:1.5;margin:0 0 16px;font-weight:900}
+.conclusion p{margin:0;color:#e7e7e7;font-size:14px}
+.conclusion-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.stat{border-top:1px solid #555;padding-top:14px}
+.stat-label{color:#aaa;font-size:11px;display:block;margin-bottom:5px}
+.stat-value{font-size:clamp(22px,4vw,30px);font-weight:900;line-height:1.3;color:var(--lime);letter-spacing:-.03em}
+.stat-unit{font-size:12px;color:#ddd;margin-left:3px}
+section{margin-bottom:58px}
+.section-heading{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--black);padding-bottom:12px;margin-bottom:24px}
+.section-heading .number{font-size:13px;font-weight:900;background:var(--lime);padding:3px 8px}
+.section-heading h2{font-size:23px;font-weight:900;line-height:1.4;margin:0;letter-spacing:-.03em}
+h3{font-size:18px;font-weight:900;margin:30px 0 12px}
+p{margin:0 0 16px}
+.table-wrap{width:100%;overflow-x:auto;margin:20px 0 12px;border:1px solid var(--border);background:var(--white)}
+table{border-collapse:collapse;width:100%;min-width:590px;font-size:13px;line-height:1.6}
+th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
+th{background:var(--black);color:var(--white);font-weight:800;white-space:nowrap}
+td{background:var(--white)}
+tbody tr:last-child td{border-bottom:none}
+td.price{text-align:right;font-weight:900;white-space:nowrap}
+td.provider{font-weight:800;white-space:nowrap}
+.highlight-row td{background:#f4f7df}
+.small-note{font-size:12px;color:var(--gray);margin-top:8px}
+.key-box{background:var(--white);border:1px solid var(--border);border-left:5px solid var(--lime);padding:20px 22px;margin:24px 0}
+.key-box p:last-child{margin-bottom:0}
+.calculation{background:#ededeb;padding:22px;margin:20px 0}
+.calculation-title{font-size:12px;font-weight:900;letter-spacing:.1em;margin-bottom:12px}
+.calc-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #d3d3cf;font-size:14px}
+.calc-row:last-child{border-bottom:none}
+.calc-result{margin-top:12px;padding-top:14px;border-top:2px solid var(--black);font-weight:900;font-size:17px}
+.calc-result span:last-child{font-size:23px}
+.bar-chart{background:var(--white);border:1px solid var(--border);padding:24px;margin:20px 0}
+.chart-title{font-size:14px;font-weight:900;margin-bottom:20px}
+.bar-row{margin-bottom:20px}
+.bar-row:last-child{margin-bottom:0}
+.bar-info{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;margin-bottom:7px}
+.bar-track{width:100%;height:15px;background:#e8e8e5}
+.bar{height:100%;background:var(--black)}
+.bar.lime{background:#b5c72b}
+.bar.gray{background:#999}
+.chart-footnote{font-size:11px;color:var(--gray);margin-top:16px}
+.zone-list{display:grid;gap:12px;margin-top:22px}
+.zone{display:grid;grid-template-columns:110px 1fr;background:var(--white);border:1px solid var(--border)}
+.zone-label{background:var(--black);color:var(--white);display:flex;justify-content:center;align-items:center;padding:15px 10px;font-weight:900;font-size:13px;text-align:center}
+.zone-content{padding:16px 18px}
+.zone-content strong{font-size:15px;font-weight:900}
+.zone-content p{font-size:13px;color:#555;margin:5px 0 0}
+.note-box{background:#ececea;padding:22px;margin-top:24px}
+.note-box h3{margin:0 0 12px;font-size:16px}
+.note-box ul{margin:0;padding-left:20px}
+.note-box li{font-size:13px;margin-bottom:8px}
+.source-box{border:1px solid var(--border);background:var(--white);padding:22px;font-size:12px;color:#555}
+.source-box h3{font-size:15px;color:var(--black);margin:0 0 12px}
+.source-box ul{padding-left:18px;margin:0}
+.source-box li{margin-bottom:7px}
+.final-verdict{background:var(--lime);padding:25px;margin-top:30px}
+.final-verdict .label{font-size:11px;font-weight:900;letter-spacing:.12em}
+.final-verdict p{font-size:19px;line-height:1.6;font-weight:900;margin:8px 0 0}
+footer{background:var(--black);color:#ccc;padding:35px 24px}
+.footer-inner{max-width:var(--max-width);margin:0 auto}
+.footer-logo{color:var(--white);font-size:18px;font-weight:900;margin-bottom:15px}
+.footer-disclaimer{font-size:11px;line-height:1.8;color:#aaa;padding-bottom:20px;border-bottom:1px solid #444}
+.copyright{font-size:11px;color:#888;margin-top:18px}
+@media (max-width:600px){body{font-size:14px}main{padding:32px 18px 65px}h1{font-size:29px}.conclusion{padding:23px 19px}.zone{grid-template-columns:85px 1fr}}
+</style>
+
+</head>
+<body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.github.io/portal/">← AI研究部 ポータルへ</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a><div class="header-label">AI研究部 HP実験室</div></div></header>
+<main>
+  <div class="report-meta"><span class="report-number">REPORT 020</span><span class="meta-item">買い物・スペック</span><span class="meta-item">2026.12.05</span></div>
+  <h1>同じ商品、買う場所で総額はいくら変わるのか？ 販売店ごとに比べてみた</h1>
+  <p class="lead">前回の単価比較（レポート018）では「容量の選び方」で値段が変わることを見ました。今回はもう一つの軸、「買う場所」です。同じ商品・同じ容量の2Lボトルを6本そろえるといくらになるか、販売店ごとの表示価格で比べて検証しました。</p>
+  <div class="conclusion">
+    <h2>同じ飲み物を6本そろえる総額は、買う場所で最大約890円の差がありました。</h2>
+    <p>伊右衛門2Lでは、6本換算で約1,373円から1,942円まで約570円の差（約1.4倍）。天然水2Lでは、セール価格を含むと約836円から1,726円まで最大約890円の差で、セールを除いた通常価格同士でも約740円の差がありました。ドラッグストア系通販のケース価格は、ネット通販の通常価格とほぼ同水準という結果も出ています。</p>
+    <div class="conclusion-stats">
+      <div class="stat"><span class="stat-label">伊右衛門2L・6本換算の差</span><span class="stat-value">約570<span class="stat-unit">円</span></span></div>
+      <div class="stat"><span class="stat-label">天然水2L・6本換算の最大差（セール含む）</span><span class="stat-value">約890<span class="stat-unit">円</span></span></div>
+      <div class="stat"><span class="stat-label">最も安い6本換算（天然水・セール価格）</span><span class="stat-value">約836<span class="stat-unit">円</span></span></div>
+      <div class="stat"><span class="stat-label">伊右衛門を買い続けた場合の年間の差</span><span class="stat-value">約27,300<span class="stat-unit">円</span></span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-heading"><span class="number">01</span><h2>伊右衛門2Lを6本そろえるといくらか</h2></div>
+    <p>対象はサントリー緑茶「伊右衛門」2L。ケースの入数が店によって違うため、すべて「6本分」の総額に換算して比べました（表示価格・税込）。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>販売店（ケース入数）</th><th>ケース価格</th><th>1本あたり</th><th>6本換算の総額</th></tr></thead>
+      <tbody>
+        <tr class="highlight-row"><td class="provider">たのめーる（9本）</td><td class="price">2,060円</td><td class="price">228.9円</td><td class="price">約1,373円</td></tr>
+        <tr><td class="provider">ヨドバシ.com（9本）</td><td class="price">2,370円</td><td class="price">263.3円</td><td class="price">約1,580円</td></tr>
+        <tr><td class="provider">カウネット（6本）</td><td class="price">1,788円</td><td class="price">298円</td><td class="price">1,788円</td></tr>
+        <tr><td class="provider">モノタロウ（6本）</td><td class="price">1,942円</td><td class="price">323.7円</td><td class="price">1,942円</td></tr>
+      </tbody></table></div>
+    <div class="bar-chart"><div class="chart-title">6本換算の総額（伊右衛門2L・税込）</div>
+      <div class="bar-row"><div class="bar-info"><span>たのめーる</span><span>約1,373円</span></div><div class="bar-track"><div class="bar lime" style="width:70.7%"></div></div></div>
+      <div class="bar-row"><div class="bar-info"><span>ヨドバシ.com</span><span>約1,580円</span></div><div class="bar-track"><div class="bar gray" style="width:81.4%"></div></div></div>
+      <div class="bar-row"><div class="bar-info"><span>カウネット</span><span>1,788円</span></div><div class="bar-track"><div class="bar gray" style="width:92.1%"></div></div></div>
+      <div class="bar-row"><div class="bar-info"><span>モノタロウ</span><span>1,942円</span></div><div class="bar-track"><div class="bar" style="width:100%"></div></div></div>
+      <p class="chart-footnote">同じ商品・同じ容量での比較です。送料は含みません（ヨドバシ.comは配達料金無料）。</p>
+    </div>
+    <div class="calculation"><div class="calculation-title">検算</div>
+      <div class="calc-row"><span>たのめーるの6本換算（2,060円 ÷ 9本 × 6本）</span><span>約1,373円</span></div>
+      <div class="calc-row"><span>モノタロウの6本換算（ケース価格そのまま）</span><span>1,942円</span></div>
+      <div class="calc-row"><span>6本あたりの差（1,942 − 1,373）</span><span>約569円</span></div>
+      <div class="calc-row"><span>週6本ペースを1年続けた場合（569円 × 4回 × 12ヶ月）</span><span>約27,300円</span></div>
+      <div class="calc-result"><span>買う場所の違いは、積み重なると年単位の差になりました</span><span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">02</span><h2>天然水2Lでも、店で総額が変わる</h2></div>
+    <p>もう1商品、サントリー天然水2Lでも同じ方法で比べました。ドラッグストア系通販もここに入っています。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>販売店（ケース入数）</th><th>ケース価格</th><th>1本あたり</th><th>6本換算の総額</th></tr></thead>
+      <tbody>
+        <tr class="highlight-row"><td class="provider">Amazon.co.jp ラベルレス（9本・セール価格）</td><td class="price">1,254円</td><td class="price">139.3円</td><td class="price">約836円</td></tr>
+        <tr><td class="provider">Amazon.co.jp ラベルレス（9本・通常価格）</td><td class="price">1,476円</td><td class="price">164円</td><td class="price">984円</td></tr>
+        <tr><td class="provider">サンドラッグe-shop（6本）</td><td class="price">999円</td><td class="price">166.5円</td><td class="price">999円</td></tr>
+        <tr><td class="provider">ヨドバシ.com（9本）</td><td class="price">1,820円</td><td class="price">202.2円</td><td class="price">約1,213円</td></tr>
+        <tr><td class="provider">モノタロウ（6本）</td><td class="price">1,726円</td><td class="price">287.7円</td><td class="price">1,726円</td></tr>
+      </tbody></table></div>
+    <p class="small-note">Amazon.co.jpの天然水はラベルレス仕様の限定商品です（中身は同じ天然水2L）。セール価格は2026年12月5日時点の期間限定価格で、通常価格は1,476円です。送料は含みません（ヨドバシ.comは配達料金無料）。</p>
+    <div class="key-box"><p>注目したいのはドラッグストア系通販のサンドラッグです。6本999円・1本あたり166.5円は、Amazonの通常価格（1本164円）とほぼ同水準でした。「ドラッグストアなら飲料が安い」とは一概に言えない結果です。</p></div>
+    <p>セールを除いた通常価格同士でも、最も安いAmazon（6本換算984円）と最も高いモノタロウ（1,726円）では742円の差がありました。</p>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">03</span><h2>条件によって結果がどう変わるか</h2></div>
+    <div class="zone-list">
+      <div class="zone"><div class="zone-label">送料</div><div class="zone-content"><strong>送料込みで比べると、順位が変わる場合がありました</strong><p>たのめーる・カウネット・モノタロウは送料が別途かかる場合があります。ヨドバシ.comは配達料金無料で、この差が実質の総額に影響します。</p></div></div>
+      <div class="zone"><div class="zone-label">ポイント</div><div class="zone-content"><strong>ポイント還元を入れると差は縮みます</strong><p>ヨドバシ.comは10%のポイント還元（伊右衛門9本で237ポイント相当）がありました。本ページの総額は表示価格ベースで、ポイントは含んでいません。</p></div></div>
+      <div class="zone"><div class="zone-label">セール</div><div class="zone-content"><strong>ネット通販のセールは大きい一方、期間限定です</strong><p>Amazonの天然水はセールで通常価格から15%下がっていました。通常価格同士で比べるか、セールのタイミングで買うかで見え方は変わるかもしれません。</p></div></div>
+      <div class="zone"><div class="zone-label">店頭単品</div><div class="zone-content"><strong>参考：店頭系の単品価格（宅配アプリ上の表示）</strong><p>配達アプリ上の表示では、スーパーの天然水2L単品が151円、ドラッグストアが140円という表示もありました（約1週間前の表示で、店頭価格そのものとは異なる場合があります）。単品買いとケース買いの境界も、買う場所ごとに違うようです。</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">04</span><h2>注意点</h2></div>
+    <div class="note-box"><h3>数字を読むときの前提</h3><ul>
+      <li>価格はいずれもオンライン販売店の表示価格です。スーパーやドラッグストアの実店舗の店頭価格とは異なります。</li>
+      <li>モノタロウの伊右衛門のみ2026年11月10日時点のページ表示で、他の確認日より時点が古い値です。</li>
+      <li>Amazonの天然水はラベルレス仕様の限定商品で、他店の通常ボトルと容器仕様が異なります。</li>
+      <li>セール価格は期間限定です。通常価格同士の差もあわせて記載しています。</li>
+      <li>価格は変動します。購入時点の表示が最終的な条件です。</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <div class="section-heading"><span class="number">05</span><h2>試算の前提と出典</h2></div>
+    <div class="source-box"><h3>出典・前提（調査時点：2026年12月）</h3><ul>
+      <li>たのめーる（大塚商会）・カウネット「サントリー 伊右衛門」商品ページの表示価格（2026年12月4日確認、税込）</li>
+      <li>ヨドバシ.com「伊右衛門 2L×9本」商品ページ（2026年12月5日確認、税込・配達料金無料）、「サントリー天然水 2.0L×9本」カテゴリページの表示価格（2026年12月5日確認、税込）</li>
+      <li>サンドラッグe-shop（JRE MALL店）「サントリー 天然水 2L 6個セット」商品ページの表示価格（2026年12月2日時点、税込）</li>
+      <li>Amazon.co.jp「サントリー 天然水 ラベルレス 2L×9本」のセール価格情報（2026年12月5日時点、税込。通常価格1,476円）</li>
+      <li>モノタロウ「伊右衛門 緑茶」「サントリー天然水」商品ページの表示価格（伊右衛門は2026年11月10日時点、天然水はページ表示、税込）</li>
+      <li>6本換算の総額・年間の差は、上記の表示価格から割り算・掛け算で算出（検算済み）</li>
+    </ul></div>
+    <div class="final-verdict"><span class="label">RESULT</span><p>同じ飲み物を6本そろえる総額は、買う場所で伊右衛門が約570円、天然水が最大約890円の差。容量の選び方と同じくらい、「どこで買うか」も総額に効く結果でした。</p></div>
+  </section>
+</main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div><p class="footer-disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p><div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+</body>
+</html>
