@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="洗濯はまとめ洗いの方が安いのか。資源エネルギー庁の公式試算をもとに、電気代・水道代・年間の節約額を比較検証。">
+<meta property="og:title" content="洗濯は「まとめ洗い」の方が安いは本当か？｜AI研究部 白黒ラボ">
+<meta property="og:description" content="定格容量6kgの洗濯機で回数を半分にすると、年間の差は約4,510円。そのうち電気は約180円で、大半は水道代 約4,360円でした。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.github.io/shirokuro-lab/report-019.html">
+<meta property="og:image" content="https://ai-kenkyubu.github.io/shirokuro-lab/header.webp">
+<meta name="twitter:card" content="summary_large_image">
+<title>洗濯は「まとめ洗い」の方が安いは本当か？｜白黒ラボ REPORT 019</title>
+<style>
+:root{--bg:#f7f7f5;--white:#ffffff;--black:#171717;--gray:#666666;--lime:#E8FF47;--border:#d9d9d5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.85;font-size:15px}
+a{color:inherit}
+.portal-bar{display:block;background:var(--black);color:var(--lime);padding:11px 20px;font-size:12px;font-weight:800;letter-spacing:.08em;text-decoration:none}
+.portal-inner{max-width:1080px;margin:auto}
+.site-header{background:var(--white);border-bottom:1px solid var(--border);padding:19px 20px}
+.header-inner{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:19px;font-weight:900;letter-spacing:-.04em;text-decoration:none}
+.logo span{display:inline-block;background:var(--black);color:var(--lime);padding:1px 6px;margin-right:5px}
+.header-sub{font-size:10px;color:var(--gray);letter-spacing:.12em;font-weight:700}
+main{max-width:900px;margin:auto;padding:54px 24px 90px}
+.article-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px;font-size:11px;font-weight:800;letter-spacing:.1em}
+.report-label{background:var(--lime);padding:4px 10px;color:var(--black)}
+.meta-item{color:var(--gray)}
+h1{margin:0 0 25px;font-size:clamp(29px,5vw,43px);line-height:1.4;letter-spacing:-.045em;font-weight:900}
+.lead{font-size:16px;line-height:2;color:#444;margin-bottom:35px}
+.conclusion{background:var(--black);color:var(--white);padding:30px 32px;margin:35px 0 55px}
+.conclusion-label{display:inline-block;background:var(--lime);color:var(--black);font-size:11px;font-weight:900;letter-spacing:.12em;padding:3px 10px;margin-bottom:15px}
+.conclusion h2{font-size:22px;line-height:1.55;margin:0 0 15px;font-weight:900}
+.conclusion p{margin:0;color:#dedede;font-size:14px}
+.big-number{color:var(--lime);font-size:clamp(38px,7vw,58px);font-weight:950;line-height:1.3;letter-spacing:-.04em;margin:12px 0}
+.big-number small{font-size:17px;letter-spacing:0}
+.section{margin-top:58px}
+.section-heading{border-bottom:3px solid var(--black);padding-bottom:12px;margin-bottom:24px;font-size:23px;line-height:1.5;font-weight:900;letter-spacing:-.03em}
+.section-heading .num{display:block;color:#888;font-size:11px;letter-spacing:.15em;margin-bottom:4px}
+.section p{margin:0 0 18px}
+.table-wrap{width:100%;overflow-x:auto;margin:25px 0;border:1px solid var(--border);background:var(--white)}
+table{width:100%;min-width:580px;border-collapse:collapse;font-size:13px}
+th,td{padding:14px 15px;text-align:right;border-bottom:1px solid var(--border)}
+th{background:var(--black);color:var(--white);font-weight:800;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#f5f5f2}
+.table-note{color:var(--gray);font-size:11px;margin-top:-15px}
+.result-strip{background:var(--lime);padding:20px 24px;margin:28px 0;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.result-strip span{font-size:13px;font-weight:800}
+.result-strip strong{font-size:27px;font-weight:950;white-space:nowrap}
+.breakdown{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:25px 0}
+.breakdown-card{background:var(--white);border:1px solid var(--border);padding:21px}
+.breakdown-card .label{color:var(--gray);font-size:12px;font-weight:800}
+.breakdown-card .value{font-size:27px;font-weight:950;margin:5px 0;letter-spacing:-.04em}
+.breakdown-card p{font-size:12px;color:var(--gray);margin:0}
+.water-focus{border-left:5px solid var(--lime);background:var(--white);padding:20px 23px;margin:25px 0}
+.water-focus strong{font-size:17px}
+.water-focus p{margin:8px 0 0;font-size:13px}
+.cost-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:25px 0}
+.cost-card{background:var(--white);border:1px solid var(--border);padding:22px}
+.cost-card h3{font-size:17px;margin:0 0 16px;font-weight:900;border-bottom:2px solid var(--black);padding-bottom:10px}
+.cost-line{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:8px 0;border-bottom:1px solid #eee}
+.cost-line:last-child{border-bottom:none}
+.cost-line strong{font-size:13px;white-space:nowrap}
+.cost-caption{color:var(--gray);font-size:11px;margin-top:10px}
+.bar-chart{background:var(--white);padding:24px;border:1px solid var(--border);margin:25px 0}
+.bar-row{margin-bottom:20px}
+.bar-row:last-child{margin-bottom:0}
+.bar-title{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:7px}
+.bar-track{width:100%;height:15px;background:#e8e8e5}
+.bar-fill{height:100%;background:var(--black)}
+.bar-fill.lime{background:#b5ca19}
+.bar-fill.gray{background:#999}
+.bar-caption{font-size:11px;color:var(--gray);margin-top:15px}
+.point-list{list-style:none;padding:0;margin:25px 0}
+.point-list li{position:relative;padding:15px 15px 15px 42px;border-bottom:1px solid var(--border)}
+.point-list li::before{content:"■";position:absolute;left:12px;top:16px;font-size:12px;color:#777}
+.point-list strong{display:block;margin-bottom:3px}
+.note-box{background:#eeeeeb;padding:22px 25px;margin:25px 0}
+.note-box h3{font-size:15px;margin:0 0 12px;font-weight:900}
+.note-box ul{margin:0;padding-left:20px;font-size:13px}
+.note-box li{margin:7px 0}
+.caution{border:1px solid var(--black);padding:22px 24px;margin:25px 0;background:var(--white)}
+.caution-title{display:flex;align-items:center;gap:9px;font-weight:900;margin-bottom:12px}
+.caution-title span{background:var(--black);color:var(--lime);padding:2px 8px;font-size:11px}
+.caution p{font-size:13px;margin-bottom:10px}
+.caution p:last-child{margin-bottom:0}
+.source-box{background:var(--white);border:1px solid var(--border);padding:24px;font-size:12px;color:#555}
+.source-box h3{color:var(--black);font-size:15px;margin:0 0 12px}
+.source-box ol{padding-left:20px;margin:0}
+.source-box li{margin-bottom:9px}
+.source-box a{overflow-wrap:anywhere;text-decoration:underline}
+.final-summary{background:var(--black);color:var(--white);padding:28px 30px;margin-top:60px}
+.final-summary h2{font-size:20px;margin:0 0 15px;font-weight:900}
+.final-summary p{font-size:14px;color:#ddd;margin:0}
+.final-summary strong{color:var(--lime)}
+.site-footer{background:var(--black);color:#ccc;padding:35px 20px;font-size:11px}
+.footer-inner{max-width:1080px;margin:auto}
+.footer-name{color:var(--white);font-size:15px;font-weight:900;margin-bottom:12px}
+.footer-disclaimer{line-height:1.9;margin-bottom:15px}
+.copyright{border-top:1px solid #444;padding-top:15px;color:#999}
+@media (max-width:600px){main{padding:35px 17px 65px}.header-sub{display:none}h1{font-size:29px}.lead{font-size:14px}.conclusion{padding:24px 21px}.conclusion h2{font-size:19px}.section{margin-top:45px}.section-heading{font-size:20px}.breakdown,.cost-grid{grid-template-columns:1fr}.result-strip{align-items:flex-start;flex-direction:column;gap:4px}}
+</style>
+</head>
+<body>
+<a class="portal-bar" href="https://ai-kenkyubu.github.io/portal/"><div class="portal-inner">← AI研究部 ポータルへ</div></a>
+<header class="site-header"><div class="header-inner"><a class="logo" href="index.html"><span>白黒</span>ラボ</a><div class="header-sub">日常のモヤモヤ数値化研究所</div></div></header>
+<main>
+  <div class="article-meta"><span class="report-label">REPORT 019</span><span class="meta-item">生活の通説</span><span class="meta-item">2026.12.05</span></div>
+  <h1>洗濯は「まとめ洗い」の方が安いは本当か？ 回数を半分にした年間の差を調べた</h1>
+  <p class="lead">洗濯物が少ない日でも洗濯機を回すのか、それとも数日分をまとめて洗うのか。洗濯の回数を減らせば、水道代や電気代にも差が出ると考えられます。では、毎日少量を洗う場合と、容量の8割までまとめて洗う場合では、年間でどれほどの金額差になるのでしょうか。資源エネルギー庁の省エネ試算をもとに検証します。</p>
+  <section class="conclusion">
+    <span class="conclusion-label">検証結果 / CONCLUSION</span>
+    <h2>まとめ洗いによる年間の差は約4,510円。大半は水道代だった。</h2>
+    <div class="big-number">約4,510円<small> / 年間</small></div>
+    <p>定格容量6kgの洗濯機で、容量の4割を毎日洗う場合と、8割までまとめて洗って回数を半分にする場合の比較。年間の差は電気代約180円、水道代約4,360円という内訳になりました。</p>
+  </section>
+  <section class="section">
+    <h2 class="section-heading"><span class="num">01 / COMPARISON</span>まずは年間の比較結果</h2>
+    <p>今回の比較条件は、定格容量6kgの洗濯機です。一方は容量の4割にあたる洗濯物を毎日洗い、もう一方は容量の8割まで洗濯物をためて、洗濯回数を半分にします。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>項目</th><th>少量を毎日</th><th>まとめ洗い</th><th>年間の差</th></tr></thead>
+      <tbody>
+        <tr><td>電気</td><td>基準</td><td>少なくなる</td><td><strong>約180円減</strong></td></tr>
+        <tr><td>電力使用量</td><td>基準</td><td>少なくなる</td><td>5.88kWh減</td></tr>
+        <tr><td>水道</td><td>基準</td><td>少なくなる</td><td><strong>約4,360円減</strong></td></tr>
+        <tr><td>水使用量</td><td>基準</td><td>少なくなる</td><td>16.75m³減</td></tr>
+        <tr><td><strong>合計</strong></td><td>基準</td><td>少なくなる</td><td><strong>約4,510円減</strong></td></tr>
+      </tbody></table></div>
+    <p class="table-note">※少量を毎日洗うケースを基準とした年間の差。金額は公式試算の目安です（四捨五入の関係で内訳の合計と一致しない場合があります）。</p>
+    <div class="result-strip"><span>1年間で発生する費用の差</span><strong>約4,510円</strong></div>
+    <p>年間約4,510円という数字を見ると、一定の差があることが分かります。ただし、内訳を見ると電気代と水道代では差の大きさが大きく異なります。</p>
+  </section>
+  <section class="section">
+    <h2 class="section-heading"><span class="num">02 / BREAKDOWN</span>差額の大部分は水道代</h2>
+    <p>年間の差額を電気代と水道代に分けると、水道代が圧倒的に大きい結果になりました。</p>
+    <div class="breakdown">
+      <div class="breakdown-card"><div class="label">電気代の差</div><div class="value">約180円</div><p>年間5.88kWhの電力使用量削減</p></div>
+      <div class="breakdown-card"><div class="label">水道代の差</div><div class="value">約4,360円</div><p>年間16.75m³の水使用量削減</p></div>
+    </div>
+    <div class="bar-chart">
+      <div class="bar-row"><div class="bar-title"><span>水道代</span><span>約4,360円</span></div><div class="bar-track"><div class="bar-fill lime" style="width:96.7%"></div></div></div>
+      <div class="bar-row"><div class="bar-title"><span>電気代</span><span>約180円</span></div><div class="bar-track"><div class="bar-fill gray" style="width:4%"></div></div></div>
+      <p class="bar-caption">※電気代・水道代の合計を約4,510円として比較した概算グラフ。</p>
+    </div>
+    <div class="water-focus"><strong>年間の差額の約97％が水道代</strong><p>まとめ洗いによる金額差は、電気の消費を抑える効果よりも、洗濯回数を減らすことで水の使用量を抑える効果が中心でした。</p></div>
+    <p>電気代の差は年間約180円で、月あたりに換算すると約15円です。一方、水道代は年間約4,360円で、月あたり約363円となります。このモデルケースでは、まとめ洗いの経済的な差を生み出している主な要素は水道代でした。</p>
+  </section>
+  <section class="section">
+    <h2 class="section-heading"><span class="num">03 / PER WASH</span>1回あたりの洗濯コストは？</h2>
+    <p>洗濯機の種類によっても、水の使用量や1回あたりの費用は異なります。縦型洗濯機とドラム式洗濯機の一般的な目安を比較します。</p>
+    <div class="cost-grid">
+      <div class="cost-card"><h3>縦型洗濯機</h3>
+        <div class="cost-line"><span>使用水量</span><strong>約90〜120L</strong></div>
+        <div class="cost-line"><span>電気代</span><strong>約2〜3.4円</strong></div>
+        <div class="cost-line"><span>水道代</span><strong>約24〜31円</strong></div>
+        <p class="cost-caption">1回あたりの目安</p></div>
+      <div class="cost-card"><h3>ドラム式洗濯機</h3>
+        <div class="cost-line"><span>使用水量</span><strong>約55〜85L</strong></div>
+        <div class="cost-line"><span>電気代</span><strong>約2〜2.5円</strong></div>
+        <div class="cost-line"><span>水道代</span><strong>約14〜22円</strong></div>
+        <p class="cost-caption">1回あたりの目安</p></div>
+    </div>
+    <p>どちらのタイプでも、1回あたりの費用は電気代より水道代の方が大きい傾向です。特に縦型洗濯機では、水の使用量が比較的多いため、洗濯回数の違いが水道代に反映されやすいと考えられます。</p>
+    <div class="note-box"><h3>1回あたりの費用の特徴</h3><ul>
+      <li>縦型は水量が多く、水道代の割合が大きい</li>
+      <li>ドラム式は使用水量が比較的少ない</li>
+      <li>どちらも電気代より水道代が大きい傾向</li>
+      <li>実際の金額は機種・設定・水道料金によって変わる</li>
+    </ul></div>
+  </section>
+  <section class="section">
+    <h2 class="section-heading"><span class="num">04 / OTHER FACTORS</span>乾燥機能を使う場合はどうなる？</h2>
+    <p>洗濯機の電気使用量を考えるうえで、乾燥機能の有無も大きな要素です。資源エネルギー庁の同じ公式試算では、乾燥まで使用した場合にも、回数を減らすことで年間の差が示されています。</p>
+    <div class="breakdown">
+      <div class="breakdown-card"><div class="label">乾燥まで使用した場合の年間差</div><div class="value">約1,300円</div><p>電気代の差</p></div>
+      <div class="breakdown-card"><div class="label">電力使用量の差</div><div class="value">41.98kWh</div><p>年間の電力削減量</p></div>
+    </div>
+    <p>洗濯そのものの電気代の差は年間約180円でしたが、乾燥まで含めた公式試算では約1,300円の差になります。これは、乾燥工程の電力使用量が洗濯工程に比べて大きいことが背景にあります。</p>
+    <div class="water-focus"><strong>乾燥機能の使用は電気代に影響する</strong><p>洗濯回数だけでなく、乾燥機能をどの程度使用するかによっても、年間の電気代は変わります。</p></div>
+  </section>
+  <section class="section">
+    <h2 class="section-heading"><span class="num">05 / CONDITIONS</span>まとめ洗いの差が変わる4つの条件</h2>
+    <p>今回の約4,510円という結果は、特定の条件を設定したモデルケースです。実際の家庭では、次のような条件によって差額が変わります。</p>
+    <ul class="point-list">
+      <li><strong>① 洗濯機の機種・水量設定</strong>少量の洗濯物に合わせて水量を自動で減らす機種では、毎日洗う場合とまとめ洗いの水使用量の差が小さくなる場合があります。</li>
+      <li><strong>② 水道料金の地域差</strong>水道料金は自治体や契約条件によって異なります。同じ水量を削減しても、年間の金額差は地域によって変わります。</li>
+      <li><strong>③ 洗濯物の色柄分け・種類</strong>白物と色柄物、タオルと衣類などを分けて洗う家庭では、洗濯回数を半分にできない場合があります。その場合、今回の試算ほどの差が出ない可能性があります。</li>
+      <li><strong>④ 乾燥機能の使用頻度</strong>乾燥まで使用する場合は、洗濯だけの場合より電気使用量の影響が大きくなります。乾燥方式や機種によっても消費電力量は異なります。</li>
+    </ul>
+  </section>
+  <section class="section">
+    <h2 class="section-heading"><span class="num">06 / CAUTION</span>まとめ洗いで気をつけたい点</h2>
+    <div class="caution">
+      <div class="caution-title"><span>注意</span>洗濯物の量と洗浄力の関係</div>
+      <p>今回の公式試算は、定格容量6kgに対して8割までの洗濯物を入れる条件です。洗濯物を詰め込みすぎると、衣類が十分に動かず、汚れ落ちが低下する場合があります。</p>
+      <p>また、洗剤は製品の表示に沿った適量が前提です。洗剤を多く入れても洗浄力が比例して増えるわけではなく、溶け残りやすすぎ残しにつながる場合があります。</p>
+      <p>洗濯機の定格容量を超える使い方や、洗濯物を過度に詰め込む条件は、今回の比較には含まれていません。</p>
+    </div>
+    <div class="note-box"><h3>今回の試算の前提条件</h3><ul>
+      <li>定格容量6kgの洗濯機</li>
+      <li>少量洗いは容量の4割を毎日洗濯</li>
+      <li>まとめ洗いは容量の8割までためて洗濯回数を半分にする</li>
+      <li>電気料金は31円/kWhの目安単価</li>
+      <li>水道料金は資源エネルギー庁の公式試算条件</li>
+      <li>乾燥機能を使用しない洗濯の比較を基本とする</li>
+    </ul></div>
+  </section>
+  <section class="section">
+    <h2 class="section-heading"><span class="num">07 / SOURCE &amp; METHOD</span>出典・検算方法</h2>
+    <div class="source-box"><h3>参照資料</h3><ol>
+      <li>資源エネルギー庁 省エネポータルサイト「洗濯機・掃除機｜無理のない省エネ節約」 https://www.enecho.meti.go.jp/category/saving_and_new/saving/general/howto/cleaning/index.html（2026年12月5日確認）</li>
+      <li>全国家庭電気製品公正取引協議会 電気料金の目安単価：31円/kWh</li>
+      <li>1回あたりの水量・費用の目安は、調査担当AIが集めたメーカー仕様・業界目安の範囲値</li>
+    </ol><p style="margin-top:15px;">確認日：2026年12月5日</p></div>
+    <p style="margin-top:20px;">電気代については、年間の電力削減量5.88kWhに、目安単価31円/kWhを掛けて検算しました。</p>
+    <div class="note-box"><h3>電気代の検算</h3>
+      <p style="font-size:14px;font-weight:800;margin-bottom:8px;">5.88kWh × 31円/kWh ＝ 182.28円</p>
+      <p style="font-size:12px;margin:0;">端数を丸めると約180円となり、公式試算の金額と一致します。</p>
+    </div>
+    <p>水道代は年間16.75m³の削減量に対して約4,360円という公式試算値を使用しています。水道料金は地域によって異なるため、すべての家庭で同じ金額になるわけではありません。</p>
+  </section>
+  <section class="final-summary">
+    <h2>今回の検証まとめ</h2>
+    <p>定格容量6kgの洗濯機を使い、容量の4割を毎日洗うケースと、8割までまとめて回数を半分にするケースでは、年間約<strong>4,510円</strong>の差が確認できました。<br><br>その内訳は電気代が約180円、水道代が約4,360円。差額の大半は水道代によるものでした。<br><br>一方、洗濯機の自動水量調整、地域ごとの水道料金、色柄分けや乾燥機能の使用状況によって結果は変わります。<br><br>「まとめ洗いの方が安い」という通説は、今回の公式試算の条件では数字として確認できました。ただし、年間約4,510円という差は、あくまで特定条件でのモデルケースです。</p>
+  </section>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+  <div class="footer-name">AI研究部 白黒ラボ</div>
+  <div class="footer-disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</div>
+  <div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div>
+</div></footer>
+</body>
+</html>
