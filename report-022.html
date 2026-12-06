@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="セールのまとめ買いは洗濯洗剤で約7%安い結果でした。ただしケース買いが1パック約57%高い例もあり、捨てる割合が約7%を超えると得が消える損益分岐を検証します。">
+<meta property="og:title" content="セールで日用品をまとめ買うと本当に得か？ 実質単価と廃棄リスクで検証｜AI研究部 白黒ラボ">
+<meta property="og:description" content="洗濯洗剤のセール2個セットは単品×2より413円（約7.0%）安い結果でした。一方、トイレットペーパーのケース買いは1パックあたり約57%高い例もありました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.github.io/shirokuro-lab/report-022.html">
+<title>セールで日用品をまとめ買うと本当に得か？ 実質単価と廃棄リスクで検証｜白黒ラボ REPORT 022</title>
+<style>
+:root{--bg:#f7f7f5;--white:#ffffff;--black:#171717;--gray:#666666;--light:#ededeb;--line:#ddddda;--lime:#E8FF47}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.85;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);color:var(--lime);padding:11px 20px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.portal-bar a{color:var(--lime);text-decoration:none}
+.portal-bar a:hover{text-decoration:underline}
+.site-header{max-width:1080px;margin:0 auto;padding:23px 24px;border-bottom:1px solid var(--line)}
+.site-name{font-size:19px;font-weight:900;letter-spacing:.04em;text-decoration:none}
+.site-subtitle{display:block;margin-top:2px;color:var(--gray);font-size:11px;letter-spacing:.12em}
+.container{width:min(900px,calc(100% - 40px));margin:0 auto}
+.article-header{padding:62px 0 38px}
+.report-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;font-size:12px;font-weight:800;letter-spacing:.1em}
+.report-number{background:var(--lime);padding:5px 10px}
+.report-category,.report-date{color:var(--gray)}
+h1{margin:0;font-size:clamp(29px,5vw,43px);line-height:1.4;font-weight:900;letter-spacing:-.045em}
+.lead{margin:20px 0 0;color:var(--gray);font-size:15px}
+.conclusion{margin:0 0 54px;padding:30px 32px;background:var(--black);color:var(--white)}
+.conclusion-label{display:inline-block;margin-bottom:15px;padding:3px 9px;background:var(--lime);color:var(--black);font-size:11px;font-weight:900;letter-spacing:.12em}
+.conclusion p{margin:0;font-size:clamp(19px,3vw,25px);line-height:1.75;font-weight:800}
+.conclusion strong{color:var(--lime)}
+section{margin-bottom:58px}
+.section-heading{display:flex;align-items:center;gap:13px;margin:0 0 23px;padding-bottom:13px;border-bottom:2px solid var(--black);font-size:24px;line-height:1.45;font-weight:900;letter-spacing:-.025em}
+.section-heading .number{color:#999999;font-size:13px;letter-spacing:.08em}
+h3{margin:28px 0 12px;font-size:18px;font-weight:900}
+p{margin:0 0 17px}
+.table-wrap{width:100%;overflow-x:auto;margin:22px 0 12px;border:1px solid var(--line);background:var(--white)}
+table{width:100%;min-width:650px;border-collapse:collapse;font-size:13px;line-height:1.65}
+th,td{padding:14px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{background:#eaeae7;font-weight:900;white-space:nowrap}
+td.numeric,th.numeric{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:none}
+.highlight-cell{background:#f4f8d9;font-weight:900}
+.table-note{color:var(--gray);font-size:12px}
+.calc-box{margin:22px 0;padding:22px 24px;background:var(--white);border-left:4px solid var(--black)}
+.calc-box .calc-title{margin-bottom:8px;font-size:13px;font-weight:900}
+.formula{font-size:18px;font-weight:900;line-height:1.8}
+.formula small{display:block;color:var(--gray);font-size:12px;font-weight:500}
+.comparison-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:24px 0}
+.comparison-card{padding:21px;background:var(--white);border:1px solid var(--line)}
+.comparison-card .card-label{color:var(--gray);font-size:12px;font-weight:800}
+.comparison-card .card-value{margin:7px 0;font-size:27px;line-height:1.4;font-weight:900;letter-spacing:-.04em}
+.comparison-card .card-description{color:var(--gray);font-size:12px}
+.notice{margin:22px 0;padding:20px 22px;background:#ededeb}
+.notice-title{margin-bottom:8px;font-weight:900}
+.notice p:last-child{margin-bottom:0}
+.callout{padding:23px 25px;border:1px solid var(--black);background:var(--white)}
+.callout-title{margin-bottom:10px;font-size:16px;font-weight:900}
+.callout strong{background:linear-gradient(transparent 60%,var(--lime) 60%)}
+.zone-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.zone{padding:17px 15px;background:var(--white);border:1px solid var(--line)}
+.zone-label{margin-bottom:7px;font-size:11px;color:var(--gray);font-weight:800}
+.zone p{margin:0;font-size:13px;font-weight:700;line-height:1.7}
+.source-list{padding-left:20px}
+.source-list li{margin-bottom:10px}
+.disclaimer-box{margin-top:35px;padding:20px;border:1px solid var(--line);background:var(--white);font-size:12px;color:var(--gray)}
+.article-footer{margin-top:80px;padding:35px 20px;background:var(--black);color:var(--white)}
+.footer-inner{max-width:900px;margin:0 auto}
+.footer-name{margin-bottom:15px;font-size:17px;font-weight:900}
+.footer-disclaimer{color:#c7c7c7;font-size:11px;line-height:1.9}
+.copyright{margin-top:20px;padding-top:15px;border-top:1px solid #444;color:#aaaaaa;font-size:11px}
+@media (max-width:650px){.site-header{padding:18px 20px}.container{width:calc(100% - 36px)}.article-header{padding:43px 0 28px}h1{font-size:29px}.conclusion{padding:23px 21px;margin-bottom:43px}.section-heading{font-size:21px}.comparison-grid{grid-template-columns:1fr}.zone-list{grid-template-columns:1fr}section{margin-bottom:45px}}
+</style>
+</head>
+<body>
+
+<div class="portal-bar">
+  <a href="https://ai-kenkyubu.github.io/portal/">← AI研究部 ポータルへ</a>
+</div>
+
+<header class="site-header">
+  <a class="site-name" href="index.html">AI研究部 白黒ラボ</a>
+  <span class="site-subtitle">日常のモヤモヤ数値化研究所</span>
+</header>
+
+<main class="container">
+
+  <header class="article-header">
+    <div class="report-meta">
+      <span class="report-number">REPORT 022</span>
+      <span class="report-category">お金・節約</span>
+      <span class="report-date">2026.12.06</span>
+    </div>
+    <h1>セールで日用品をまとめ買うと本当に得か？ 実質単価と廃棄リスクで検証</h1>
+    <p class="lead">セール時のまとめ買いは、通常時の都度買いと比べて実質単価はどれだけ下がるのか。そして、どれだけ捨てると得が消えるのか。販売店の表示価格と廃棄リスクの損益分岐で検証します。</p>
+  </header>
+
+  <div class="conclusion">
+    <span class="conclusion-label">CONCLUSION｜検証結果</span>
+    <p>セールのまとめ買いは洗濯洗剤で<strong>約7%の割引</strong>でした。ただし損得は「まとめ買いかどうか」では決まらず、同じ店でも<strong>ケース買いが1パック約57%高い</strong>例がありました。捨てる割合が割引率（今回は約7%）を超えると、まとめ買いの得は消えます。</p>
+  </div>
+
+  <section>
+    <h2 class="section-heading"><span class="number">01</span> 今回の検証条件</h2>
+    <p>今回は「セール価格 vs 通常価格」と「使い切れず捨てるリスク」を軸に、日用品2品目を比べました。これまでの大容量パック比較（REPORT 016）や単価比較（REPORT 018）とは切り口を変え、セール時にまとめて買う場合の実質単価を追います。</p>
+    <p>対象は洗濯洗剤とトイレットペーパーです。価格はすべて販売店ページを直接開いて確認した税込表示価格で、確認日はいずれも2026年12月6日です。</p>
+    <div class="comparison-grid">
+      <div class="comparison-card">
+        <div class="card-label">商品1｜洗濯洗剤</div>
+        <div class="card-value">約7.0%安い</div>
+        <div class="card-description">セール2個セット vs 単品×2（LOHACO）</div>
+      </div>
+      <div class="comparison-card">
+        <div class="card-label">商品2｜トイレットペーパー</div>
+        <div class="card-value">約57%高い</div>
+        <div class="card-description">ケース買い1パックあたり vs 単品パック（ヨドバシ.com）</div>
+      </div>
+    </div>
+    <div class="notice">
+      <div class="notice-title">対象についての注意</div>
+      <p>本編の対象は日用品に限ります。食品のまとめ買いは賞味期限切れの廃棄が起きやすいため、別問題として扱います。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">02</span> 洗濯洗剤：セール2個セットは約7%安い</h2>
+    <p>花王 アタックZERO ドラム式専用 詰め替え メガジャンボ 2300gを、LOHACOの表示価格で比べました。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>買い方</th><th class="numeric">価格</th><th class="numeric">1個あたり</th><th class="numeric">1gあたり</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>通常・単品1個</td><td class="numeric">2,971円</td><td class="numeric">2,971円</td><td class="numeric">1.292円</td></tr>
+          <tr><td>通常・2個セット</td><td class="numeric">5,820円</td><td class="numeric">2,910円</td><td class="numeric">1.265円</td></tr>
+          <tr><td>セール・2個セット（「（セール）」表示・本気プライス）</td><td class="numeric highlight-cell">5,529円</td><td class="numeric highlight-cell">2,764.5円</td><td class="numeric highlight-cell">1.202円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※価格は税込。単品価格2,971円はLOHACOの複数商品ページの関連表示で一貫して確認。セール価格5,529円は商品ページを直接開いて確認（2026-12-06）。</p>
+    <h3>単品×2との差</h3>
+    <div class="calc-box">
+      <div class="calc-title">セール2個セット vs 単品×2</div>
+      <div class="formula">5,942円 − 5,529円 = 413円<small>単品2,971円×2＝5,942円／413円 ÷ 5,942円 ＝ 6.95% ≒ 約7.0%安い</small></div>
+    </div>
+    <p>セール2個セットは、単品を2個買う場合と比べて413円、約7.0%安い結果でした。通常の2個セット（5,820円）と比べても291円、5.0%安くなっています（291円 ÷ 5,820円 ＝ 5.0%）。</p>
+    <h3>送料で順位が変わる場合</h3>
+    <div class="notice">
+      <div class="notice-title">送料条件</div>
+      <p>LOHACOは税込3,780円以上で基本配送料550円が無料です。単品1個（2,971円）だけだと送料が乗り、実質3,521円になる場合があります。セール2個セット（5,529円）は送料無料圏でした。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">03</span> トイレットペーパー：ケース買いが約57%高い例</h2>
+    <p>大王製紙 エリエール トイレットティシュー 30m 12ロール ダブルを、ヨドバシ.comの表示価格で比べました。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>買い方</th><th class="numeric">価格</th><th class="numeric">1パックあたり</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>単品パック（12ロール、香りつき小売向け）</td><td class="numeric">725円</td><td class="numeric highlight-cell">725円</td></tr>
+          <tr><td>業務用ケース（12ロール×6パック、無香料）</td><td class="numeric">6,820円</td><td class="numeric">約1,136.7円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※価格は税込、いずれもヨドバシ.comの商品ページを直接開いて確認（2026-12-06）。ヨドバシ.comは配達料金無料・ゴールドポイント10%還元（単品73pt／ケース682pt）。</p>
+    <div class="calc-box">
+      <div class="calc-title">ケース買い1パックあたりの計算</div>
+      <div class="formula">6,820円 ÷ 6パック = 約1,136.7円<small>単品との差 約411.7円／1,136.7円 ÷ 725円 ＝ 1.568 ≒ 約57%高い</small></div>
+    </div>
+    <p>ケース買いの1パックあたりは単品より約411.7円、約57%高い結果でした。単品6パック分は4,350円で、ケースとの差は2,470円です。</p>
+    <p>ポイント込みの実質価格でも順位は変わりませんでした（単品 実質652円／ケース1パックあたり実質約1,023円）。</p>
+    <div class="notice">
+      <div class="notice-title">仕様の違いについての注意</div>
+      <p>ケース版は無香料の業務用仕様で、小売向け単品（香りつき）と完全同一ではありません。ただし「まとめ買い＝単価が下がる」とは限らない実例として有効と考えます。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">04</span> 廃棄リスクの損益分岐</h2>
+    <p>まとめ買いで安く買えても、使い切れずに捨てる分が出ると実質単価は上がります。その境界をモデル計算で確認します。</p>
+    <div class="calc-box">
+      <div class="calc-title">実質単価と損益分岐の考え方</div>
+      <div class="formula">実質単価 ＝ 購入単価 ÷（1 − 捨てる割合）<small>損益分岐の廃棄率 ＝ 割引率と一致する</small></div>
+    </div>
+    <p>洗剤セール（割引率 約7.0%）の場合、使い切れずに捨てる割合が約7%を超えると、都度買いより割高になります。逆に言えば7%までなら捨ててもトントンという計算です。</p>
+    <div class="callout">
+      <div class="callout-title">日用品は廃棄率を抑えやすい品目でした</div>
+      <p>洗濯洗剤・トイレットペーパー・ティッシュのような日用品は食品と違い消費期限の制約が緩く、置き場所さえあれば廃棄率はほぼ0に抑えられる傾向があります。リスクが現実になるのは「引っ越し・好みの変更・収納不足で処分」といったケースかもしれませんね。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">05</span> 年換算モデル</h2>
+    <p>消費ペースを仮定したモデル試算で、年間の金額に換算しました。前提を明記した試算であり、実際の金額は家庭の使用量で変わります。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>品目・前提</th><th class="numeric">都度買い・単品買い</th><th class="numeric">まとめ買い</th><th class="numeric">年間の差</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>洗濯洗剤<br>2300gを2か月に1個使う世帯（年6個）</td><td class="numeric">17,826円<br><small>2,971円×6</small></td><td class="numeric">16,587円<br><small>2,764.5円×6</small></td><td class="numeric highlight-cell">約1,239円<br>まとめ買いが安い</td></tr>
+          <tr><td>トイレットペーパー<br>月1パック使う世帯（年12パック）</td><td class="numeric">8,700円<br><small>725円×12</small></td><td class="numeric">約13,640円<br><small>約1,136.7円×12</small></td><td class="numeric highlight-cell">約4,940円<br>ケース買いが高い</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※年換算は消費ペースを仮定したモデル試算です。</p>
+    <p>同じ「まとめ買い」でも、洗剤のセールでは年間約1,239円の差で安くなり、トイレットペーパーのケース買いでは年間約4,940円高いという、逆の結果になりました。</p>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">06</span> 白黒ラボの検証まとめ</h2>
+    <p>今回の確認では、セールのまとめ買いは洗剤で約7%の割引でした。ただし損得は「まとめ買いかどうか」では決まらず、同じ店でもケース買いが1パック約57%高くなる例がありました。</p>
+    <p>もう一つの境界は廃棄率です。捨てる割合が割引率（今回は約7%）を超えると、まとめ買いの得は消えます。日用品は置き場所さえあれば廃棄率をほぼ0に抑えられる傾向があるため、セール価格と1パックあたりの単価をその都度比べることが、損得を見分ける手がかりになるかもしれませんね。</p>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">07</span> 前提条件・出典</h2>
+    <h3>注意点</h3>
+    <ul>
+      <li>価格はオンライン販売店の表示価格（税込、2026-12-06確認）。実店舗の店頭価格・セール価格とは異なります。</li>
+      <li>セール価格は期間・在庫で変わります。本編のセール価格は確認時点の表示です。</li>
+      <li>年換算は消費ペースを仮定したモデル試算で、実際の金額は家庭の使用量で変わります。</li>
+      <li>ヨドバシのケース版は無香料の業務用仕様で単品と完全同一ではありません。</li>
+    </ul>
+    <h3>参考資料・出典</h3>
+    <ul class="source-list">
+      <li><strong>洗濯洗剤の価格：</strong>LOHACO 商品ページ（花王 アタックZERO ドラム式専用 詰め替え メガジャンボ 2300g）。単品・2個セット・セール2個セットの表示価格を2026-12-06に確認。</li>
+      <li><strong>トイレットペーパーの価格：</strong>ヨドバシ.com 商品ページ（大王製紙 エリエール トイレットティシュー 30m 12ロール ダブル）。単品パック・業務用ケースの表示価格を2026-12-06に確認。</li>
+    </ul>
+    <div class="disclaimer-box">
+      <strong>数値について</strong><br>
+      本記事の金額は、確認した表示価格とモデル条件に基づく試算です。実際の価格や損得は、販売店、時期、使用量、保管条件などによって異なります。見出し数字はすべて販売店ページを直接確認した数値と、その検算のみを使用しています。未確認の数値は使っていません。
+    </div>
+  </section>
+
+</main>
+
+<footer class="article-footer">
+  <div class="footer-inner">
+    <div class="footer-name">AI研究部 白黒ラボ</div>
+    <p class="footer-disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+    <div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div>
+  </div>
+</footer>
+
+</body>
+</html>
