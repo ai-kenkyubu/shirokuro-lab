@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="電力会社の見直しと家電の省エネ買い替え、年間節約額を数字で比較。電気料金プラン、冷蔵庫、エアコンの節約効果と本体代の回収期間を検証します。">
+<meta property="og:title" content="電力会社の見直しと家電の省エネ買い替え、年間節約額が大きいのはどっち？｜AI研究部 白黒ラボ">
+<meta property="og:description" content="月400kWh使う世帯でプランの単価が2円/kWh下がると年9,600円の差。冷蔵庫とエアコンの買い替え合計は年約7,750〜9,300円の差でした。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.github.io/shirokuro-lab/report-021.html">
+<title>電力会社の見直しと家電の省エネ買い替え、年間節約額が大きいのはどっち？｜白黒ラボ REPORT 021</title>
+<style>
+:root{--bg:#f7f7f5;--white:#ffffff;--black:#171717;--gray:#666666;--light:#ededeb;--line:#ddddda;--lime:#E8FF47}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.85;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);color:var(--lime);padding:11px 20px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.portal-bar a{color:var(--lime);text-decoration:none}
+.portal-bar a:hover{text-decoration:underline}
+.site-header{max-width:1080px;margin:0 auto;padding:23px 24px;border-bottom:1px solid var(--line)}
+.site-name{font-size:19px;font-weight:900;letter-spacing:.04em;text-decoration:none}
+.site-subtitle{display:block;margin-top:2px;color:var(--gray);font-size:11px;letter-spacing:.12em}
+.container{width:min(900px,calc(100% - 40px));margin:0 auto}
+.article-header{padding:62px 0 38px}
+.report-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;font-size:12px;font-weight:800;letter-spacing:.1em}
+.report-number{background:var(--lime);padding:5px 10px}
+.report-category,.report-date{color:var(--gray)}
+h1{margin:0;font-size:clamp(29px,5vw,43px);line-height:1.4;font-weight:900;letter-spacing:-.045em}
+.lead{margin:20px 0 0;color:var(--gray);font-size:15px}
+.conclusion{margin:0 0 54px;padding:30px 32px;background:var(--black);color:var(--white)}
+.conclusion-label{display:inline-block;margin-bottom:15px;padding:3px 9px;background:var(--lime);color:var(--black);font-size:11px;font-weight:900;letter-spacing:.12em}
+.conclusion p{margin:0;font-size:clamp(19px,3vw,25px);line-height:1.75;font-weight:800}
+.conclusion strong{color:var(--lime)}
+section{margin-bottom:58px}
+.section-heading{display:flex;align-items:center;gap:13px;margin:0 0 23px;padding-bottom:13px;border-bottom:2px solid var(--black);font-size:24px;line-height:1.45;font-weight:900;letter-spacing:-.025em}
+.section-heading .number{color:#999999;font-size:13px;letter-spacing:.08em}
+h3{margin:28px 0 12px;font-size:18px;font-weight:900}
+p{margin:0 0 17px}
+.table-wrap{width:100%;overflow-x:auto;margin:22px 0 12px;border:1px solid var(--line);background:var(--white)}
+table{width:100%;min-width:650px;border-collapse:collapse;font-size:13px;line-height:1.65}
+th,td{padding:14px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{background:#eaeae7;font-weight:900;white-space:nowrap}
+td.numeric,th.numeric{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:none}
+.highlight-cell{background:#f4f8d9;font-weight:900}
+.table-note{color:var(--gray);font-size:12px}
+.calc-box{margin:22px 0;padding:22px 24px;background:var(--white);border-left:4px solid var(--black)}
+.calc-box .calc-title{margin-bottom:8px;font-size:13px;font-weight:900}
+.formula{font-size:18px;font-weight:900;line-height:1.8}
+.formula small{display:block;color:var(--gray);font-size:12px;font-weight:500}
+.comparison-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:24px 0}
+.comparison-card{padding:21px;background:var(--white);border:1px solid var(--line)}
+.comparison-card .card-label{color:var(--gray);font-size:12px;font-weight:800}
+.comparison-card .card-value{margin:7px 0;font-size:27px;line-height:1.4;font-weight:900;letter-spacing:-.04em}
+.comparison-card .card-description{color:var(--gray);font-size:12px}
+.notice{margin:22px 0;padding:20px 22px;background:#ededeb}
+.notice-title{margin-bottom:8px;font-weight:900}
+.notice p:last-child{margin-bottom:0}
+.callout{padding:23px 25px;border:1px solid var(--black);background:var(--white)}
+.callout-title{margin-bottom:10px;font-size:16px;font-weight:900}
+.callout strong{background:linear-gradient(transparent 60%,var(--lime) 60%)}
+.zone-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.zone{padding:17px 15px;background:var(--white);border:1px solid var(--line)}
+.zone-label{margin-bottom:7px;font-size:11px;color:var(--gray);font-weight:800}
+.zone p{margin:0;font-size:13px;font-weight:700;line-height:1.7}
+.source-list{padding-left:20px}
+.source-list li{margin-bottom:10px}
+.disclaimer-box{margin-top:35px;padding:20px;border:1px solid var(--line);background:var(--white);font-size:12px;color:var(--gray)}
+.article-footer{margin-top:80px;padding:35px 20px;background:var(--black);color:var(--white)}
+.footer-inner{max-width:900px;margin:0 auto}
+.footer-name{margin-bottom:15px;font-size:17px;font-weight:900}
+.footer-disclaimer{color:#c7c7c7;font-size:11px;line-height:1.9}
+.copyright{margin-top:20px;padding-top:15px;border-top:1px solid #444;color:#aaaaaa;font-size:11px}
+@media (max-width:650px){.site-header{padding:18px 20px}.container{width:calc(100% - 36px)}.article-header{padding:43px 0 28px}h1{font-size:29px}.conclusion{padding:23px 21px;margin-bottom:43px}.section-heading{font-size:21px}.comparison-grid{grid-template-columns:1fr}.zone-list{grid-template-columns:1fr}section{margin-bottom:45px}}
+</style>
+</head>
+<body>
+
+<div class="portal-bar">
+  <a href="https://ai-kenkyubu.github.io/portal/">← AI研究部 ポータルへ</a>
+</div>
+
+<header class="site-header">
+  <a class="site-name" href="index.html">AI研究部 白黒ラボ</a>
+  <span class="site-subtitle">日常のモヤモヤ数値化研究所</span>
+</header>
+
+<main class="container">
+
+  <header class="article-header">
+    <div class="report-meta">
+      <span class="report-number">REPORT 021</span>
+      <span class="report-category">お金・節約</span>
+      <span class="report-date">2026.12.06</span>
+    </div>
+    <h1>電力会社の見直しと家電の省エネ買い替え、年間節約額が大きいのはどっち？</h1>
+    <p class="lead">毎月の電気代を下げる方法は、契約プランの変更か、家電の買い替えか。年間の金額と投資回収期間から比較します。</p>
+  </header>
+
+  <div class="conclusion">
+    <span class="conclusion-label">CONCLUSION｜検証結果</span>
+    <p>月400kWh使う世帯でプランの単価が<strong>2円/kWh下がると年9,600円</strong>の差。冷蔵庫とエアコンの買い替え合計は<strong>年約7,750〜9,300円</strong>の差でした。ただし買い替えは本体代の回収に20年以上かかる試算です。</p>
+  </div>
+
+  <section>
+    <h2 class="section-heading"><span class="number">01</span> 今回の比較条件</h2>
+    <p>今回は、電力会社・料金プランの見直しと、古い家電を省エネ性能の高い製品へ買い替えるケースを比較します。</p>
+    <p>電力プランは月400kWhを使用する世帯をモデルとし、電力量料金の単価差による年間の変化を計算します。家電は冷蔵庫とエアコンについて、公表されている年式別の年間消費電力量・電気代の比較データを使用します。</p>
+    <div class="comparison-grid">
+      <div class="comparison-card">
+        <div class="card-label">電力プランのモデル世帯</div>
+        <div class="card-value">400kWh/月</div>
+        <div class="card-description">年間使用量4,800kWhとして計算</div>
+      </div>
+      <div class="comparison-card">
+        <div class="card-label">電気代の目安単価</div>
+        <div class="card-value">31円/kWh</div>
+        <div class="card-description">税込・比較計算の参考単価</div>
+      </div>
+    </div>
+    <div class="notice">
+      <div class="notice-title">比較上の注意</div>
+      <p>電力プランの比較では、基本料金や燃料費調整額などの違いは含めていません。家電の比較も、製品の容量・機能・使用条件などが完全に同一とは限らないため、目安として扱います。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">02</span> 年間節約額を比較</h2>
+    <p>各条件で算出した年間の電気代差を一覧にまとめました。電力プランは単価差によって差額が変わり、家電は対象年式の比較データに基づく差額です。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>比較対象</th><th>変更前</th><th>変更後</th><th class="numeric">年間の差額</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>電力プラン<br>単価差1円/kWh</td><td>基準単価</td><td>1円安い</td><td class="numeric highlight-cell">4,800円</td></tr>
+          <tr><td>電力プラン<br>単価差2円/kWh</td><td>基準単価</td><td>2円安い</td><td class="numeric highlight-cell">9,600円</td></tr>
+          <tr><td>電力プラン<br>単価差5円/kWh</td><td>基準単価</td><td>5円安い</td><td class="numeric highlight-cell">24,000円</td></tr>
+          <tr><td>冷蔵庫<br>401〜450L</td><td>2010年モデル<br>14,570〜16,120円/年</td><td>2020年モデル<br>9,114円/年</td><td class="numeric">約5,456〜7,006円</td></tr>
+          <tr><td>エアコン<br>代表機種平均</td><td>2014年製<br>25,947円/年</td><td>2024年製<br>23,653円/年</td><td class="numeric">約2,294円</td></tr>
+          <tr><td>エアコン<br>高機能14畳用5メーカー平均</td><td>2014年製<br>約33,164円/年</td><td>2024年製<br>約23,951円/年</td><td class="numeric highlight-cell">約9,213円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※金額は年間の電気代差。電力プランは月400kWh使用世帯のモデル試算で、基本料金の差は含みません。</p>
+
+    <h3>電力プランの単価差による違い</h3>
+    <div class="calc-box">
+      <div class="calc-title">年間使用量の計算</div>
+      <div class="formula">400kWh × 12か月 = 4,800kWh<small>月400kWhを1年間使用した場合</small></div>
+    </div>
+    <p>計算式は「年間使用量4,800kWh × 単価差」です。単価差1円で年4,800円、2円で年9,600円、5円で年24,000円と、単価差に比例して年間の差額が大きくなります。</p>
+
+    <h3>冷蔵庫の買い替えによる違い</h3>
+    <p>401〜450Lクラスでは、2010年モデルの年間電気代が14,570〜16,120円（年間消費電力量470〜520kWh）、2020年モデルが9,114円（294kWh）という比較です。年間の差額は約5,456〜7,006円でした。</p>
+
+    <h3>エアコンの買い替えによる違い</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>比較区分</th><th class="numeric">2014年製</th><th class="numeric">2024年製</th><th class="numeric">年間差額</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>代表機種平均</td><td class="numeric">25,947円</td><td class="numeric">23,653円</td><td class="numeric">約2,294円</td></tr>
+          <tr><td>高機能14畳用<br>5メーカー平均</td><td class="numeric">約33,164円</td><td class="numeric">約23,951円</td><td class="numeric highlight-cell">約9,213円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>代表機種平均では年間約2,294円の差ですが、高機能14畳用の比較では約9,213円の差となっています。同じエアコンでも、比較する機種や条件によって結果が異なります。</p>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">03</span> 買い替え費用は回収できる？</h2>
+    <p>年間の電気代が下がっても、買い替えには本体購入費用がかかります。電気代の差額だけで購入費用を回収する場合、どれくらいの期間が必要になるかを確認します。</p>
+    <h3>冷蔵庫を15万円で購入した場合</h3>
+    <div class="calc-box">
+      <div class="calc-title">投資回収期間の計算</div>
+      <div class="formula">150,000円 ÷ 年間削減額<small>本体価格 ÷ 年間の電気代削減額</small></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>年間削減額</th><th class="numeric">回収に必要な期間</th></tr></thead>
+          <tbody>
+            <tr><td>約7,006円</td><td class="numeric">約21.4年</td></tr>
+            <tr><td>約5,456円</td><td class="numeric">約27.5年</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">※単純計算であり、電気料金や使用状況の変化、修理費、処分費などは考慮していません。</p>
+    </div>
+    <div class="notice">
+      <div class="notice-title">平均使用年数との比較</div>
+      <p>内閣府の消費動向調査による電気冷蔵庫の平均使用年数は約14年です。今回の試算では、電気代だけで本体代を回収するまでに約21〜27年かかり、平均使用年数を上回りました。</p>
+    </div>
+    <h3>電力プラン見直しとの違い</h3>
+    <p>電力プランの見直しでは、既存の家電をそのまま使いながら電力量料金の単価差による差額が生まれます。一方、家電の買い替えは購入費用が先に発生するため、年間の電気代差だけでなく、本体価格と使用予定期間を合わせて見る必要があります。</p>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">04</span> 条件が変わると結果も変わる</h2>
+    <div class="callout">
+      <div class="callout-title">高機能エアコンでは買い替え側の差が大きくなる場合がある</div>
+      <p>代表機種平均の年間差額は約2,294円ですが、高機能14畳用5メーカー平均では約9,213円です。後者は電力プランの単価差2円/kWhによる年間9,600円に近い水準でした。家電の種類や機種によっては、買い替えによる年間電気代の差が大きくなる場合があります。</p>
+    </div>
+    <h3>結果を左右する主な条件</h3>
+    <div class="zone-list">
+      <div class="zone"><div class="zone-label">電力プラン</div><p>月間使用量が多い世帯ほど、同じ単価差でも年間の金額差が大きくなります。</p></div>
+      <div class="zone"><div class="zone-label">冷蔵庫</div><p>容量、年式、設置環境、扉の開閉頻度などによって消費電力量が変わります。</p></div>
+      <div class="zone"><div class="zone-label">エアコン</div><p>畳数、機能、外気温、設定温度、使用時間などが電気代に影響します。</p></div>
+    </div>
+    <div class="notice">
+      <div class="notice-title">今回の比較に含まれないもの</div>
+      <p>電力プランの基本料金や各種調整額の差、家電の設置費用、旧製品の処分費、修理費などは、今回の単純比較には含めていません。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">05</span> 白黒ラボの検証まとめ</h2>
+    <p>今回のモデル条件では、電力プランの単価差2円/kWhによる年間9,600円の差は、冷蔵庫と代表機種平均のエアコンを買い替えた場合の年間差額の合計約7,750〜9,300円と同程度、またはそれを上回る水準でした。</p>
+    <p>一方、高機能14畳用エアコンの比較では年間約9,213円の差があり、家電の買い替え側が電力プランの見直しに近い差額を示すケースもありました。</p>
+    <p>ただし、冷蔵庫を15万円で購入するモデルでは、電気代だけで購入費用を回収するまで約21〜27年かかる試算です。平均使用年数の約14年と比べると、電気代の差だけでは回収が難しい条件となっていました。</p>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">06</span> 前提条件・出典</h2>
+    <h3>試算の前提</h3>
+    <ul>
+      <li>電力使用量：月400kWh、年間4,800kWh。</li>
+      <li>電力プランの単価差：1円、2円、5円/kWh。基本料金の差は含めない。</li>
+      <li>電気代単価の参考値：31円/kWh（税込）。</li>
+      <li>冷蔵庫：401〜450Lの2010年モデルと2020年モデルを比較。</li>
+      <li>エアコン：2014年製と2024年製の年間電気代を比較。</li>
+      <li>冷蔵庫本体価格：15万円と仮定。回収期間は購入価格を年間電気代差で割った単純計算。</li>
+    </ul>
+    <h3>参考資料・出典</h3>
+    <ul class="source-list">
+      <li><strong>電気料金の目安単価：</strong>全国家庭電気製品公正取引協議会。目安単価31円/kWh（税込）を使用。</li>
+      <li><strong>冷蔵庫の省エネ比較：</strong>環境省の比較データ（401〜450Lクラス）。</li>
+      <li><strong>エアコンの省エネ比較：</strong>一般社団法人 日本冷凍空調工業会のデータ。</li>
+      <li><strong>家電の平均使用年数：</strong>内閣府「消費動向調査」。</li>
+    </ul>
+    <div class="disclaimer-box">
+      <strong>数値について</strong><br>
+      本記事の金額は、指定した比較データとモデル条件に基づく試算です。実際の電気料金や消費電力量は、契約内容、地域、使用環境、製品仕様などによって異なります。
+    </div>
+  </section>
+
+</main>
+
+<footer class="article-footer">
+  <div class="footer-inner">
+    <div class="footer-name">AI研究部 白黒ラボ</div>
+    <p class="footer-disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+    <div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div>
+  </div>
+</footer>
+
+</body>
+</html>
