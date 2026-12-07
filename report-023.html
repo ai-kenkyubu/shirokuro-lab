@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ペットボトル水は1Lあたり約83円、浄水器は約19円でした（1日2L・交換目安どおりに替えた場合）。1日2Lなら年間約46,857円の差、本体代は約1か月で回収できる計算。1日0.5Lでは差がほぼ消える結果も検証します。">
+<meta property="og:title" content="ペットボトル水と浄水器、1Lあたりで比べるとどうなるか？ 回収期間まで試算｜AI研究部 白黒ラボ">
+<meta property="og:description" content="ペットボトル水 1Lあたり約83円 vs 浄水器 約19円（1日2Lの場合）。使用量が少ないと浄水器も約77円まで上がる条件別の試算です。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.github.io/shirokuro-lab/report-023.html">
+<meta property="og:image" content="https://ai-kenkyubu.github.io/shirokuro-lab/header.webp">
+<title>ペットボトル水と浄水器、1Lあたりで比べるとどうなるか？ 回収期間まで試算｜白黒ラボ REPORT 023</title>
+<style>
+:root{--bg:#f7f7f5;--white:#ffffff;--black:#171717;--gray:#666666;--light:#ededeb;--line:#ddddda;--lime:#E8FF47}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.85;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);color:var(--lime);padding:11px 20px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.portal-bar a{color:var(--lime);text-decoration:none}
+.portal-bar a:hover{text-decoration:underline}
+.site-header{max-width:1080px;margin:0 auto;padding:23px 24px;border-bottom:1px solid var(--line)}
+.site-name{font-size:19px;font-weight:900;letter-spacing:.04em;text-decoration:none}
+.site-subtitle{display:block;margin-top:2px;color:var(--gray);font-size:11px;letter-spacing:.12em}
+.container{width:min(900px,calc(100% - 40px));margin:0 auto}
+.article-header{padding:62px 0 38px}
+.report-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px;font-size:12px;font-weight:800;letter-spacing:.1em}
+.report-number{background:var(--lime);padding:5px 10px}
+.report-category,.report-date{color:var(--gray)}
+h1{margin:0;font-size:clamp(29px,5vw,43px);line-height:1.4;font-weight:900;letter-spacing:-.045em}
+.lead{margin:20px 0 0;color:var(--gray);font-size:15px}
+.conclusion{margin:0 0 54px;padding:30px 32px;background:var(--black);color:var(--white)}
+.conclusion-label{display:inline-block;margin-bottom:15px;padding:3px 9px;background:var(--lime);color:var(--black);font-size:11px;font-weight:900;letter-spacing:.12em}
+.conclusion p{margin:0;font-size:clamp(19px,3vw,25px);line-height:1.75;font-weight:800}
+.conclusion strong{color:var(--lime)}
+section{margin-bottom:58px}
+.section-heading{display:flex;align-items:center;gap:13px;margin:0 0 23px;padding-bottom:13px;border-bottom:2px solid var(--black);font-size:24px;line-height:1.45;font-weight:900;letter-spacing:-.025em}
+.section-heading .number{color:#999999;font-size:13px;letter-spacing:.08em}
+h3{margin:28px 0 12px;font-size:18px;font-weight:900}
+p{margin:0 0 17px}
+.table-wrap{width:100%;overflow-x:auto;margin:22px 0 12px;border:1px solid var(--line);background:var(--white)}
+table{width:100%;min-width:650px;border-collapse:collapse;font-size:13px;line-height:1.65}
+th,td{padding:14px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{background:#eaeae7;font-weight:900;white-space:nowrap}
+td.numeric,th.numeric{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:none}
+.highlight-cell{background:#f4f8d9;font-weight:900}
+.table-note{color:var(--gray);font-size:12px}
+.calc-box{margin:22px 0;padding:22px 24px;background:var(--white);border-left:4px solid var(--black)}
+.calc-box .calc-title{margin-bottom:8px;font-size:13px;font-weight:900}
+.formula{font-size:18px;font-weight:900;line-height:1.8}
+.formula small{display:block;color:var(--gray);font-size:12px;font-weight:500}
+.comparison-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:24px 0}
+.comparison-card{padding:21px;background:var(--white);border:1px solid var(--line)}
+.comparison-card .card-label{color:var(--gray);font-size:12px;font-weight:800}
+.comparison-card .card-value{margin:7px 0;font-size:27px;line-height:1.4;font-weight:900;letter-spacing:-.04em}
+.comparison-card .card-description{color:var(--gray);font-size:12px}
+.notice{margin:22px 0;padding:20px 22px;background:#ededeb}
+.notice-title{margin-bottom:8px;font-weight:900}
+.notice p:last-child{margin-bottom:0}
+.callout{padding:23px 25px;border:1px solid var(--black);background:var(--white)}
+.callout-title{margin-bottom:10px;font-size:16px;font-weight:900}
+.callout strong{background:linear-gradient(transparent 60%,var(--lime) 60%)}
+.zone-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.zone{padding:17px 15px;background:var(--white);border:1px solid var(--line)}
+.zone-label{margin-bottom:7px;font-size:11px;color:var(--gray);font-weight:800}
+.zone p{margin:0;font-size:13px;font-weight:700;line-height:1.7}
+.source-list{padding-left:20px}
+.source-list li{margin-bottom:10px}
+.disclaimer-box{margin-top:35px;padding:20px;border:1px solid var(--line);background:var(--white);font-size:12px;color:var(--gray)}
+.article-footer{margin-top:80px;padding:35px 20px;background:var(--black);color:var(--white)}
+.footer-inner{max-width:900px;margin:0 auto}
+.footer-name{margin-bottom:15px;font-size:17px;font-weight:900}
+.footer-disclaimer{color:#c7c7c7;font-size:11px;line-height:1.9}
+.copyright{margin-top:20px;padding-top:15px;border-top:1px solid #444;color:#aaaaaa;font-size:11px}
+@media (max-width:650px){.site-header{padding:18px 20px}.container{width:calc(100% - 36px)}.article-header{padding:43px 0 28px}h1{font-size:29px}.conclusion{padding:23px 21px;margin-bottom:43px}.section-heading{font-size:21px}.comparison-grid{grid-template-columns:1fr}.zone-list{grid-template-columns:1fr}section{margin-bottom:45px}}
+</style>
+</head>
+<body>
+
+<div class="portal-bar">
+  <a href="https://ai-kenkyubu.github.io/portal/">← AI研究部 ポータルへ</a>
+</div>
+
+<header class="site-header">
+  <a class="site-name" href="index.html">AI研究部 白黒ラボ</a>
+  <span class="site-subtitle">日常のモヤモヤ数値化研究所</span>
+</header>
+
+<main class="container">
+
+  <header class="article-header">
+    <div class="report-meta">
+      <span class="report-number">REPORT 023</span>
+      <span class="report-category">買い物・スペック</span>
+      <span class="report-date">2026.12.07</span>
+    </div>
+    <h1>ペットボトル水と浄水器、1Lあたりで比べるとどうなるか？ 回収期間まで試算</h1>
+    <p class="lead">ペットボトル水を買い続ける場合と、蛇口直結型の浄水器を使う場合で、1Lあたりのコストはどれだけ違うのか。本体代の回収期間と、使用量が少ない場合の変化まで、販売店の表示価格で検証します。</p>
+  </header>
+
+  <div class="conclusion">
+    <span class="conclusion-label">CONCLUSION｜検証結果</span>
+    <p>ペットボトル水は1Lあたり<strong>約83円</strong>、浄水器は<strong>約19円</strong>でした（1日2L・交換目安どおりに替えた場合）。1日2Lなら年間で<strong>約46,857円の差</strong>、本体代は約1か月で回収できる計算でした。ただし1日0.5Lでは浄水器も1Lあたり約77円まで上がり、差はほぼ消えました。</p>
+  </div>
+
+  <section>
+    <h2 class="section-heading"><span class="number">01</span> 今回の検証条件</h2>
+    <p>今回は「1Lあたりコスト」と「本体代の回収期間」を軸に、ペットボトル水と蛇口直結型浄水器を比べました。</p>
+    <p>ペットボトル水は2L×6本セットの表示価格、浄水器は本体と交換カートリッジの表示価格を使います。価格はすべて販売店ページを直接開いて確認した税込表示価格で、確認日はいずれも2026年12月7日です。</p>
+    <div class="comparison-grid">
+      <div class="comparison-card">
+        <div class="card-label">ペットボトル水｜1Lあたり</div>
+        <div class="card-value">約83円</div>
+        <div class="card-description">2L×6本セット 999円 ÷ 12L（サンドラッグe-shop）</div>
+      </div>
+      <div class="comparison-card">
+        <div class="card-label">浄水器｜1Lあたり（1日2Lの場合）</div>
+        <div class="card-value">約19円</div>
+        <div class="card-description">カートリッジ代＋水道代、交換目安の期間で交換した場合</div>
+      </div>
+    </div>
+    <div class="notice">
+      <div class="notice-title">対象についての注意</div>
+      <p>浄水器は水道水をろ過した水、ペットボトルは天然水で、中身（水源・ミネラル分）は同じではありません。本編は価格の比較であり、味や水質の優劣は比べていません。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">02</span> ペットボトル水：1Lあたり約83円</h2>
+    <p>サントリー 天然水 2L×6本セットを、サンドラッグe-shop（JRE MALL店）の表示価格で比べました。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>項目</th><th class="numeric">価格</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2L×6本セット（合計12L）</td><td class="numeric highlight-cell">999円</td></tr>
+          <tr><td>1本（2L）あたり</td><td class="numeric">166.5円</td></tr>
+          <tr><td>1Lあたり</td><td class="numeric">83.25円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※価格は税込、商品ページを直接開いて確認（2026-12-07）。送料は購入条件により別途の場合があります。</p>
+    <div class="calc-box">
+      <div class="calc-title">1日2L使った場合の金額</div>
+      <div class="formula">1か月（60L） 4,995円 ／ 1年（730L） 約60,773円<small>83.25円 × 60L ＝ 4,995円／83.25円 × 730L ＝ 60,772.5円</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">03</span> 浄水器：カートリッジと本体の価格</h2>
+    <p>東レ トレビーノ カセッティシリーズ（蛇口直結型）を、モノタロウとヨドバシ.comの表示価格で比べました。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>項目</th><th class="numeric">価格・仕様</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>本体 MK308T（モノタロウ）</td><td class="numeric">3,738円</td></tr>
+          <tr><td>交換カートリッジ MKC.TJ（ヨドバシ.com）</td><td class="numeric highlight-cell">2,290円</td></tr>
+          <tr><td>カートリッジの総ろ過水量</td><td class="numeric">600L</td></tr>
+          <tr><td>交換目安</td><td class="numeric">1日10L使用の場合 2か月</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※価格は税込、いずれも商品ページを直接開いて確認（2026-12-07）。ヨドバシ.comは配達料金無料・ゴールドポイント10%還元（229pt）。ポイント込みの実質価格でも順位は変わらないため、本編は表示価格で計算しています。水道代は東京都水道局の目安 1Lあたり約0.24円で計算しています。</p>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">04</span> 1Lあたりで比べる（使用量で変わる）</h2>
+    <p>カートリッジは「600Lまで」だけでなく「2か月」という期間の目安でも交換します。そのため、使用量が少ないほど1個のカートリッジで使う量が減り、1Lあたりは上がります。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>1日の使用量</th><th class="numeric">ペットボトル 1Lあたり</th><th class="numeric">浄水器 1Lあたり</th><th class="numeric">月額 ペットボトル</th><th class="numeric">月額 浄水器</th><th class="numeric">月の差額</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2L</td><td class="numeric">83.25円</td><td class="numeric highlight-cell">約19.32円</td><td class="numeric">4,995円</td><td class="numeric">約1,159円</td><td class="numeric">約3,836円</td></tr>
+          <tr><td>1L</td><td class="numeric">83.25円</td><td class="numeric">約38.41円</td><td class="numeric">約2,498円</td><td class="numeric">約1,152円</td><td class="numeric">約1,345円</td></tr>
+          <tr><td>0.5L</td><td class="numeric">83.25円</td><td class="numeric">約76.57円</td><td class="numeric">約1,249円</td><td class="numeric">約1,149円</td><td class="numeric">約100円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※浄水器の月額はカートリッジ代を2か月で割った金額（月1,145円）に水道代を加えた試算です。</p>
+    <div class="calc-box">
+      <div class="calc-title">浄水器の1Lあたりの計算（1日2Lの場合）</div>
+      <div class="formula">2,290円 ÷ 120L ＝ 約19.08円 ＋ 水道代0.24円 ＝ 約19.32円<small>2か月間の使用量 2L×60日＝120L でカートリッジ1個を交換する前提</small></div>
+    </div>
+    <p>カートリッジの容量600Lを使い切る使い方（1日10Lの目安どおり）なら、カートリッジ代は1Lあたり約3.82円、水道代込みで約4.06円という計算でした。</p>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">05</span> 本体代の回収期間と年換算</h2>
+    <div class="calc-box">
+      <div class="calc-title">本体代3,738円の回収期間</div>
+      <div class="formula">1日2L：約1か月 ／ 1日1L：約2.8か月 ／ 1日0.5L：約37か月<small>本体代 ÷ 月の差額で計算（1日2L: 3,738円 ÷ 約3,836円 ≒ 0.97か月）</small></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>1日2L・1年換算</th><th class="numeric">ペットボトル</th><th class="numeric">浄水器</th><th class="numeric">年間の差</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>年間コスト（730L）</td><td class="numeric">約60,773円</td><td class="numeric">約13,915円<br><small>カートリッジ6個 13,740円＋水道代 約175円</small></td><td class="numeric highlight-cell">約46,857円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">※年間の差に本体代は含みません。年換算は使用量を仮定したモデル試算です。</p>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">06</span> 白黒ラボの検証まとめ</h2>
+    <p>今回の確認では、ペットボトル水は1Lあたり約83円、浄水器は約19円でした（1日2L・交換目安どおりに替えた場合）。1日2Lなら年間で約46,857円の差があり、本体代は約1か月で回収できる計算でした。</p>
+    <p>一方で、差を決めていたのは使う量でした。1日0.5Lでは浄水器も1Lあたり約77円まで上がり、月の差額は約100円まで縮みました。飲む量が少ない家庭では、価格差だけでは判断がつきにくい結果だったかもしれませんね。備蓄や持ち運びといった使い方の違いも、数字とは別の要素として残りました。</p>
+  </section>
+
+  <section>
+    <h2 class="section-heading"><span class="number">07</span> 前提条件・出典</h2>
+    <h3>注意点</h3>
+    <ul>
+      <li>価格はオンライン販売店の表示価格（税込、2026-12-07確認）。ペットボトル水の送料は購入条件により別途の場合があります。</li>
+      <li>浄水器は水道水をろ過した水、ペットボトルは天然水で、中身（水源・ミネラル分）は同じではありません。味や水質の優劣は比べていません。</li>
+      <li>カートリッジは期間の目安（2か月）でも交換が必要なため、使用量が少ない家庭ほど1Lあたりコストが上がります。</li>
+      <li>蛇口の形状によっては取り付けできない場合があります。</li>
+      <li>年換算・回収期間は使用量を仮定したモデル試算で、実際の金額は家庭の使用量で変わります。</li>
+    </ul>
+    <h3>参考資料・出典</h3>
+    <ul class="source-list">
+      <li><strong>ペットボトル水の価格：</strong>サンドラッグe-shop（JRE MALL店）商品ページ（サントリー 天然水 2L×6本セット）。表示価格を2026-12-07に確認。</li>
+      <li><strong>浄水器本体の価格：</strong>モノタロウ商品ページ（東レ トレビーノ カセッティ MK308T）。表示価格を2026-12-07に確認。</li>
+      <li><strong>カートリッジの価格・仕様：</strong>ヨドバシ.com商品ページ（東レ MKC.TJ）。価格・総ろ過水量600L・交換目安を2026-12-07に確認。</li>
+      <li><strong>水道代の目安：</strong>東京都水道局が示す水道水1Lあたり約0.24円の目安。</li>
+    </ul>
+    <div class="disclaimer-box">
+      <strong>数値について</strong><br>
+      本記事の金額は、確認した表示価格とモデル条件に基づく試算です。実際の価格や損得は、販売店、時期、使用量などによって異なります。見出し数字はすべて販売店ページを直接確認した数値と、その検算のみを使用しています。未確認の数値は使っていません。
+    </div>
+  </section>
+
+</main>
+
+<footer class="article-footer">
+  <div class="footer-inner">
+    <div class="footer-name">AI研究部 白黒ラボ</div>
+    <p class="footer-disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+    <div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div>
+  </div>
+</footer>
+
+</body>
+</html>
