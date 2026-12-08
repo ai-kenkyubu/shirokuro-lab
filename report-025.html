@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="セブン-イレブン福袋2027（3,850円）は、クーポン3,500円分とくじの期待値50円を合わせても回収率は92.2％でした。マクドナルドは無料券だけで101.4％、ゼッテリアはちょうど100％。公式発表の数字だけで3つの福袋を計算しました。">
+<meta property="og:title" content="福袋2027は本当に得か？ クーポンとくじの期待値まで全部計算してみた｜AI研究部 白黒ラボ">
+<meta property="og:description" content="セブン-イレブンは回収率92.2％、マクドナルドは101.4％、ゼッテリアは100％。クーポンを半分しか使えないと46.8％まで下がりました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.github.io/shirokuro-lab/report-025.html">
+<meta property="og:image" content="https://ai-kenkyubu.github.io/shirokuro-lab/header.webp">
+<title>福袋2027は本当に得か？ クーポンとくじの期待値まで全部計算してみた｜白黒ラボ REPORT 025</title>
+<style>
+:root{--bg:#f7f7f5;--white:#ffffff;--black:#171717;--gray:#666666;--lime:#E8FF47;--border:#dcdcd8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit;text-decoration:none}
+.portal-bar{background:var(--black);color:var(--lime);padding:10px 20px;font-size:13px;font-weight:800;letter-spacing:.08em}
+.portal-inner{max-width:1080px;margin:0 auto}
+.portal-bar a{display:inline-block}
+header{background:var(--white);border-bottom:1px solid var(--border)}
+.header-inner{max-width:1080px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center}
+.site-logo{font-size:20px;font-weight:900;letter-spacing:-.04em}
+.site-logo span{display:block;font-size:10px;color:var(--gray);letter-spacing:.15em;font-weight:600;margin-top:2px}
+.header-label{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--gray)}
+main{max-width:900px;margin:0 auto;padding:54px 24px 90px}
+.report-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.report-number{background:var(--black);color:var(--lime);padding:5px 12px}
+.report-category{border:1px solid var(--black);padding:4px 10px}
+.report-date{color:var(--gray)}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.4;letter-spacing:-.045em;font-weight:900;margin:0 0 24px}
+.lead{color:#555;font-size:16px;line-height:2;margin-bottom:36px}
+.conclusion{background:var(--black);color:var(--white);padding:30px 32px;margin:35px 0 55px}
+.conclusion-label{display:inline-block;background:var(--lime);color:var(--black);padding:3px 10px;font-size:11px;font-weight:900;letter-spacing:.12em;margin-bottom:17px}
+.conclusion p{margin:0;font-size:17px;line-height:2;font-weight:700}
+.conclusion strong{color:var(--lime);font-size:1.15em}
+.section{margin-bottom:55px}
+.section-heading{font-size:23px;font-weight:900;letter-spacing:-.03em;line-height:1.5;padding-bottom:13px;border-bottom:3px solid var(--black);margin:0 0 23px}
+.section-heading .num{color:#888;font-size:13px;letter-spacing:.1em;margin-right:9px}
+h3{font-size:17px;font-weight:900;margin:28px 0 12px}
+p{margin:0 0 18px}
+.table-wrap{width:100%;overflow-x:auto;margin:22px 0;border:1px solid var(--border);background:var(--white)}
+table{width:100%;border-collapse:collapse;min-width:480px;font-size:14px}
+th,td{padding:14px 16px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+th{background:#eeeeeb;font-weight:900;white-space:nowrap}
+td{background:var(--white)}
+tbody tr:last-child td{border-bottom:none}
+td.numeric,th.numeric{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.highlight-row td{background:#f5f8df;font-weight:800}
+.price-large{font-size:23px;font-weight:900;letter-spacing:-.03em}
+.note{font-size:12px;color:var(--gray);line-height:1.8}
+.gray-box{background:#eeeeeb;padding:22px 24px;margin:22px 0}
+.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.scenario{background:var(--white);border:1px solid var(--border);padding:20px 15px;text-align:center}
+.scenario .scenario-label{font-size:12px;font-weight:800;color:var(--gray);margin-bottom:8px}
+.scenario .amount{font-size:23px;font-weight:900;letter-spacing:-.04em}
+.scenario .description{font-size:11px;color:var(--gray);margin-top:7px}
+.formula{background:var(--black);color:var(--white);padding:22px 25px;margin:25px 0}
+.formula-label{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.12em;margin-bottom:10px}
+.formula-main{font-size:19px;font-weight:900;line-height:1.7}
+.formula-sub{color:#c9c9c9;font-size:12px;margin-top:9px}
+.comparison-title{font-size:17px;font-weight:900;margin:30px 0 10px;padding-left:12px;border-left:5px solid var(--lime)}
+.judgment{border:1px solid var(--border);background:var(--white);margin:25px 0}
+.judgment-head{background:var(--black);color:var(--white);padding:13px 18px;font-weight:900;font-size:14px}
+.judgment-body{padding:22px}
+.source-list{padding-left:20px;margin:15px 0}
+.source-list li{margin-bottom:10px;font-size:13px}
+.caution{border:1px solid var(--border);padding:22px;background:var(--white);font-size:13px}
+.caution-title{font-weight:900;margin-bottom:10px;font-size:14px}
+footer{background:var(--black);color:var(--white);padding:38px 24px}
+.footer-inner{max-width:900px;margin:0 auto}
+.footer-logo{font-size:19px;font-weight:900;margin-bottom:17px}
+.footer-note{font-size:11px;line-height:1.9;color:#c7c7c7;margin-bottom:20px}
+.copyright{font-size:11px;color:#999;border-top:1px solid #444;padding-top:17px}
+@media (max-width:650px){main{padding:38px 18px 65px}.conclusion{padding:24px 21px}.conclusion p{font-size:15px}.scenario-grid{grid-template-columns:1fr}.section-heading{font-size:20px}.formula-main{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="portal-bar"><div class="portal-inner"><a href="https://ai-kenkyubu.github.io/portal/">AI研究部ポータル →</a></div></div>
+<header><div class="header-inner"><a href="index.html" class="site-logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a><div class="header-label">AI RESEARCH LAB / REPORT</div></div></header>
+<main>
+<div class="report-meta"><span class="report-number">REPORT 025</span><span class="report-category">買い物・スペック</span><span class="report-date">2026.12.09</span></div>
+<h1>福袋2027は本当に得か？ クーポンとくじの期待値まで全部計算してみた</h1>
+<p class="lead">「価格以上のクーポン入り」をうたう福袋は、実際どこまで元が取れるのか。今回は公式発表で金額が公表されている3つの福袋について、クーポン・無料券の額面と、確率が分かるくじの期待値だけで「実質いくら戻るか」を計算しました。<br>オリジナルグッズは非売品で公式に金額が公表されていないため、金額換算はせず、「クーポンだけで元が取れるか」を物差しにしています。</p>
+<div class="conclusion"><div class="conclusion-label">CONCLUSION / 検証結果</div><p>セブン-イレブン福袋2027（3,850円）は、クーポン3,500円分を全部使っても、くじの期待値50円を足して<strong>3,550円＝回収率92.2％</strong>で、額面だけでは元が取れませんでした。一方、マクドナルドは無料券だけで<strong>101.4％</strong>、ゼッテリアはちょうど<strong>100％</strong>。ただしセブン-イレブンは、クーポンを半分しか使えないと<strong>46.8％</strong>まで下がる計算でした。</p></div>
+
+<section class="section">
+<h2 class="section-heading"><span class="num">01</span>今回の計算ルール</h2>
+<p>福袋の「お得感」は、グッズの見た目や「相当」という言葉で膨らみがちです。そこで今回は、金額にできるものを公式発表の数字だけに絞りました。</p>
+<div class="formula"><div class="formula-label">CALCULATION / 計算式</div><div class="formula-main">回収率 ＝（クーポン・無料券の額面 ＋ くじの期待値）÷ 福袋の価格</div><div class="formula-sub">くじの期待値は「当選金額 × 当選確率」。確率が公表されていない特典は期待値を計算しません。</div></div>
+<h3>金額換算しなかったもの</h3>
+<div class="gray-box"><p><strong>オリジナルグッズ</strong></p><p>3つとも限定グッズが入っていますが、いずれも非売品で公式に金額（定価）が公表されていないため、回収率には含めていません。グッズが欲しい人にとっての実質価値は、この回収率より高くなります。</p><p><strong>確率が分からない特典</strong></p><p>マクドナルドの「金色のマックカード500円分」は1万名様に当たりますが、福袋の販売総数が公表されていないため、当選確率も期待値も計算できませんでした。</p></div>
+</section>
+
+<section class="section">
+<h2 class="section-heading"><span class="num">02</span>セブン-イレブン福袋2027：回収率は92.2％</h2>
+<p>中心はセブン-イレブン福袋2027です。店舗そっくりのデジタルクロックなどグッズ4点と、電子クーポン35枚が入っています。</p>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th class="numeric">金額</th><th>内容</th></tr></thead><tbody>
+<tr class="highlight-row"><td>販売価格</td><td class="numeric"><span class="price-large">3,850円</span></td><td>税込</td></tr>
+<tr><td>電子クーポン</td><td class="numeric">3,500円引き相当</td><td>100円引き×35枚（カフェ12枚／おにぎり・寿司13枚／スイーツ5枚／サンドイッチ・ロールパン5枚）。利用期間は2026年12月23日〜2027年3月31日</td></tr>
+<tr><td>デジタルくじ</td><td class="numeric">期待値50円</td><td>専用QUOカードPay 500円分が10％の確率で当選（500円×10％）</td></tr>
+<tr><td>オリジナルグッズ</td><td class="numeric">金額換算なし</td><td>店舗型デジタルクロックなど4点（非売品）</td></tr>
+</tbody></table></div>
+<h3>使い切れるかどうかで回収率は大きく変わる</h3>
+<div class="scenario-grid">
+<div class="scenario"><div class="scenario-label">全部使い切る＋くじ期待値</div><div class="amount">92.2%</div><div class="description">3,500円＋50円＝3,550円。価格まであと300円</div></div>
+<div class="scenario"><div class="scenario-label">税込換算（持ち帰り）＋くじ期待値</div><div class="amount">99.5%</div><div class="description">値引きは税別価格から行われるため、軽減税率8％では1枚108円分になり35枚で3,780円分。＋50円＝3,830円</div></div>
+<div class="scenario"><div class="scenario-label">半分しか使えない＋くじ期待値</div><div class="amount">46.8%</div><div class="description">1,750円＋50円＝1,800円</div></div>
+</div>
+<p>額面ベースでは、クーポンを全部使い切っても価格に300円届きません。残りの300円が、グッズ4点の実質負担という見方もできます。なお、くじに当選した場合は3,500円＋500円＝4,000円で、回収率は103.9％になります（当選確率10％）。</p>
+<p class="note">※クーポンは対象商品を購入した際の値引きです。おにぎり・寿司は税抜400円以下の商品が対象など、品目ごとに条件があります。</p>
+</section>
+
+<section class="section">
+<h2 class="section-heading"><span class="num">03</span>マクドナルドの福袋2027：無料券だけで101.4％</h2>
+<p>マクドナルドの福袋2027は抽選販売で、公式アプリでの応募は2026年12月9日23:59まで（この記事の公開日当日が締切）です。</p>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th class="numeric">金額</th><th>内容</th></tr></thead><tbody>
+<tr class="highlight-row"><td>販売価格</td><td class="numeric"><span class="price-large">4,200円</span></td><td>税込</td></tr>
+<tr><td>商品無料券</td><td class="numeric">最大4,260円相当</td><td>バーガー類6種・ポテトM 2枚など計10枚。店頭販売価格（税込）の最大合計</td></tr>
+<tr><td>金色のマックカード</td><td class="numeric">期待値 計算不可</td><td>500円分が1万名様に当選。販売総数が非公表のため確率が出せない</td></tr>
+<tr><td>オリジナルグッズ</td><td class="numeric">金額換算なし</td><td>ポテトクッションブランケットなど4点（非売品）</td></tr>
+</tbody></table></div>
+<div class="scenario-grid">
+<div class="scenario"><div class="scenario-label">無料券を全部使う</div><div class="amount">101.4%</div><div class="description">4,260円。価格を60円上回る</div></div>
+<div class="scenario"><div class="scenario-label">無料券を半分使う</div><div class="amount">50.7%</div><div class="description">2,130円</div></div>
+<div class="scenario"><div class="scenario-label">グッズ4点</div><div class="amount">金額換算なし</div><div class="description">無料券だけで価格を超えるため、グッズは実質まるごと残る計算</div></div>
+</div>
+<p>無料券は「最大合計」の表記で、利用する店舗の価格によって合計額は変わります。また有効期限は券ごとに異なる期間が設定されています。</p>
+</section>
+
+<section class="section">
+<h2 class="section-heading"><span class="num">04</span>ゼッテリア HAPPY BAG 2027：ちょうど100％</h2>
+<p>ゼッテリアの福袋は2026年12月23日から店頭販売（予約不可）です。クーポンの総額が価格と同額に設定されています。</p>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th class="numeric">金額</th><th>内容</th></tr></thead><tbody>
+<tr class="highlight-row"><td>販売価格</td><td class="numeric"><span class="price-large">3,900円</span></td><td>税込</td></tr>
+<tr><td>お食事クーポン</td><td class="numeric">3,900円分</td><td>税込300円×13枚。有効期間は2026年12月23日〜2027年4月30日。税込300円以上の1会計で複数枚使用可、おつりなし</td></tr>
+<tr><td>無料券（確率）</td><td class="numeric">金額換算なし</td><td>10個に1個の割合で「絶品ビーフバーガー商品無料券」。公式発表にバーガーの金額がないため期待値は計算しない</td></tr>
+<tr><td>オリジナルグッズ</td><td class="numeric">金額換算なし</td><td>コーデュロイバッグなど3点（非売品）</td></tr>
+</tbody></table></div>
+<div class="scenario-grid">
+<div class="scenario"><div class="scenario-label">クーポンを全部使う</div><div class="amount">100.0%</div><div class="description">3,900円。価格と同額</div></div>
+<div class="scenario"><div class="scenario-label">クーポンを半分使う</div><div class="amount">50.0%</div><div class="description">1,950円</div></div>
+<div class="scenario"><div class="scenario-label">無料券が入っていた場合</div><div class="amount">100％＋バーガー1個分</div><div class="description">確率は10％</div></div>
+</div>
+</section>
+
+<section class="section">
+<h2 class="section-heading"><span class="num">05</span>3つ並べると：差は「使い切れるか」に集約される</h2>
+<div class="table-wrap"><table><thead><tr><th>福袋</th><th class="numeric">価格</th><th class="numeric">全部使った場合</th><th class="numeric">半分の場合</th></tr></thead><tbody>
+<tr><td>マクドナルドの福袋2027</td><td class="numeric">4,200円</td><td class="numeric"><strong>101.4%</strong></td><td class="numeric">50.7%</td></tr>
+<tr><td>ゼッテリア HAPPY BAG 2027</td><td class="numeric">3,900円</td><td class="numeric"><strong>100.0%</strong></td><td class="numeric">50.0%</td></tr>
+<tr class="highlight-row"><td>セブン-イレブン福袋2027</td><td class="numeric">3,850円</td><td class="numeric"><strong>92.2%</strong></td><td class="numeric">46.8%</td></tr>
+</tbody></table></div>
+<p class="note">※セブン-イレブンはくじの期待値50円込み、税込換算ではない額面ベース。マクドナルドは無料券の最大合計ベース。</p>
+<p>3つとも、全部使い切れば回収率は92〜101％の範囲に収まりました。逆に半分しか使えないと、どれも50％前後まで下がります。福袋の損得は中身の豪華さより先に、「期限内に、対象の商品を、無理なく使い切れるか」でほぼ決まる形でした。</p>
+<div class="judgment"><div class="judgment-head">セブン-イレブンの35枚は、週あたり約2.5枚ペース</div><div class="judgment-body"><p>クーポンの利用期間は2026年12月23日から2027年3月31日までの約14週間です。35枚を使い切るには、週あたり約2.5枚のペースで対象商品を買う計算になります。セブンカフェ用が12枚、おにぎり・寿司用が13枚と、日常的に買う品目に寄っているかどうかも使い切れるかを左右しそうです。</p></div></div>
+</section>
+
+<section class="section">
+<h2 class="section-heading"><span class="num">06</span>今回の試算で見落としやすいポイント</h2>
+<h3>1. クーポンは「買うこと」が前提の値引き</h3>
+<p>値引き額は、対象商品を購入して初めて発生します。普段買わないものまで買うと、値引き分だけ得とは言えなくなります。無料券も同様で、引き換える商品を食べる機会があるかどうかが前提です。</p>
+<h3>2. 「最大合計」という表記</h3>
+<p>マクドナルドの無料券は店頭販売価格の最大合計です。店舗によって商品価格が異なるため、実際の合計額は4,260円より少なくなる場合があります。</p>
+<h3>3. 期待値は「平均すれば」の数字</h3>
+<p>セブン-イレブンのくじの期待値50円は、たくさんの人が買った場合の平均です。1個買った人の結果は「500円当たる（10％）」か「当たらない（90％）」のどちらかです。</p>
+<h3>4. グッズの価値は人による</h3>
+<p>今回グッズは金額換算していません。限定グッズそのものが目的の人にとっては、回収率の数字以上の価値があるかもしれません。逆にグッズに興味がない場合は、クーポンの回収率がそのまま物差しになります。</p>
+</section>
+
+<section class="section">
+<h2 class="section-heading"><span class="num">07</span>前提条件と出典</h2>
+<h3>今回の計算前提</h3>
+<div class="table-wrap"><table><tbody>
+<tr><th>対象</th><td>公式発表で金額が公表されている2027年向け福袋 3件</td></tr>
+<tr><th>回収率の分子</th><td>クーポン・無料券の額面 ＋ 確率が公表されているくじの期待値</td></tr>
+<tr><th>含めないもの</th><td>非売品グッズ（金額公表なし）、確率が計算できない特典</td></tr>
+<tr><th>シナリオ</th><td>クーポンを全部使う場合／半分使う場合（セブン-イレブンは税込換算も併記）</td></tr>
+<tr><th>調査時点</th><td>2026年12月9日</td></tr>
+</tbody></table></div>
+<h3>参考資料・出典</h3>
+<ul class="source-list">
+<li><strong>株式会社セブンネットショッピング 公式発表</strong>（PR Times配信）<br>「セブン‐イレブン 福袋 2027」発売発表。価格3,850円、電子クーポン合計3,500円引き相当の内訳、QUOカードPayくじ（10％・500円分）の出典。<br>https://www.sankei.com/pressrelease/prtimes/VRFYF2Q3OBMGNNIQP6TP4G7AXQ/</li>
+<li><strong>グルメ Watch（Impress）</strong><br>セブン-イレブン福袋2027の解説記事。クーポンの値引きが税別価格に対して行われ、持ち帰りでは1枚あたり108円分になる点の出典。<br>https://gourmet.watch.impress.co.jp/docs/news/fukubukuro/2156671.html</li>
+<li><strong>日本マクドナルド 公式ニュースリリース</strong>（2026年11月24日）<br>「マクドナルドの福袋2027」。価格4,200円、商品無料券 最大合計4,260円相当、金色のマックカード500円分が1万名様に当たることの出典。<br>https://www.mcdonalds.co.jp/company/news/2026/1124a/</li>
+<li><strong>株式会社バーガー・ワン 公式プレスリリース</strong>（ゼッテリア、2026年11月19日）<br>「ゼッテリア HAPPY BAG 2027」。価格3,900円、お食事クーポン3,900円分（300円×13枚）、無料券が10個に1個の割合で入ることの出典。<br>http://www.zetteria.jp/news/press/fukubukuro_202611.pdf</li>
+</ul>
+<p class="note">※各社の発表内容は調査時点のものです。販売方法・期間・条件は変更される場合があります。</p>
+</section>
+
+<section class="section">
+<h2 class="section-heading"><span class="num">08</span>まとめ</h2>
+<p>公式発表の数字だけで計算すると、福袋2027の回収率は「全部使い切る」前提で92.2％〜101.4％でした。</p>
+<div class="gray-box"><p><strong>今回の検証結果</strong></p><p>・セブン-イレブン（3,850円）：クーポン3,500円分＋くじ期待値50円＝3,550円で回収率92.2％。税込換算では99.5％、当選すれば103.9％<br>・マクドナルド（4,200円）：無料券の最大合計4,260円で回収率101.4％<br>・ゼッテリア（3,900円）：クーポン3,900円分で回収率100.0％<br>・3つとも、半分しか使えないと回収率は46.8〜50.7％まで低下</p></div>
+<p>セブン-イレブンのように額面が価格に届かない設計もあれば、マクドナルドやゼッテリアのようにクーポンだけで価格と同額以上になる設計もありました。いずれも分岐点は「使い切れるか」にあるという結果でした。</p>
+</section>
+
+<div class="caution"><div class="caution-title">検証上の注意</div>本記事は各社の公式発表に基づく試算です。クーポン・無料券の利用には品目・期間・店舗などの条件があり、値引きや引き換えには対象商品の購入が前提となる場合があります。くじの期待値は平均値であり、個別の当選を保証するものではありません。グッズの価値は金額換算していないため、人によって実質的な損得は変わります。</div>
+</main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div>
+<p class="footer-note">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+<div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+</body>
+</html>
