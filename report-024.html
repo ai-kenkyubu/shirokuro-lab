@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="購入おせちの平均は29,296円でした。手作りの材料費を1万円とすると差は約19,296円、調理時間を東京都の最低賃金1,226円で換算すると約15.7時間で差が消える計算。通販中央値17,440円との比較では分岐は約6.1時間まで縮みました。">
+<meta property="og:title" content="おせちは手作りと買うの、どっちが得か？ 材料費と調理時間の時給換算で試算｜AI研究部 白黒ラボ">
+<meta property="og:description" content="購入平均29,296円 vs 手作り材料費1万円。時給換算の分岐は約15.7時間、通販中央値との比較では約6.1時間でした。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.github.io/shirokuro-lab/report-024.html">
+<meta property="og:image" content="https://ai-kenkyubu.github.io/shirokuro-lab/header.webp">
+<title>おせちは手作りと買うの、どっちが得か？ 材料費と調理時間の時給換算で試算｜白黒ラボ REPORT 024</title>
+<style>
+:root{--bg:#f7f7f5;--white:#ffffff;--black:#171717;--gray:#666666;--lime:#E8FF47;--border:#dcdcd8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit;text-decoration:none}
+.portal-bar{background:var(--black);color:var(--lime);padding:10px 20px;font-size:13px;font-weight:800;letter-spacing:.08em}
+.portal-inner{max-width:1080px;margin:0 auto}
+.portal-bar a{display:inline-block}
+header{background:var(--white);border-bottom:1px solid var(--border)}
+.header-inner{max-width:1080px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center}
+.site-logo{font-size:20px;font-weight:900;letter-spacing:-.04em}
+.site-logo span{display:block;font-size:10px;color:var(--gray);letter-spacing:.15em;font-weight:600;margin-top:2px}
+.header-label{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--gray)}
+main{max-width:900px;margin:0 auto;padding:54px 24px 90px}
+.report-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.report-number{background:var(--black);color:var(--lime);padding:5px 12px}
+.report-category{border:1px solid var(--black);padding:4px 10px}
+.report-date{color:var(--gray)}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.4;letter-spacing:-.045em;font-weight:900;margin:0 0 24px}
+.lead{color:#555;font-size:16px;line-height:2;margin-bottom:36px}
+.conclusion{background:var(--black);color:var(--white);padding:30px 32px;margin:35px 0 55px}
+.conclusion-label{display:inline-block;background:var(--lime);color:var(--black);padding:3px 10px;font-size:11px;font-weight:900;letter-spacing:.12em;margin-bottom:17px}
+.conclusion p{margin:0;font-size:17px;line-height:2;font-weight:700}
+.conclusion strong{color:var(--lime);font-size:1.15em}
+.section{margin-bottom:55px}
+.section-heading{font-size:23px;font-weight:900;letter-spacing:-.03em;line-height:1.5;padding-bottom:13px;border-bottom:3px solid var(--black);margin:0 0 23px}
+.section-heading .num{color:#888;font-size:13px;letter-spacing:.1em;margin-right:9px}
+h3{font-size:17px;font-weight:900;margin:28px 0 12px}
+p{margin:0 0 18px}
+.table-wrap{width:100%;overflow-x:auto;margin:22px 0;border:1px solid var(--border);background:var(--white)}
+table{width:100%;border-collapse:collapse;min-width:480px;font-size:14px}
+th,td{padding:14px 16px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+th{background:#eeeeeb;font-weight:900;white-space:nowrap}
+td{background:var(--white)}
+tbody tr:last-child td{border-bottom:none}
+td.numeric,th.numeric{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.highlight-row td{background:#f5f8df;font-weight:800}
+.price-large{font-size:23px;font-weight:900;letter-spacing:-.03em}
+.note{font-size:12px;color:var(--gray);line-height:1.8}
+.gray-box{background:#eeeeeb;padding:22px 24px;margin:22px 0}
+.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.scenario{background:var(--white);border:1px solid var(--border);padding:20px 15px;text-align:center}
+.scenario .scenario-label{font-size:12px;font-weight:800;color:var(--gray);margin-bottom:8px}
+.scenario .amount{font-size:23px;font-weight:900;letter-spacing:-.04em}
+.scenario .description{font-size:11px;color:var(--gray);margin-top:7px}
+.formula{background:var(--black);color:var(--white);padding:22px 25px;margin:25px 0}
+.formula-label{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.12em;margin-bottom:10px}
+.formula-main{font-size:19px;font-weight:900;line-height:1.7}
+.formula-sub{color:#c9c9c9;font-size:12px;margin-top:9px}
+.comparison-title{font-size:17px;font-weight:900;margin:30px 0 10px;padding-left:12px;border-left:5px solid var(--lime)}
+.judgment{border:1px solid var(--border);background:var(--white);margin:25px 0}
+.judgment-head{background:var(--black);color:var(--white);padding:13px 18px;font-weight:900;font-size:14px}
+.judgment-body{padding:22px}
+.zone-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.zone{padding:15px;border:1px solid var(--border);background:var(--white)}
+.zone .zone-time{font-size:20px;font-weight:900;display:block;margin-bottom:5px}
+.zone .zone-label{font-size:12px;font-weight:900;display:block;margin-bottom:5px}
+.zone p{font-size:11px;color:var(--gray);margin:0}
+.zone.accent{background:var(--lime);border-color:var(--black)}
+.source-list{padding-left:20px;margin:15px 0}
+.source-list li{margin-bottom:10px;font-size:13px}
+.caution{border:1px solid var(--border);padding:22px;background:var(--white);font-size:13px}
+.caution-title{font-weight:900;margin-bottom:10px;font-size:14px}
+footer{background:var(--black);color:var(--white);padding:38px 24px}
+.footer-inner{max-width:900px;margin:0 auto}
+.footer-logo{font-size:19px;font-weight:900;margin-bottom:17px}
+.footer-note{font-size:11px;line-height:1.9;color:#c7c7c7;margin-bottom:20px}
+.copyright{font-size:11px;color:#999;border-top:1px solid #444;padding-top:17px}
+@media (max-width:650px){main{padding:38px 18px 65px}.conclusion{padding:24px 21px}.conclusion p{font-size:15px}.scenario-grid{grid-template-columns:1fr}.zone-list{grid-template-columns:1fr}.section-heading{font-size:20px}.formula-main{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="portal-bar"><div class="portal-inner"><a href="https://ai-kenkyubu.github.io/portal/">AI研究部ポータル →</a></div></div>
+<header><div class="header-inner"><a href="index.html" class="site-logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a><div class="header-label">AI RESEARCH LAB / REPORT</div></div></header>
+<main>
+<div class="report-meta"><span class="report-number">REPORT 024</span><span class="report-category">時間・タイパ</span><span class="report-date">2026.12.08</span></div>
+<h1>おせちは手作りと買うの、どっちが得か？ 材料費と調理時間の時給換算で試算</h1>
+<p class="lead">お正月の定番料理、おせち。手作りなら材料費を抑えられる一方、食材の買い出しや下ごしらえ、調理には時間がかかります。購入すれば手間は減りますが、まとまった出費になります。<br>今回は購入おせちの価格データと手作りの材料費を比較し、調理時間を時給換算した場合、どのくらいの時間で価格差が埋まるのかを検証します。</p>
+<div class="conclusion"><div class="conclusion-label">CONCLUSION / 検証結果</div><p>購入おせちの平均は<strong>29,296円</strong>でした。手作りの材料費を1万円とすると差は約<strong>19,296円</strong>で、調理時間を東京都の最低賃金1,226円で換算すると、約<strong>15.7時間</strong>分の調理で差が消える計算でした。ただし通販三段重の中央値17,440円と比べると、分岐は約<strong>6.1時間</strong>まで縮まりました。</p></div>
+
+<section class="section">
+<h2 class="section-heading"><span class="num">01</span>購入おせちの価格はいくらか？</h2>
+<p>まず、購入するおせちの価格を確認します。帝国データバンクの2027年正月向けおせち価格調査では、購入おせちの平均価格は前年からわずかに上昇しています。</p>
+<div class="table-wrap"><table><thead><tr><th>比較項目</th><th class="numeric">価格</th><th>内容</th></tr></thead><tbody>
+<tr class="highlight-row"><td>購入おせち平均</td><td class="numeric"><span class="price-large">29,296円</span></td><td>2027年正月向け</td></tr>
+<tr><td>前年平均</td><td class="numeric">29,098円</td><td>2026年正月向け</td></tr>
+<tr><td>通販三段重の中央値</td><td class="numeric">17,440円</td><td>おせちレーダー集計</td></tr>
+<tr><td>価格帯</td><td class="numeric">8,500円〜52,000円</td><td>調査対象商品の範囲</td></tr>
+</tbody></table></div>
+<p class="note">※平均価格と通販三段重の中央値は、集計対象や算出方法が異なる数値です。同じ条件の商品同士の直接比較ではありません。</p>
+<h3>平均価格と中央値には約1.2万円の差</h3>
+<p>平均価格29,296円に対し、通販三段重の中央値は17,440円です。その差は11,856円あります。</p>
+<p>平均価格は高価格帯の商品に引き上げられる可能性があります。一方、中央値は価格順に並べたときの中央の値です。どちらを基準にするかによって、手作りとの価格差も変わります。</p>
+</section>
+
+<section class="section">
+<h2 class="section-heading"><span class="num">02</span>手作りおせちの材料費を試算</h2>
+<p>手作りおせちの費用は、品数や食材のグレード、購入する量によって変わります。黒豆、栗きんとん、田作り、紅白なます、煮しめ、伊達巻などを用意する場合でも、食材の選び方や家庭にある調味料を使えるかどうかで金額は異なります。</p>
+<p>今回は材料費を3つのシナリオに分けて試算します。特定の家庭の実測値ではなく、比較のためのモデルケースです。</p>
+<div class="scenario-grid">
+<div class="scenario"><div class="scenario-label">節約シナリオ</div><div class="amount">8,000円</div><div class="description">品数や食材を絞るケース</div></div>
+<div class="scenario"><div class="scenario-label">標準シナリオ</div><div class="amount">10,000円</div><div class="description">一般的な家庭向けの想定</div></div>
+<div class="scenario"><div class="scenario-label">充実シナリオ</div><div class="amount">15,000円</div><div class="description">食材や品数に余裕を持たせるケース</div></div>
+</div>
+<h3>材料費に含めるもの</h3>
+<div class="gray-box"><p><strong>主な食材の例</strong></p><p>黒豆、栗、さつまいも、田作り用の小魚、れんこん、人参、大根、ごぼう、こんにゃく、鶏肉、かまぼこ、卵、魚介類など。</p><p><strong>調味料の例</strong></p><p>砂糖、醤油、みりん、酒、酢、塩など。家庭にある調味料を利用するケースも想定します。</p></div>
+<p>8,000円は比較的シンプルな内容、10,000円は標準的な内容、15,000円は食材や品数を増やした内容を想定しています。実際には人数や地域、購入時期、食材の価格によって変動します。</p>
+</section>
+
+<section class="section">
+<h2 class="section-heading"><span class="num">03</span>調理時間を時給換算すると？</h2>
+<p>手作りと購入の価格差を比較するうえで重要なのが、調理にかかる時間です。</p>
+<p>今回は時間の価値を金額に置き換える基準として、東京都の最低賃金<strong>1,226円</strong>を使用します。これは2026年12月8日時点での比較基準です。</p>
+<div class="formula"><div class="formula-label">CALCULATION / 計算式</div><div class="formula-main">価格差 ÷ 1,226円 ＝ 手作りに使える時間</div><div class="formula-sub">価格差を時給で割り、購入との差額に相当する時間を算出します。</div></div>
+<p>たとえば、購入価格と手作り材料費の差が19,296円の場合、19,296円を1,226円で割ることで、約15.7時間という分岐点が求められます。</p>
+<p>つまり、手作りにかかる時間を時給1,226円で評価した場合、約15.7時間が価格差と同額になる目安です。</p>
+</section>
+
+<section class="section">
+<h2 class="section-heading"><span class="num">04</span>手作りと購入の分岐点を比較</h2>
+<p>それでは、材料費の3つのシナリオについて、購入価格との差額と、その差額に相当する時間を計算します。</p>
+<h3 class="comparison-title">購入おせち平均29,296円との比較</h3>
+<div class="table-wrap"><table><thead><tr><th>手作り材料費</th><th class="numeric">購入との差額</th><th class="numeric">分岐時間</th></tr></thead><tbody>
+<tr><td>8,000円</td><td class="numeric">21,296円</td><td class="numeric"><strong>約17.4時間</strong></td></tr>
+<tr class="highlight-row"><td>10,000円</td><td class="numeric">19,296円</td><td class="numeric"><strong>約15.7時間</strong></td></tr>
+<tr><td>15,000円</td><td class="numeric">14,296円</td><td class="numeric"><strong>約11.7時間</strong></td></tr>
+</tbody></table></div>
+<p class="note">計算結果は小数第2位を四捨五入し、小数第1位まで表示しています。</p>
+<p>平均価格を基準にすると、材料費10,000円のケースでは、手作りに約15.7時間を使うと、時給換算した時間の価値が購入との差額に達します。</p>
+<h3 class="comparison-title">通販三段重の中央値17,440円との比較</h3>
+<div class="table-wrap"><table><thead><tr><th>手作り材料費</th><th class="numeric">購入との差額</th><th class="numeric">分岐時間</th></tr></thead><tbody>
+<tr><td>8,000円</td><td class="numeric">9,440円</td><td class="numeric"><strong>約7.7時間</strong></td></tr>
+<tr class="highlight-row"><td>10,000円</td><td class="numeric">7,440円</td><td class="numeric"><strong>約6.1時間</strong></td></tr>
+<tr><td>15,000円</td><td class="numeric">2,440円</td><td class="numeric"><strong>約2.0時間</strong></td></tr>
+</tbody></table></div>
+<p>通販三段重の中央値を基準にすると、材料費10,000円の場合、価格差は7,440円です。これを時給1,226円で換算すると約6.1時間となります。</p>
+<p>平均価格を基準にした場合と比べて、分岐時間は約9.6時間短くなります。購入価格の基準によって、手作りに使える時間の目安が大きく変わることが分かります。</p>
+</section>
+
+<section class="section">
+<h2 class="section-heading"><span class="num">05</span>数字から見る損得の境界線</h2>
+<p>材料費10,000円の標準シナリオを中心に、2つの購入価格を比較すると、次のように整理できます。</p>
+<div class="judgment"><div class="judgment-head">購入平均29,296円を基準にした場合</div><div class="judgment-body"><p>価格差は19,296円。東京都の最低賃金で換算すると約15.7時間です。</p>
+<div class="zone-list">
+<div class="zone"><span class="zone-time">15.7時間未満</span><span class="zone-label">価格差の範囲内</span><p>時間価値の換算額が材料費と購入価格の差より小さい状態</p></div>
+<div class="zone accent"><span class="zone-time">約15.7時間</span><span class="zone-label">分岐点</span><p>時間価値と購入との差額がほぼ同じ状態</p></div>
+<div class="zone"><span class="zone-time">15.7時間超</span><span class="zone-label">時間価値が上回る</span><p>時間価値の換算額が価格差を上回る状態</p></div>
+</div></div></div>
+<div class="judgment"><div class="judgment-head">通販三段重の中央値17,440円を基準にした場合</div><div class="judgment-body"><p>価格差は7,440円。東京都の最低賃金で換算すると約6.1時間です。</p>
+<div class="zone-list">
+<div class="zone"><span class="zone-time">6.1時間未満</span><span class="zone-label">価格差の範囲内</span><p>時間価値の換算額が購入との差額より小さい状態</p></div>
+<div class="zone accent"><span class="zone-time">約6.1時間</span><span class="zone-label">分岐点</span><p>時間価値と購入との差額がほぼ同じ状態</p></div>
+<div class="zone"><span class="zone-time">6.1時間超</span><span class="zone-label">時間価値が上回る</span><p>時間価値の換算額が価格差を上回る状態</p></div>
+</div></div></div>
+<p>この計算では、手作りの時間をすべて最低賃金で評価しています。実際には、調理を楽しむ時間や家族と一緒に作る時間など、金額だけでは評価できない要素もあります。</p>
+</section>
+
+<section class="section">
+<h2 class="section-heading"><span class="num">06</span>今回の試算で見落としやすいポイント</h2>
+<h3>1. 調理時間以外にも時間がかかる</h3>
+<p>おせち作りには、食材の買い出し、献立決め、下ごしらえ、調理、盛り付け、後片付けなどの工程があります。調理時間だけを計測すると、実際に必要な時間より短くなる可能性があります。</p>
+<h3>2. 購入おせちにも価格差がある</h3>
+<p>購入おせちは、価格帯が8,500円から52,000円と幅広く、平均価格と通販三段重の中央値にも差があります。購入する商品の種類や内容によって、手作りとの価格差は変わります。</p>
+<h3>3. 手作りは翌年以降も同じ費用とは限らない</h3>
+<p>調味料や調理器具をすでに持っている場合、追加の出費を抑えられることがあります。一方、食材価格の変動や作る品数によって、材料費が増える場合もあります。</p>
+<h3>4. 家族の人数や食べる量で条件が変わる</h3>
+<p>少人数向けと大人数向けでは、必要な材料の量が異なります。購入おせちの平均価格と手作りの材料費を比較する際には、同程度の人数や品数を想定することが重要です。</p>
+</section>
+
+<section class="section">
+<h2 class="section-heading"><span class="num">07</span>前提条件と出典</h2>
+<h3>今回の計算前提</h3>
+<div class="table-wrap"><table><tbody>
+<tr><th>対象</th><td>2027年正月向けおせち</td></tr>
+<tr><th>購入価格の平均</th><td>29,296円</td></tr>
+<tr><th>購入価格の中央値</th><td>17,440円</td></tr>
+<tr><th>手作り材料費</th><td>8,000円・10,000円・15,000円</td></tr>
+<tr><th>時間単価</th><td>東京都最低賃金 1,226円</td></tr>
+<tr><th>計算方法</th><td>購入価格と材料費の差額 ÷ 時間単価</td></tr>
+</tbody></table></div>
+<h3>参考資料・出典</h3>
+<ul class="source-list">
+<li><strong>帝国データバンク</strong><br>「2027年正月シーズン『おせち料理』価格調査」<br>2026年11月24日発表。購入おせちの平均価格などの参考データ。</li>
+<li><strong>おせちレーダー</strong><br>通販三段重の価格集計。中央値17,440円、価格帯8,500円〜52,000円の参考データ。</li>
+<li><strong>クックパッド</strong><br>「2026年おせち料理に関する意識調査」。2025年11月13日発表、回答者数 n=721。家庭でのおせちに対する意識を把握するための参考資料。</li>
+<li><strong>東京都最低賃金</strong><br>時間額1,226円（厚生労働省・東京労働局、2025年10月3日発効）。調理時間を金額に換算するための基準。</li>
+</ul>
+<p class="note">※各調査の対象、集計方法、調査時点はそれぞれ異なります。材料費の3シナリオは本記事のモデルケースであり、調査機関による実測平均ではありません。</p>
+</section>
+
+<section class="section">
+<h2 class="section-heading"><span class="num">08</span>まとめ</h2>
+<p>今回の試算では、購入おせちの平均価格29,296円に対し、手作り材料費を10,000円とした場合、価格差は19,296円となりました。</p>
+<p>この差額を東京都の最低賃金1,226円で換算すると、約15.7時間です。つまり、手作りにかける時間を金額として評価した場合、約15.7時間が購入価格との差額に相当する分岐点になります。</p>
+<p>一方、通販三段重の中央値17,440円を基準にすると、同じ材料費10,000円でも価格差は7,440円となり、分岐点は約6.1時間まで短くなります。</p>
+<div class="gray-box"><p><strong>今回の検証結果</strong></p><p>・購入おせち平均：29,296円<br>・手作り材料費（標準）：10,000円<br>・平均価格との分岐点：約15.7時間<br>・通販中央値との分岐点：約6.1時間</p></div>
+<p>おせちの手作りと購入の損得は、購入価格だけでなく、材料費、作る品数、調理にかける時間、時間そのものにどの程度の価値を置くかによって変わります。</p>
+<p>金額だけで見ると手作りには価格差が生まれますが、その差を時間換算すると、購入商品の価格帯によって分岐点は大きく異なるという結果になりました。</p>
+</section>
+
+<div class="caution"><div class="caution-title">検証上の注意</div>本記事は公開されている調査データとモデルケースを用いた比較試算です。購入おせちと手作りおせちでは、品数、品質、内容量、食材の産地などが異なる場合があります。また、時間単価は比較のための基準であり、実際にその金額を得られることを意味するものではありません。調理を楽しむ価値や家族との時間など、金額に換算しにくい要素は含んでいません。</div>
+</main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div>
+<p class="footer-note">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+<div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+</body>
+</html>
