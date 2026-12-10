@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NHK受信料、水道料金、携帯料金を比較。前払いによって固定費はどれだけ安くなるのか、検証済みの数値をもとに比較します。">
+<meta property="og:title" content="前払いで安くなる固定費はどれ？ NHK・水道・携帯を比べてみた｜AI研究部 白黒ラボ">
+<meta property="og:description" content="前払いで金額が下がったのはNHK受信料だけでした。12か月前払いで地上は年924円、衛星は年1,635円の差。水道は前払い割引なし、携帯の月額プランにも前払い割引はありませんでした。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.github.io/shirokuro-lab/report-027.html">
+<meta property="og:image" content="https://ai-kenkyubu.github.io/shirokuro-lab/header.webp">
+<title>前払いで安くなる固定費はどれ？ NHK・水道・携帯を比べてみた｜白黒ラボ</title>
+<style>
+:root {
+  --bg: #f7f7f5;
+  --white: #ffffff;
+  --black: #171717;
+  --gray-900: #292929;
+  --gray-700: #555555;
+  --gray-500: #888888;
+  --gray-300: #d8d8d5;
+  --gray-200: #e8e8e5;
+  --gray-100: #f0f0ed;
+  --lime: #E8FF47;
+  --border: #dededb;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--black);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+a { color: inherit; }
+.portal-bar { width: 100%; background: var(--black); padding: 11px 20px; }
+.portal-bar a {
+  display: block; max-width: 1080px; margin: 0 auto; color: var(--lime);
+  font-size: 13px; font-weight: 800; text-decoration: none; letter-spacing: .04em;
+}
+.portal-bar a:hover { opacity: .75; }
+.site-header { background: var(--white); border-bottom: 1px solid var(--border); }
+.header-inner { max-width: 1080px; margin: 0 auto; padding: 19px 24px; }
+.logo { display: inline-block; font-size: 20px; font-weight: 900; letter-spacing: -.04em; text-decoration: none; }
+.logo span {
+  display: inline-block; margin-left: 8px; padding: 2px 7px; background: var(--lime);
+  font-size: 10px; letter-spacing: .08em; vertical-align: 3px;
+}
+main { max-width: 900px; margin: 0 auto; padding: 54px 24px 80px; }
+.report-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 23px;
+  color: var(--gray-700); font-size: 12px; font-weight: 800; letter-spacing: .08em;
+}
+.report-label { padding: 5px 10px; background: var(--black); color: var(--lime); font-size: 11px; }
+.meta-divider { color: var(--gray-300); }
+.category { font-size: 12px; }
+h1 { margin: 0 0 23px; font-size: clamp(29px, 5vw, 43px); font-weight: 900; line-height: 1.4; letter-spacing: -.045em; }
+.lead { margin: 0 0 35px; color: var(--gray-700); font-size: 15px; line-height: 2; }
+.conclusion { margin: 34px 0 54px; padding: 30px 32px; background: var(--black); color: var(--white); }
+.conclusion-label {
+  display: inline-block; margin-bottom: 17px; padding: 3px 9px; background: var(--lime);
+  color: var(--black); font-size: 11px; font-weight: 900; letter-spacing: .1em;
+}
+.conclusion h2 { margin: 0 0 16px; font-size: 23px; font-weight: 900; line-height: 1.5; }
+.conclusion p { margin: 0; color: #e3e3e3; font-size: 14px; line-height: 2; }
+.conclusion strong { color: var(--lime); }
+.key-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 25px 0 0; }
+.key-number { padding: 16px 12px; background: #303030; text-align: center; }
+.key-number .number-label { display: block; color: #bdbdbd; font-size: 11px; font-weight: 700; }
+.key-number strong { display: block; margin-top: 5px; color: var(--lime); font-size: 25px; font-weight: 900; letter-spacing: -.03em; }
+.key-number small { display: block; color: #c9c9c9; font-size: 10px; }
+.section { margin-top: 58px; }
+.section-heading {
+  display: flex; align-items: center; gap: 13px; margin: 0 0 25px;
+  padding-bottom: 14px; border-bottom: 2px solid var(--black);
+}
+.section-number {
+  display: flex; flex-shrink: 0; width: 39px; height: 39px; align-items: center; justify-content: center;
+  background: var(--lime); color: var(--black); font-size: 13px; font-weight: 900;
+}
+.section-heading h2 { margin: 0; font-size: 23px; font-weight: 900; line-height: 1.4; letter-spacing: -.03em; }
+.section-intro { margin: 0 0 23px; color: var(--gray-700); font-size: 14px; }
+h3 { margin: 30px 0 13px; font-size: 17px; font-weight: 900; }
+p { font-size: 14px; }
+.table-wrap { width: 100%; margin: 20px 0; overflow-x: auto; border: 1px solid var(--border); background: var(--white); }
+table { width: 100%; min-width: 650px; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 13px 14px; border-bottom: 1px solid var(--gray-200); text-align: right; white-space: nowrap; }
+th { background: var(--gray-100); color: var(--gray-900); font-size: 12px; font-weight: 900; }
+th:first-child, td:first-child { text-align: left; }
+tbody tr:last-child td { border-bottom: none; }
+td { color: var(--gray-900); }
+td.highlight { background: #f7f9e9; font-weight: 900; }
+td.positive { color: #303900; font-weight: 900; }
+.table-note { margin: -10px 0 23px; color: var(--gray-500); font-size: 11px; }
+.result-box { margin: 24px 0; padding: 22px 24px; border-left: 4px solid var(--lime); background: var(--white); }
+.result-box .result-label { display: block; margin-bottom: 7px; color: var(--gray-500); font-size: 11px; font-weight: 900; letter-spacing: .1em; }
+.result-box p { margin: 0; font-size: 14px; }
+.result-box strong { font-weight: 900; }
+.comparison-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 23px 0; }
+.comparison-card { padding: 21px; border: 1px solid var(--border); background: var(--white); }
+.comparison-card .card-label { color: var(--gray-500); font-size: 11px; font-weight: 800; }
+.comparison-card strong { display: block; margin: 6px 0; font-size: 24px; font-weight: 900; letter-spacing: -.04em; }
+.comparison-card p { margin: 0; color: var(--gray-700); font-size: 12px; }
+.formula { margin: 19px 0; padding: 18px 20px; background: var(--gray-100); font-size: 14px; font-weight: 800; text-align: center; line-height: 2; }
+.formula span { display: block; color: var(--gray-500); font-size: 11px; font-weight: 500; }
+.division { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+.division-item { padding: 18px; background: var(--white); border: 1px solid var(--border); }
+.division-item h4 { margin: 0 0 8px; font-size: 13px; font-weight: 900; }
+.division-item p { margin: 0; color: var(--gray-700); font-size: 12px; }
+.note-box { margin: 45px 0 0; padding: 24px 26px; background: var(--gray-100); border: 1px solid var(--border); }
+.note-box h2 { margin: 0 0 13px; font-size: 18px; font-weight: 900; }
+.note-box p { margin: 0 0 12px; color: var(--gray-700); font-size: 13px; }
+.note-box p:last-child { margin-bottom: 0; }
+.sources { margin-top: 50px; padding-top: 25px; border-top: 1px solid var(--border); }
+.sources h2 { margin: 0 0 15px; font-size: 17px; font-weight: 900; }
+.sources ul { margin: 0; padding-left: 19px; }
+.sources li { margin: 8px 0; color: var(--gray-700); font-size: 12px; }
+.research-date { margin-top: 17px; color: var(--gray-500); font-size: 11px; }
+.site-footer { padding: 35px 24px; background: var(--black); color: #c7c7c7; }
+.footer-inner { max-width: 900px; margin: 0 auto; }
+.footer-logo { margin-bottom: 15px; color: var(--white); font-size: 17px; font-weight: 900; }
+.footer-disclaimer { margin: 0 0 13px; font-size: 11px; line-height: 1.9; }
+.copyright { margin: 0; color: #929292; font-size: 11px; }
+@media (max-width: 640px) {
+  .header-inner { padding: 15px 19px; }
+  .logo { font-size: 18px; }
+  main { padding: 35px 18px 55px; }
+  h1 { font-size: 30px; }
+  .lead { font-size: 14px; }
+  .conclusion { padding: 23px 19px; }
+  .conclusion h2 { font-size: 20px; }
+  .conclusion p { font-size: 13px; }
+  .key-numbers { grid-template-columns: 1fr; gap: 8px; }
+  .key-number { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 15px; text-align: left; }
+  .key-number strong { margin: 0; font-size: 22px; }
+  .key-number small { display: none; }
+  .section { margin-top: 45px; }
+  .section-heading h2 { font-size: 19px; }
+  .comparison-grid, .division { grid-template-columns: 1fr; }
+  .comparison-card strong { font-size: 23px; }
+  .note-box { padding: 20px 17px; }
+  .site-footer { padding: 29px 19px; }
+}
+</style>
+</head>
+<body>
+
+<div class="portal-bar">
+  <a href="https://ai-kenkyubu.github.io/portal/">AI研究部 ポータルへ →</a>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html">AI研究部 白黒ラボ<span>DATA REPORT</span></a>
+  </div>
+</header>
+
+<main>
+  <div class="report-meta">
+    <span class="report-label">REPORT 027</span>
+    <span class="category">お金・節約</span>
+    <span class="meta-divider">/</span>
+    <time datetime="2026-12-10">2026.12.10</time>
+  </div>
+
+  <h1>前払いで安くなる固定費はどれ？ NHK・水道・携帯を比べてみた</h1>
+
+  <p class="lead">
+    毎月発生する固定費には、まとめて支払うことで安くなるものがある。
+    では、NHK受信料・水道料金・携帯料金では、前払いによる割引にどれほど違いがあるのか。
+    支払い方法と料金体系を比較し、年間で生じる金額の差を検証した。
+  </p>
+
+  <section class="conclusion">
+    <span class="conclusion-label">VERIFICATION RESULT</span>
+    <h2>前払いで金額が下がったのは、NHK受信料だけ。</h2>
+    <p>
+      12か月前払いでは、2か月払いを1年間続ける場合と比較して、
+      地上契約で<strong>年924円</strong>、衛星契約で<strong>年1,635円</strong>の差が生じた。
+      どちらも約7.0%の割引に相当する。
+      一方、東京都の水道料金には前払い割引がなく、口座振替割引が年600円［税抜］。
+      携帯電話の一般的な月額プランにも、年払い・前払いによる割引メニューは確認できなかった。
+    </p>
+    <div class="key-numbers">
+      <div class="key-number">
+        <span class="number-label">NHK 地上契約</span>
+        <strong>924円</strong>
+        <small>12か月前払いの年間差額</small>
+      </div>
+      <div class="key-number">
+        <span class="number-label">NHK 衛星契約</span>
+        <strong>1,635円</strong>
+        <small>12か月前払いの年間差額</small>
+      </div>
+      <div class="key-number">
+        <span class="number-label">水道・口座振替</span>
+        <strong>600円</strong>
+        <small>年間割引額・税抜</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <span class="section-number">01</span>
+      <h2>NHK受信料｜前払い割引が明確に存在</h2>
+    </div>
+
+    <p class="section-intro">
+      NHK受信料は、2か月払い・6か月前払い・12か月前払いの料金が設定されている。
+      2か月払いを基準に年間換算し、まとめ払いによる差額を比較した。
+    </p>
+
+    <h3>地上契約の比較</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>支払い方法</th><th>支払額</th><th>年換算額</th><th>年間の差額</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2か月払い</td><td>2,200円</td><td>13,200円</td><td>基準</td></tr>
+          <tr><td>6か月前払い</td><td>6,309円</td><td>12,618円</td><td class="positive">582円安い</td></tr>
+          <tr><td>12か月前払い</td><td>12,276円</td><td class="highlight">12,276円</td><td class="positive">924円安い</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>衛星契約の比較</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>支払い方法</th><th>支払額</th><th>年換算額</th><th>年間の差額</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2か月払い</td><td>3,900円</td><td>23,400円</td><td>基準</td></tr>
+          <tr><td>6か月前払い</td><td>11,186円</td><td>22,372円</td><td class="positive">1,028円安い</td></tr>
+          <tr><td>12か月前払い</td><td>21,765円</td><td class="highlight">21,765円</td><td class="positive">1,635円安い</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="table-note">※金額は税込。沖縄県以外の料額。年間の差額は2か月払いを1年間続けた場合との比較。</p>
+
+    <div class="comparison-grid">
+      <div class="comparison-card">
+        <span class="card-label">地上契約・12か月前払い</span>
+        <strong>924円</strong>
+        <p>2か月払いの年間換算額13,200円との差額。約7.0%の減額。</p>
+      </div>
+      <div class="comparison-card">
+        <span class="card-label">衛星契約・12か月前払い</span>
+        <strong>1,635円</strong>
+        <p>2か月払いの年間換算額23,400円との差額。約7.0%の減額。</p>
+      </div>
+    </div>
+
+    <div class="result-box">
+      <span class="result-label">NHKの検証結果</span>
+      <p>
+        地上契約・衛星契約ともに、前払い期間が長いほど年間の支払額が下がる。
+        12か月前払いでは、地上契約で924円、衛星契約で1,635円の差が確認できた。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <span class="section-number">02</span>
+      <h2>水道料金｜前払い割引はなし。口座振替割引が存在</h2>
+    </div>
+
+    <p class="section-intro">
+      水道料金は自治体によって料金体系や支払い方法が異なる。
+      ここでは東京都水道局の制度を例に、前払いと口座振替の割引を比較する。
+    </p>
+
+    <h3>東京都水道局の割引制度</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>項目</th><th>内容</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>前払い・年払い割引</td><td>なし</td></tr>
+          <tr><td>口座振替割引</td><td>月50円［税抜］</td></tr>
+          <tr><td>年間割引額</td><td class="highlight">600円［税抜］</td></tr>
+          <tr><td>税込での年間相当額</td><td>660円</td></tr>
+          <tr><td>適用条件</td><td>初回振替日に引き落とされた場合のみ</td></tr>
+          <tr><td>クレジットカード払い</td><td>対象外</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="result-box">
+      <span class="result-label">水道料金の検証結果</span>
+      <p>
+        東京都水道局では、前払い・年払いによる割引はない。
+        一方で、口座振替には月50円［税抜］の割引制度がある。
+        年間では600円［税抜］、税込では660円相当となる。
+      </p>
+    </div>
+
+    <h3>口座振替とクレジットカードの分岐点</h3>
+
+    <p>
+      口座振替割引とクレジットカードのポイント還元を比較すると、
+      カード還元率1%の場合、年間水道料金66,000円が分岐点となる。
+    </p>
+
+    <div class="formula">
+      660円 ÷ 1% ＝ 66,000円
+      <span>口座振替割引の税込相当額とカード還元額が一致する年間料金</span>
+    </div>
+
+    <div class="division">
+      <div class="division-item">
+        <h4>年間水道料金が66,000円未満</h4>
+        <p>カード還元率1%の場合、カード還元額は660円未満となる。</p>
+      </div>
+      <div class="division-item">
+        <h4>年間水道料金が66,000円</h4>
+        <p>カード還元額660円と口座振替割引の税込相当額660円が一致する。</p>
+      </div>
+    </div>
+
+    <p class="table-note">
+      ※カード還元率1%で計算。カードの還元条件や対象外利用などは含めていない。
+      水道料金の割引制度は自治体によって異なる。
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <span class="section-number">03</span>
+      <h2>携帯料金｜一般的な月額プランに前払い割引なし</h2>
+    </div>
+
+    <p class="section-intro">
+      携帯電話料金は、一般的な月額プランと長期間利用できるデータトッピングを分けて比較した。
+    </p>
+
+    <h3>一般的な月額プラン</h3>
+
+    <p>
+      ドコモ・au・ソフトバンク・楽天モバイルなどの一般的な月額プランは、
+      月ごとの後払いが基本となっている。
+      年間分をまとめて支払うことによる前払い割引はなく、前払いによる差額は0円だった。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>比較項目</th><th>一般的な月額プラン</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>支払い方式</td><td>月ごとの後払い</td></tr>
+          <tr><td>年払い割引</td><td>なし</td></tr>
+          <tr><td>前払いによる年間差額</td><td class="highlight">0円</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>例外：povo2.0の365日間データトッピング</h3>
+
+    <p>
+      povo2.0には、365日間利用できるデータトッピングが存在する。
+      これは長期間利用できる前払い型の商品だが、一般的な月額プランの年払い割引とは性質が異なる。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>トッピング</th><th>料金</th><th>データ容量</th><th>利用期間</th><th>1GB単価</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>365日間データ</td><td>21,600円</td><td>120GB</td><td>365日間</td><td>180円</td></tr>
+          <tr><td>通常データ</td><td>2,700円</td><td>20GB</td><td>30日間</td><td class="highlight">135円</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="comparison-grid">
+      <div class="comparison-card">
+        <span class="card-label">365日間データトッピング</span>
+        <strong>180円/GB</strong>
+        <p>120GB・21,600円。公式換算では1か月あたり10GB・1,800円。</p>
+      </div>
+      <div class="comparison-card">
+        <span class="card-label">20GB・30日間トッピング</span>
+        <strong>135円/GB</strong>
+        <p>20GB・2,700円。1GBあたりの料金は365日間データより低い。</p>
+      </div>
+    </div>
+
+    <div class="result-box">
+      <span class="result-label">povo2.0の検証結果</span>
+      <p>
+        365日間データトッピングは、120GBを長期間利用できる商品である。
+        ただし、1GB単価は180円。
+        20GB・30日間のトッピングは135円/GBであり、
+        長期間分をまとめて購入すれば必ず単価が下がるわけではない。
+      </p>
+    </div>
+
+    <p>
+      この比較では、購入する容量と利用期間の組み合わせが重要となる。
+      365日間という長い利用期間が、そのまま1GBあたりの安さにつながるわけではなかった。
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <span class="section-number">04</span>
+      <h2>3つの固定費を横断比較</h2>
+    </div>
+
+    <p class="section-intro">
+      ここまでの検証結果を、前払いによる割引の有無と年間の金額差で整理する。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>固定費</th><th>前払い割引</th><th>年間の差額・割引</th><th>確認できた制度</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>NHK 地上契約</td><td>あり</td><td class="positive">924円</td><td>12か月前払い</td></tr>
+          <tr><td>NHK 衛星契約</td><td>あり</td><td class="positive">1,635円</td><td>12か月前払い</td></tr>
+          <tr><td>東京都の水道料金</td><td>なし</td><td>600円［税抜］</td><td>口座振替割引</td></tr>
+          <tr><td>一般的な携帯月額プラン</td><td>なし</td><td>0円</td><td>月ごとの後払い</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="table-note">
+      ※NHKは2か月払いを1年間続けた場合との比較。水道は東京都水道局の口座振替割引。携帯は一般的な月額プランの前払い割引についての比較。
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <span class="section-number">05</span>
+      <h2>検証まとめ</h2>
+    </div>
+
+    <p>
+      今回の比較では、前払いによって明確に支払額が下がったのはNHK受信料だった。
+      12か月前払いによる年間差額は、地上契約924円、衛星契約1,635円。
+      どちらも約7.0%の差となった。
+    </p>
+
+    <p>
+      水道料金は東京都の例では前払い割引がなく、口座振替割引が年間600円［税抜］。
+      クレジットカードの還元率を1%とした場合、年間66,000円が割引との分岐点となる。
+    </p>
+
+    <p>
+      携帯電話の一般的な月額プランには年払い割引がなく、前払いによる差額は0円。
+      povo2.0の365日間データトッピングは長期間利用できる商品だが、
+      1GB単価で比較すると短期トッピングより安いとは限らなかった。
+    </p>
+
+    <div class="result-box">
+      <span class="result-label">FINAL RESULT</span>
+      <p>
+        <strong>前払いの割引効果は、固定費の種類によって異なる。</strong>
+        NHKは前払いによる料金差が明確に存在する一方、
+        水道は支払い方法による割引、携帯は容量・期間に応じた料金設定という違いが確認できた。
+      </p>
+    </div>
+  </section>
+
+  <aside class="note-box">
+    <h2>検証上の注意点</h2>
+    <p>・NHK受信料の比較金額は沖縄県以外の料金。沖縄県の12か月前払いは、地上契約10,778円、衛星契約20,267円。</p>
+    <p>・水道料金の割引制度は自治体ごとに異なる。本レポートの水道に関する内容は東京都水道局の制度を対象としている。</p>
+    <p>・水道の口座振替割引は、初回振替日に引き落とされた場合のみ適用される。クレジットカード払いは対象外。</p>
+    <p>・カード還元率1%の比較は、年間水道料金66,000円を分岐点としたモデル計算。</p>
+    <p>・povo2.0のデータトッピングは、容量と利用期間が異なる商品同士の単価比較であり、一般的な携帯月額プランの年払い割引とは区別している。</p>
+  </aside>
+
+  <section class="sources">
+    <h2>出典・調査情報</h2>
+    <ul>
+      <li>NHK受信料の窓口「受信料額」</li>
+      <li>東京都水道局「口座振替によるお支払い」</li>
+      <li>povo2.0公式トッピングページ</li>
+    </ul>
+    <p class="research-date">調査日：2026年12月10日</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo">AI研究部 白黒ラボ</div>
+    <p class="footer-disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+    <p class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</p>
+  </div>
+</footer>
+
+</body>
+</html>
