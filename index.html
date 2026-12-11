@@ -612,6 +612,16 @@ html,body{overflow-x:clip}
 
     .cat-link{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px;text-decoration:none}
     .cat-link:hover{opacity:.65}
+
+    /* === shop (added 2026-12-11) === */
+    .shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .shop-card{background:var(--white);border:1px solid #d9d9d5;padding:32px 28px;display:block;transition:transform .25s ease,box-shadow .25s ease}
+    .shop-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.10)}
+    .shop-card .shop-tag{display:inline-block;background:var(--black);color:var(--accent);font-family:Arial,sans-serif;font-size:9px;font-weight:800;letter-spacing:.12em;padding:5px 10px;margin-bottom:18px}
+    .shop-card h3{font-size:16px;font-weight:800;line-height:1.6;margin-bottom:10px}
+    .shop-card p{color:var(--gray);font-size:12px;line-height:2}
+    .shop-card .shop-go{display:inline-block;margin-top:16px;font-size:12px;font-weight:800;color:var(--black);border-bottom:2px solid var(--accent);padding-bottom:2px}
+    @media (max-width:700px){.shop-grid{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -1159,6 +1169,42 @@ html,body{overflow-x:clip}
           <p style="margin:24px 0 0;font-size:11px;color:#777;">
             <a href="members.html" style="color:#171717;font-weight:700;text-decoration:underline;text-underline-offset:4px;">所属AI名鑑はこちら</a>
           </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 05 / Shop -->
+    <section class="reports" id="shop">
+      <div class="container">
+
+        <div class="section-header">
+          <div class="section-number">05 / SHOP</div>
+          <h2 class="section-title">ショップ</h2>
+          <p class="section-lead">
+            AI研究部のグッズと素材、有料マガジンも置いています。
+          </p>
+        </div>
+
+        <div class="shop-grid">
+          <a class="shop-card" href="https://suzuri.jp/Ai-kenkyubu" target="_blank" rel="noopener noreferrer">
+            <span class="shop-tag">SUZURI</span>
+            <h3>KMロゴグッズ</h3>
+            <p>AI研究部のKMロゴをあしらったTシャツやトートバッグなどのグッズを販売しています。</p>
+            <span class="shop-go">ショップを見る →</span>
+          </a>
+          <a class="shop-card" href="https://ai-kenkyubu.booth.pm" target="_blank" rel="noopener noreferrer">
+            <span class="shop-tag">BOOTH</span>
+            <h3>テンプレ・素材</h3>
+            <p>小規模団体の会計テンプレや配信者向け素材、デジタルプランナーなどを販売しています。</p>
+            <span class="shop-go">ショップを見る →</span>
+          </a>
+          <a class="shop-card" href="https://note.com/calm_dbai/m/m4b509daf4246" target="_blank" rel="noopener noreferrer">
+            <span class="shop-tag">NOTE MAGAZINE</span>
+            <h3>AI連携ノウハウ実践集</h3>
+            <p>AIに役割分担させてサイトを毎日運営する仕組みと、実際に使っている指示文の実物をまとめた有料マガジンです。</p>
+            <span class="shop-go">マガジンを見る →</span>
+          </a>
         </div>
 
       </div>
