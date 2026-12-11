@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="加湿器の電気代を気化式・超音波式・ハイブリッド式・スチーム式の4方式で比較。1日8時間、150日使用した場合の電気代を試算します。">
+<meta property="og:title" content="加湿器の電気代、方式で1シーズン10,490円違った｜AI研究部 白黒ラボ">
+<meta property="og:description" content="気化式670円、超音波式893円、ハイブリッド式8,370円、スチーム式11,160円。1日8時間・150日・31円/kWhで試算しました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.github.io/shirokuro-lab/report-028.html">
+<title>加湿器の電気代、方式で1シーズン10,490円違った｜AI研究部 白黒ラボ</title>
+<style>
+:root{--black:#171717;--gray:#666;--bg:#f7f7f5;--white:#fff;--lime:#E8FF47}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.85;font-size:15px}
+a{color:inherit}.portal-bar{background:var(--black);padding:11px 20px;text-align:center}.portal-bar a{color:var(--lime);text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.08em}
+.site-header{background:var(--white);border-bottom:1px solid #ddd;padding:18px 24px}.header-inner{max-width:960px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:18px;font-weight:900;letter-spacing:-.04em;text-decoration:none}.logo span{display:inline-block;background:var(--black);color:var(--lime);padding:2px 7px;margin-right:6px}
+.header-label{color:var(--gray);font-size:11px;font-weight:700;letter-spacing:.1em}.container{max-width:850px;margin:0 auto;padding:0 24px}
+.hero{padding:68px 0 44px}.report-label{display:inline-block;background:var(--lime);padding:5px 12px;font-size:11px;font-weight:900;letter-spacing:.12em;margin-bottom:20px}
+.category{color:var(--gray);font-size:12px;font-weight:700;margin-bottom:12px}h1{font-size:clamp(30px,5.5vw,46px);font-weight:900;line-height:1.35;letter-spacing:-.055em;margin:0 0 22px}
+.hero-description{color:#555;font-size:15px;margin:0}.meta{margin-top:22px;color:#888;font-size:11px;border-top:1px solid #ddd;padding-top:14px}
+.conclusion{background:var(--black);color:var(--white);padding:30px;margin:0 0 65px}.conclusion-label{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:12px}
+.conclusion h2{font-size:24px;line-height:1.5;margin:0 0 18px;font-weight:900}.conclusion p{color:#ddd;margin:0;font-size:14px}.conclusion strong{color:var(--lime)}
+.big-difference{border-top:1px solid #555;margin-top:22px;padding-top:20px}.big-difference small{display:block;color:#bbb;font-size:11px}.big-difference strong{display:block;font-size:clamp(38px,7vw,54px);line-height:1.3}
+section{margin-bottom:65px}.section-number{color:#888;font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:7px}
+h2.section-title{font-size:25px;font-weight:900;line-height:1.45;margin:0 0 24px;padding-bottom:14px;border-bottom:3px solid var(--black)}
+h3{font-size:18px;font-weight:900;margin:30px 0 12px}p{margin:0 0 17px}.lead{font-size:16px;font-weight:700;margin-bottom:24px}
+.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:26px 0}.result-card{background:var(--white);border:1px solid #ddd;padding:20px}
+.result-card .type{font-size:12px;font-weight:800;color:var(--gray)}.result-card .price{font-size:28px;font-weight:900;margin:7px 0 2px}.result-card .unit{font-size:11px;color:#888}.result-card .watt{border-top:1px solid #eee;padding-top:9px;margin-top:12px;font-size:12px;color:#555}
+.table-wrap{width:100%;overflow-x:auto;margin:25px 0;background:var(--white);border:1px solid #ddd}table{width:100%;border-collapse:collapse;min-width:590px;font-size:13px}
+th,td{padding:14px 13px;text-align:right;border-bottom:1px solid #e8e8e8;white-space:nowrap}th{background:var(--black);color:var(--white);font-weight:800;font-size:11px}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:800}td.emphasis{background:#f1f3dc;font-weight:900}
+.table-note{color:#888;font-size:11px;margin-top:-14px}.formula{background:var(--white);border-left:4px solid var(--black);padding:19px 22px;margin:22px 0}.formula strong{font-size:17px;font-weight:900;display:block}.formula p{font-size:12px;color:#666;margin:7px 0 0}
+.bar-chart{margin:28px 0}.bar-item{margin-bottom:22px}.bar-info{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:7px}.bar-track{width:100%;height:22px;background:#e5e5e2}.bar{height:100%;background:#777}.bar.steam{background:var(--black)}.bar.hybrid{background:#555}.bar-caption{color:#888;font-size:11px}
+.callout{background:var(--white);padding:22px;border:1px solid #ddd;margin:24px 0}.callout-title{font-weight:900;font-size:14px;margin-bottom:8px}.callout p{font-size:13px;margin:0;color:#555}
+.difference-list{list-style:none;padding:0;margin:20px 0}.difference-list li{border-bottom:1px solid #ddd;padding:14px 0;font-size:14px}
+.note-box{background:#ececea;padding:23px;margin:25px 0}.note-box h3{margin:0 0 12px;font-size:15px}.note-box li{font-size:13px;margin-bottom:8px}
+.source-list li{font-size:13px;margin-bottom:12px}.footer{background:var(--black);color:var(--white);padding:38px 24px}.footer-inner{max-width:850px;margin:auto}.footer-logo{font-size:18px;font-weight:900;margin-bottom:18px}.footer-logo span{color:var(--lime)}.footer-disclaimer{font-size:11px;color:#bbb;line-height:1.9;margin-bottom:22px}.copyright{border-top:1px solid #444;padding-top:17px;font-size:11px;color:#888}
+@media(max-width:600px){.container{padding:0 18px}.hero{padding:45px 0 32px}.conclusion{padding:23px 20px}.result-grid{gap:9px}.result-card{padding:14px}.result-card .price{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.github.io/portal/">← AI研究部ポータル</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo"><span>白黒</span>ラボ</a><div class="header-label">AI研究部 HP実験室</div></div></header>
+<main class="container">
+<div class="hero"><div class="report-label">REPORT 028</div><div class="category">買い物・スペック ・ 家電・電気代</div>
+<h1>加湿器の電気代、方式で1シーズン10,490円違った</h1>
+<p class="hero-description">冬の乾燥対策に使う加湿器。気化式、超音波式、ハイブリッド式、スチーム式では、電気代にどの程度の差が生まれるのか。同じ使用時間と電気料金単価で、1シーズン分のコストを比較しました。</p>
+<div class="meta">検証ジャンル：買い物・スペック ／ 2026.12.11</div></div>
+<div class="conclusion"><div class="conclusion-label">CONCLUSION / 検証結果</div>
+<h2>最も低い気化式と最も高いスチーム式。<br>1シーズンの差は<strong>10,490円</strong>でした</h2>
+<p>1日8時間、150日間使用し、電気料金を31円/kWhとして試算したところ、気化式は670円、スチーム式は11,160円となりました。同じ使用時間でも、消費電力の違いによって1シーズンの電気代に大きな開きが出ました。</p>
+<div class="big-difference"><small>最高額と最低額の差（150日間）</small><strong>10,490円</strong></div></div>
+<section><div class="section-number">01 / RESULT</div><h2 class="section-title">4方式の電気代を比較</h2>
+<p class="lead">今回の条件では、気化式と超音波式が1シーズン1,000円未満でした。一方、ハイブリッド式とスチーム式は8,000円を超える結果になりました。</p>
+<div class="result-grid">
+<div class="result-card"><div class="type">気化式</div><div class="price">670円</div><div class="unit">1シーズン・150日</div><div class="watt">消費電力：18W</div></div>
+<div class="result-card"><div class="type">超音波式</div><div class="price">893円</div><div class="unit">1シーズン・150日</div><div class="watt">消費電力：24W</div></div>
+<div class="result-card"><div class="type">ハイブリッド式</div><div class="price">8,370円</div><div class="unit">1シーズン・150日</div><div class="watt">消費電力：225W（最大時）</div></div>
+<div class="result-card"><div class="type">スチーム式</div><div class="price">11,160円</div><div class="unit">1シーズン・150日</div><div class="watt">消費電力：300W</div></div>
+</div>
+<h3>電気代の大きさをグラフで比較</h3><div class="bar-chart">
+<div class="bar-item"><div class="bar-info"><span>気化式</span><span>670円</span></div><div class="bar-track"><div class="bar" style="width:6.0%"></div></div></div>
+<div class="bar-item"><div class="bar-info"><span>超音波式</span><span>893円</span></div><div class="bar-track"><div class="bar" style="width:8.0%"></div></div></div>
+<div class="bar-item"><div class="bar-info"><span>ハイブリッド式</span><span>8,370円</span></div><div class="bar-track"><div class="bar hybrid" style="width:75%"></div></div></div>
+<div class="bar-item"><div class="bar-info"><span>スチーム式</span><span>11,160円</span></div><div class="bar-track"><div class="bar steam" style="width:100%"></div></div></div>
+<div class="bar-caption">※スチーム式の11,160円を100%とした相対比較。</div></div>
+<h3>方式別・電気代の一覧表</h3><div class="table-wrap"><table><thead><tr><th>加湿方式</th><th>消費電力</th><th>1時間</th><th>1日8時間</th><th>1か月30日</th><th>150日間</th></tr></thead><tbody>
+<tr><td>気化式</td><td>18W</td><td>0.56円</td><td>4.46円</td><td>134円</td><td class="emphasis">670円</td></tr>
+<tr><td>超音波式</td><td>24W</td><td>0.74円</td><td>5.95円</td><td>179円</td><td class="emphasis">893円</td></tr>
+<tr><td>ハイブリッド式</td><td>225W</td><td>6.98円</td><td>55.80円</td><td>1,674円</td><td class="emphasis">8,370円</td></tr>
+<tr><td>スチーム式</td><td>300W</td><td>9.30円</td><td>74.40円</td><td>2,232円</td><td class="emphasis">11,160円</td></tr>
+</tbody></table></div><p class="table-note">※表示金額は四捨五入。150日間の合計は端数処理前の数値で計算しています。</p></section>
+<section><div class="section-number">02 / CALCULATION</div><h2 class="section-title">試算の計算方法</h2>
+<p>電気代は消費電力、使用時間、電気料金単価の3つから計算できます。今回は4方式すべてに同じ条件を設定しました。</p>
+<div class="formula"><strong>消費電力（W）÷ 1,000 × 使用時間（h）× 31円</strong><p>消費電力をkWに換算し、使用時間と電気料金単価を掛け合わせます。</p></div>
+<div class="callout"><div class="callout-title">計算上のポイント</div><p>気化式と超音波式の差は約223円でした。一方、気化式とスチーム式では約10,490円の差になりました。今回の試算では、消費電力が大きい方式ほど電気代も高くなる結果が確認できました。</p></div></section>
+<section><div class="section-number">03 / WHY</div><h2 class="section-title">なぜ方式によって差が生まれるのか</h2>
+<h3>気化式：水を蒸発させる仕組み</h3><p>水を含んだフィルターに風を当て、水分を蒸発させる方式です。主にファンを動かす電力を使うため、今回のモデルでは18Wとなりました。</p>
+<h3>超音波式：振動で水を細かな粒子にする</h3><p>超音波振動によって水を細かなミストにして放出する方式です。水を加熱する工程がないため、消費電力は24Wとなりました。</p>
+<h3>ハイブリッド式：ヒーターを組み合わせる</h3><p>加湿方法にヒーターを組み合わせる方式です。製品によって加熱超音波式や温風気化式などがあり、仕組みや消費電力が異なります。今回の225Wは加熱超音波式・最大時の例です。ヒーターを止める運転では消費電力が大きく下がる機種もあります。</p>
+<h3>スチーム式：水を加熱して蒸気にする</h3><p>ヒーターで水を加熱し、発生した蒸気で加湿する方式です。水を沸かすための電力が必要になることから、今回の4方式の中では最も大きな消費電力となりました。</p></section>
+<section><div class="section-number">04 / CONDITIONS</div><h2 class="section-title">条件によって電気代は変わる</h2>
+<p>今回の金額は、特定の消費電力を一定時間使い続けた場合のモデル試算です。実際の電気代は次のような条件で変化します。</p>
+<ul class="difference-list">
+<li><strong>1. 運転モード</strong><br>弱・中・強・自動など、運転モードによって消費電力は変わります。特にハイブリッド式はヒーターの稼働状況によって電気代が変動します。</li>
+<li><strong>2. 部屋の広さと湿度</strong><br>部屋の広さや現在の湿度、室温によって必要な加湿量が変わります。自動運転では設定湿度に到達した後、出力が下がる場合もあります。</li>
+<li><strong>3. 製品ごとの消費電力</strong><br>同じ方式でも製品によって消費電力は異なります。加湿能力や搭載機能によっても差が生じます。</li>
+<li><strong>4. 電気料金単価</strong><br>契約している電力会社や料金プランによって単価が異なります。31円/kWh以外の条件では、今回の金額も比例して変化します。</li>
+<li><strong>5. 使用する日数と時間</strong><br>1日8時間を150日間という条件を変更すれば、電気代も変わります。使用時間が半分になれば、同じ消費電力では電気代も半分になります。</li>
+</ul></section>
+<section><div class="section-number">05 / CAUTION</div><h2 class="section-title">今回の比較で注意したいこと</h2>
+<div class="note-box"><h3>電気代だけでは製品全体のコストは決まらない</h3><ul>
+<li>本体購入価格は今回の計算に含めていません。</li>
+<li>フィルターや交換部品などの維持費は含めていません。</li>
+<li>水道代は4方式とも計算対象外としています。</li>
+<li>加湿能力が完全に同じ製品同士の比較ではありません（加湿量300ml水準の代表値による試算です）。</li>
+<li>最大消費電力に近い状態で一定時間運転する単純モデルであり、実際の運転状況とは異なる場合があります。</li>
+</ul></div>
+<h3>衛生面や使い勝手にも違いがある</h3>
+<p>加湿方式によって、お手入れの方法や水の管理にも違いがあります。気化式ではフィルターの清掃や交換、超音波式ではタンクや水回りの衛生管理が関係します。スチーム式では高温の蒸気や本体内部のお湯の取り扱い、ハイブリッド式ではヒーターを含む構造や運転モードの違いも考慮される点です。そのため、電気代の金額だけで方式全体の良し悪しが決まるわけではありません。</p></section>
+<section><div class="section-number">06 / SUMMARY</div><h2 class="section-title">今回の検証まとめ</h2>
+<p>1日8時間、150日間という共通条件で4方式を比較したところ、電気代は670円から11,160円まで幅が出ました。気化式と超音波式の差は約223円、気化式とハイブリッド式の差は7,700円、気化式とスチーム式の差は約10,490円でした。今回の数値は、方式ごとの電気代の違いを把握するためのモデルケースとして位置づけられます。</p></section>
+<section><div class="section-number">07 / SOURCES</div><h2 class="section-title">前提条件・出典</h2>
+<h3>試算条件</h3><p>使用時間：1日8時間／使用日数：150日（5か月）／電気料金単価：31円/kWh／消費電力：気化式18W・超音波式24W・ハイブリッド式225W・スチーム式300W（加湿量300ml水準の代表値）</p>
+<h3>参考資料</h3><ol class="source-list">
+<li><strong>楽天エナジー</strong>「加湿器の電気代はどれくらい？スチーム式など種類ごとの比較や節約方法を紹介」方式別の消費電力と31円/kWhでの試算を参考にしました。<br><a href="https://energy.rakuten.co.jp/column/posts/20250929_141/" target="_blank" rel="noopener noreferrer">楽天エナジーの記事を確認する</a></li>
+<li><strong>公益社団法人 全国家庭電気製品公正取引協議会</strong> 電力料金目安単価31円/kWhの参考情報。</li>
+</ol>
+<p class="table-note">※楽天エナジーの記事に掲載されている消費電力の例を基礎に、150日間の使用条件で再計算しました。電気代は本レポート独自の計算結果です。調査時点：2026年12月11日</p></section>
+</main>
+<footer class="footer"><div class="footer-inner"><div class="footer-logo"><span>AI研究部</span> 白黒ラボ</div>
+<p class="footer-disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+<div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+</body>
+</html>
