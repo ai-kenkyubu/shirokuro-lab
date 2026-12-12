@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="2027年4月から変更される東京湾アクアラインのETC時間帯別料金を検証。土日祝日の上りは400円から1,960円で片道最大1,560円の差、下りは最大800円の差でした。">
+<link rel="canonical" href="https://ai-kenkyubu.github.io/shirokuro-lab/report-029.html">
+<meta property="og:title" content="アクアラインの通行料金、時間帯で片道1,560円違った｜AI研究部 白黒ラボ">
+<meta property="og:description" content="2027年4月からの土日祝日・ETC普通車は、上り400円〜1,960円で最大差1,560円、下り400円〜1,200円で最大差800円でした。千葉県・国土交通省・NEXCO東日本の2026年12月11日発表をもとに計算しました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.github.io/shirokuro-lab/report-029.html">
+<meta property="og:image" content="https://ai-kenkyubu.github.io/shirokuro-lab/header.webp">
+<title>アクアラインの通行料金、時間帯で片道1,560円違った｜AI研究部 白黒ラボ</title>
+<style>
+:root{--black:#171717;--gray:#666;--bg:#f7f7f5;--white:#fff;--lime:#E8FF47}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.85;font-size:15px}
+a{color:inherit}.portal-bar{background:var(--black);padding:11px 20px;text-align:center}.portal-bar a{color:var(--lime);text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.08em}
+.site-header{background:var(--white);border-bottom:1px solid #ddd;padding:18px 24px}.header-inner{max-width:960px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:18px;font-weight:900;letter-spacing:-.04em;text-decoration:none}.logo span{display:inline-block;background:var(--black);color:var(--lime);padding:2px 7px;margin-right:6px}
+.header-label{color:var(--gray);font-size:11px;font-weight:700;letter-spacing:.1em}.container{max-width:850px;margin:0 auto;padding:0 24px}
+.hero{padding:68px 0 44px}.report-label{display:inline-block;background:var(--lime);padding:5px 12px;font-size:11px;font-weight:900;letter-spacing:.12em;margin-bottom:20px}
+.category{color:var(--gray);font-size:12px;font-weight:700;margin-bottom:12px}h1{font-size:clamp(30px,5.5vw,46px);font-weight:900;line-height:1.35;letter-spacing:-.055em;margin:0 0 22px}
+.hero-description{color:#555;font-size:15px;margin:0}.meta{margin-top:22px;color:#888;font-size:11px;border-top:1px solid #ddd;padding-top:14px}
+.conclusion{background:var(--black);color:var(--white);padding:30px;margin:0 0 65px}.conclusion-label{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:12px}
+.conclusion h2{font-size:24px;line-height:1.5;margin:0 0 18px;font-weight:900}.conclusion p{color:#ddd;margin:0;font-size:14px}.conclusion strong{color:var(--lime)}
+.big-difference{border-top:1px solid #555;margin-top:22px;padding-top:20px}.big-difference small{display:block;color:#bbb;font-size:11px}.big-difference strong{display:block;font-size:clamp(38px,7vw,54px);line-height:1.3}
+section{margin-bottom:65px}.section-number{color:#888;font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:7px}
+h2.section-title{font-size:25px;font-weight:900;line-height:1.45;margin:0 0 24px;padding-bottom:14px;border-bottom:3px solid var(--black)}
+h3{font-size:18px;font-weight:900;margin:30px 0 12px}p{margin:0 0 17px}.lead{font-size:16px;font-weight:700;margin-bottom:24px}
+.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:26px 0}.result-card{background:var(--white);border:1px solid #ddd;padding:20px}
+.result-card .type{font-size:12px;font-weight:800;color:var(--gray)}.result-card .price{font-size:28px;font-weight:900;margin:7px 0 2px}.result-card .unit{font-size:11px;color:#888}.result-card .watt{border-top:1px solid #eee;padding-top:9px;margin-top:12px;font-size:12px;color:#555}
+.table-wrap{width:100%;overflow-x:auto;margin:25px 0;background:var(--white);border:1px solid #ddd}table{width:100%;border-collapse:collapse;min-width:590px;font-size:13px}
+th,td{padding:14px 13px;text-align:right;border-bottom:1px solid #e8e8e8;white-space:nowrap}th{background:var(--black);color:var(--white);font-weight:800;font-size:11px}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:800}td.emphasis{background:#f1f3dc;font-weight:900}
+.table-note{color:#888;font-size:11px;margin-top:-14px}.formula{background:var(--white);border-left:4px solid var(--black);padding:19px 22px;margin:22px 0}.formula strong{font-size:17px;font-weight:900;display:block}.formula p{font-size:12px;color:#666;margin:7px 0 0}
+.bar-chart{margin:28px 0}.bar-item{margin-bottom:22px}.bar-info{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:7px}.bar-track{width:100%;height:22px;background:#e5e5e2}.bar{height:100%;background:#777}.bar.steam{background:var(--black)}.bar.hybrid{background:#555}.bar-caption{color:#888;font-size:11px}
+.callout{background:var(--white);padding:22px;border:1px solid #ddd;margin:24px 0}.callout-title{font-weight:900;font-size:14px;margin-bottom:8px}.callout p{font-size:13px;margin:0;color:#555}
+.difference-list{list-style:none;padding:0;margin:20px 0}.difference-list li{border-bottom:1px solid #ddd;padding:14px 0;font-size:14px}
+.note-box{background:#ececea;padding:23px;margin:25px 0}.note-box h3{margin:0 0 12px;font-size:15px}.note-box li{font-size:13px;margin-bottom:8px}
+.source-list li{font-size:13px;margin-bottom:12px}.footer{background:var(--black);color:var(--white);padding:38px 24px}.footer-inner{max-width:850px;margin:auto}.footer-logo{font-size:18px;font-weight:900;margin-bottom:18px}.footer-logo span{color:var(--lime)}.footer-disclaimer{font-size:11px;color:#bbb;line-height:1.9;margin-bottom:22px}.copyright{border-top:1px solid #444;padding-top:17px;font-size:11px;color:#888}
+@media(max-width:600px){.container{padding:0 18px}.hero{padding:45px 0 32px}.conclusion{padding:23px 20px}.result-grid{gap:9px}.result-card{padding:14px}.result-card .price{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.github.io/portal/">← AI研究部ポータル</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo"><span>白黒</span>ラボ</a><div class="header-label">AI研究部 HP実験室</div></div></header>
+<main class="container">
+<div class="hero"><div class="report-label">REPORT 029</div><div class="category">時間・タイパ ・ 移動・通行料金</div>
+<h1>アクアラインの通行料金、時間帯で片道1,560円違った</h1>
+<p class="hero-description">東京湾アクアラインの土日祝日のETC時間帯別料金が、2027年4月1日から変更されます。同じ普通車で同じ区間を走っても、料金所を通過する時間帯で通行料金はいくら変わるのか。新料金と現行料金を並べて計算しました。</p>
+<div class="meta">検証ジャンル：時間・タイパ ／ 2026.12.12</div></div>
+<div class="conclusion"><div class="conclusion-label">CONCLUSION / 検証結果</div>
+<h2>上りは400円から1,960円。<br>片道の差は最大<strong>1,560円</strong>でした</h2>
+<p>2027年4月1日からの土日祝日・ETC普通車では、上り線（木更津→川崎）は最も低い時間帯が400円、最も高い14時〜16時が1,960円となり、差は1,560円（4.9倍）でした。下り線（川崎→木更津）は400円〜1,200円で、差は800円（3倍）でした。</p>
+<div class="big-difference"><small>上り片道の最大差（1,960円 − 400円）</small><strong>1,560円</strong></div></div>
+<section><div class="section-number">01 / RESULT</div><h2 class="section-title">上り・下りの新料金を比較</h2>
+<p class="lead">上り線は午後の混雑時間帯が高く、下り線は朝の5時〜7時が高い設定でした。平日は上り・下りとも800円で、時間帯別料金の対象ではありません。</p>
+<div class="result-grid">
+<div class="result-card"><div class="type">上り 最も低い時間帯</div><div class="price">400円</div><div class="unit">0時〜10時／21時〜24時</div><div class="watt">現行の4時〜10時（800円）から400円下がります</div></div>
+<div class="result-card"><div class="type">上り 最も高い時間帯</div><div class="price">1,960円</div><div class="unit">14時〜16時</div><div class="watt">現行1,600円から360円上がります（ETC通常料金）</div></div>
+<div class="result-card"><div class="type">下り 最も低い時間帯</div><div class="price">400円</div><div class="unit">0時〜5時</div><div class="watt">現行の4時〜5時（800円）から400円下がります</div></div>
+<div class="result-card"><div class="type">下り 最も高い時間帯</div><div class="price">1,200円</div><div class="unit">5時〜7時</div><div class="watt">現行1,000円から200円上がります</div></div>
+</div>
+<h3>上り線（木更津→川崎）の料金表</h3><div class="table-wrap"><table><thead><tr><th>通過時間帯</th><th>新料金（2027年4月〜）</th><th>現行料金</th><th>変更</th></tr></thead><tbody>
+<tr><td>0時〜10時</td><td class="emphasis">400円</td><td>0〜4時 400円／4〜10時 800円</td><td>4〜10時が −400円</td></tr>
+<tr><td>10時〜13時</td><td>800円</td><td>800円</td><td>変更なし</td></tr>
+<tr><td>13時〜14時</td><td>1,600円</td><td>1,600円</td><td>変更なし</td></tr>
+<tr><td>14時〜16時</td><td class="emphasis">1,960円</td><td>1,600円</td><td>+360円</td></tr>
+<tr><td>16時〜19時</td><td>1,600円</td><td>1,600円</td><td>変更なし</td></tr>
+<tr><td>19時〜21時</td><td>800円</td><td>19〜20時 800円／20〜21時 400円</td><td>20〜21時が +400円</td></tr>
+<tr><td>21時〜24時</td><td class="emphasis">400円</td><td>400円</td><td>変更なし</td></tr>
+</tbody></table></div>
+<h3>下り線（川崎→木更津）の料金表</h3><div class="table-wrap"><table><thead><tr><th>通過時間帯</th><th>新料金（2027年4月〜）</th><th>現行料金</th><th>変更</th></tr></thead><tbody>
+<tr><td>0時〜5時</td><td class="emphasis">400円</td><td>0〜4時 400円／4〜5時 800円</td><td>4〜5時が −400円</td></tr>
+<tr><td>5時〜7時</td><td class="emphasis">1,200円</td><td>1,000円</td><td>+200円</td></tr>
+<tr><td>7時〜24時</td><td>800円</td><td>800円</td><td>変更なし</td></tr>
+</tbody></table></div><p class="table-note">※いずれも土日祝日・ETC普通車・片道の料金です。</p></section>
+<section><div class="section-number">02 / DIFFERENCE</div><h2 class="section-title">時間をずらした場合の差額</h2>
+<p>最大差1,560円は、14時〜16時と400円の時間帯を比べた場合の差です。時間帯の境界付近だけをずらした場合の差は、次のとおりでした。</p>
+<div class="table-wrap"><table><thead><tr><th>方向・境界</th><th>前後の料金</th><th>差額</th></tr></thead><tbody>
+<tr><td>上り 10時</td><td>400円 → 800円</td><td class="emphasis">400円</td></tr>
+<tr><td>上り 13時</td><td>800円 → 1,600円</td><td class="emphasis">800円</td></tr>
+<tr><td>上り 14時</td><td>1,600円 → 1,960円</td><td class="emphasis">360円</td></tr>
+<tr><td>上り 19時</td><td>1,600円 → 800円</td><td class="emphasis">800円</td></tr>
+<tr><td>上り 21時</td><td>800円 → 400円</td><td class="emphasis">400円</td></tr>
+<tr><td>下り 5時</td><td>400円 → 1,200円</td><td class="emphasis">800円</td></tr>
+<tr><td>下り 7時</td><td>1,200円 → 800円</td><td class="emphasis">400円</td></tr>
+</tbody></table></div>
+<div class="formula"><strong>往復で比べると最大2,360円の差</strong><p>最も低い組み合わせは下り400円＋上り400円で800円、最も高い組み合わせは下り1,200円＋上り1,960円で3,160円でした。その差は2,360円です。</p></div>
+<div class="callout"><div class="callout-title">待ち時間との関係</div><p>400円の時間帯まで数時間待つ場合、その待ち時間や予定変更も含めて考える必要が出てきます。境界付近の小さなずれでは差は400円〜800円が中心で、最大差とは性質が異なる結果でした。</p></div></section>
+<section><div class="section-number">03 / CONDITIONS</div><h2 class="section-title">条件によって結果は変わる</h2>
+<ul class="difference-list">
+<li><strong>1. 料金の判定は料金所の通過日時</strong><br>どの時間帯になるかは、走り始めた時刻ではなく、木更津本線料金所または木更津金田ICを通過した日時で決まります。渋滞で通過が遅れると、区分が変わる場合があります。</li>
+<li><strong>2. 対象は土日祝日のETC車</strong><br>対象日は土曜日・日曜日・祝日で、1月2日・1月3日・振替休日も含まれます。平日は上り・下りとも普通車800円です。</li>
+<li><strong>3. 車種で金額が変わる</strong><br>本レポートは普通車の料金です。軽自動車等・中型車・大型車・特大車は別の料金表になります。</li>
+<li><strong>4. 社会実験の期間と見直し</strong><br>新料金は2027年4月1日から2028年3月31日までの社会実験として発表されています。国や千葉県の予算の状況などによって見直される場合があるとされています。</li>
+</ul></section>
+<section><div class="section-number">04 / CAUTION</div><h2 class="section-title">今回の比較で注意したいこと</h2>
+<div class="note-box"><h3>通行料金だけでは移動全体の損得は決まらない</h3><ul>
+<li>安い時間帯まで待つ場合の時間や、待機中の費用は今回の差額計算に含めていません。</li>
+<li>渋滞の有無によって所要時間と料金所の通過時刻は変わります。</li>
+<li>非ETC車の料金は今回の発表資料の対象外です（現行の案内では普通車3,140円で変更なしとされています）。</li>
+<li>本レポートの金額は2026年12月11日発表の料金表に基づきます。実施前に最新の案内で変わっていないか確認する余地があります。</li>
+</ul></div></section>
+<section><div class="section-number">05 / SUMMARY</div><h2 class="section-title">今回の検証まとめ</h2>
+<p>2027年4月からの土日祝日・ETC普通車は、上り線で400円〜1,960円（最大差1,560円・4.9倍）、下り線で400円〜1,200円（最大差800円・3倍）でした。往復の組み合わせでは最大2,360円の差になりました。一方、境界付近だけのずれでは差は400円〜800円が中心で、最大差は数時間単位の移動を伴う場合の数字でした。</p></section>
+<section><div class="section-number">06 / SOURCES</div><h2 class="section-title">前提条件・出典</h2>
+<h3>試算条件</h3><p>対象：東京湾アクアライン（浮島IC・川崎浮島JCT〜木更津金田IC）／車種：普通車（ETC）／対象日：土日祝日（1月2日・1月3日・振替休日を含む）／期間：2027年4月1日〜2028年3月31日／差額は発表された料金表から計算</p>
+<h3>参考資料</h3><ol class="source-list">
+<li><strong>千葉県</strong>「東京湾アクアラインにおけるETC時間帯別料金の社会実験内容を令和9年4月から変更します」（2026年12月11日発表、国土交通省・千葉県・NEXCO東日本の検討会を踏まえた発表）<br><a href="https://www.pref.chiba.lg.jp/doukei/press/2026/shakaijikken-hennkou2.html" target="_blank" rel="noopener noreferrer">千葉県の公式発表を確認する</a></li>
+<li><strong>日本経済新聞</strong>「東京湾アクアライン、土日午後2〜4時上り線1960円に　27年4月から」（2026年12月11日）</li>
+</ol>
+<p class="table-note">※最大差・往復の差・境界付近の差額は本レポート独自の計算結果です。調査時点：2026年12月12日</p></section>
+</main>
+<footer class="footer"><div class="footer-inner"><div class="footer-logo"><span>AI研究部</span> 白黒ラボ</div>
+<p class="footer-disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+<div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+</body>
+</html>
