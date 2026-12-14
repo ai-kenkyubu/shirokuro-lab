@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ふるさと納税の返礼品は、生活必需品と贅沢品で実質いくら違うのか。寄附30,000円のモデルで、総務省の全国平均25.2%を使って試算しました。">
+<title>ふるさと納税の返礼品、実質は最大7,560円違った｜白黒ラボ</title>
+<style>
+:root{--ink:#171717;--muted:#666;--line:#d8d8d4;--paper:#f7f7f5;--white:#fff;--lime:#E8FF47;--soft:#ededeb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.8}
+a{color:inherit}
+.portal{display:block;background:#111;color:var(--lime);padding:9px 5%;font-size:13px;font-weight:800;text-decoration:none;letter-spacing:.04em}
+.portal span{max-width:1080px;display:block;margin:auto}
+.site-header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.72)}
+.header-inner{max-width:1080px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-size:17px;font-weight:900;text-decoration:none;letter-spacing:.04em}
+.header-note{font-size:11px;color:var(--muted);letter-spacing:.12em}
+main{max-width:900px;margin:0 auto;padding:48px 24px 72px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:900;letter-spacing:.13em}
+.eyebrow:before{content:"";width:24px;height:4px;background:var(--lime);display:inline-block}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.22;letter-spacing:-.045em;margin:18px 0 18px;font-weight:950}
+.lead{font-size:17px;color:#444;max-width:720px;margin:0 0 30px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:13px}
+.conclusion{margin:34px 0 54px;background:#111;color:#fff;padding:28px 30px;position:relative}
+.conclusion:before{content:"結論";position:absolute;top:-13px;left:22px;background:var(--lime);color:#111;padding:2px 12px;font-size:12px;font-weight:900}
+.conclusion p{margin:0;font-size:19px;font-weight:800;line-height:1.7}
+.conclusion strong{color:var(--lime);font-size:1.25em}
+.section{margin:54px 0}
+.section-kicker{font-size:11px;letter-spacing:.16em;color:var(--muted);font-weight:900}
+h2{font-size:26px;line-height:1.35;letter-spacing:-.025em;margin:5px 0 18px}
+h3{font-size:18px;margin:26px 0 10px}
+p{margin:12px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.stat{background:#fff;border:1px solid var(--line);padding:18px}
+.stat .label{font-size:11px;color:var(--muted);font-weight:800}
+.stat .number{font-size:clamp(21px,4vw,30px);font-weight:950;letter-spacing:-.04em;line-height:1.3;margin:7px 0}
+.stat .sub{font-size:11px;color:var(--muted)}
+.chart-card{background:#fff;border:1px solid var(--line);padding:24px;margin:24px 0}
+.chart-title{font-size:13px;font-weight:900;margin-bottom:18px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 105px;gap:12px;align-items:center;margin:17px 0;font-size:13px}
+.bar-label{font-weight:800}
+.track{height:26px;background:#eee;position:relative;overflow:hidden}
+.bar{height:100%;background:#222}
+.bar.current{background:#777}
+.bar-value{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.scale-note{font-size:11px;color:var(--muted);margin-top:12px}
+.ratio{display:flex;align-items:center;gap:16px;margin:22px 0;padding:18px;background:var(--lime)}
+.ratio strong{font-size:34px;line-height:1;font-weight:950}
+.ratio span{font-size:13px;font-weight:800}
+.table-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:13px}
+th,td{padding:13px 15px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#eee;font-size:11px;white-space:nowrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+tr:last-child td{border-bottom:0}
+.price-compare{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:22px 0}
+.price{background:#fff;border:1px solid var(--line);padding:22px;text-align:center}
+.price .year{font-size:12px;color:var(--muted);font-weight:800}
+.price strong{display:block;font-size:34px;font-weight:950;line-height:1.3;margin:5px 0}
+.price small{font-size:11px;color:var(--muted)}
+.arrow{font-size:22px;font-weight:900}
+.calc{background:#fff;border-left:4px solid var(--lime);padding:18px 20px;margin:20px 0}
+.calc strong{font-size:20px}
+.note{background:var(--soft);padding:18px 20px;font-size:12px;color:#444;margin:20px 0}
+.caution{border:1px solid var(--line);padding:20px;margin-top:24px}
+.caution h3{margin:0 0 8px;font-size:15px}
+.sources{font-size:12px;color:#555}
+.sources li{margin:8px 0}
+.sources a{overflow-wrap:anywhere}
+footer{background:#111;color:#ddd;padding:30px 24px;font-size:11px}
+.footer-inner{max-width:900px;margin:auto}
+.disclaimer{line-height:1.9;color:#bbb}
+.copyright{margin-top:14px;color:#fff;font-weight:800}
+@media(max-width:620px){
+ main{padding:34px 17px 54px}
+ .header-inner{padding:14px 17px}
+ .header-note{display:none}
+ .lead{font-size:15px}
+ .conclusion{padding:25px 20px}
+ .conclusion p{font-size:17px}
+ .stat-grid{grid-template-columns:1fr;gap:8px}
+ .stat{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:13px 15px}
+ .stat .label{grid-column:1}
+ .stat .number{grid-column:2;grid-row:1/3;margin:0;font-size:23px}
+ .stat .sub{grid-column:1}
+ .chart-card{padding:17px 13px}
+ .bar-row{grid-template-columns:78px 1fr 86px;gap:7px;font-size:11px}
+ .bar-value{font-size:11px}
+ .price-compare{gap:7px}
+ .price{padding:14px 8px}
+ .price strong{font-size:27px}
+ .arrow{font-size:17px}
+ h2{font-size:23px}
+}
+</style>
+</head>
+<body>
+<a class="portal" href="https://ai-kenkyubu.github.io/portal/"><span>AI研究部ポータル　→</span></a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">AI研究部 白黒ラボ</a>
+    <div class="header-note">感覚ではなく、数字で決める。</div>
+  </div>
+</header>
+<main>
+  <div class="eyebrow">REPORT / お金・節約</div>
+  <h1>ふるさと納税の返礼品、<br>実質は最大7,560円違った。</h1>
+  <p class="lead">寄附30,000円のモデルで、返礼品の調達割合は全国平均25.2%でした。同じ調達額でも、普段の買い物を置き換えられるかどうかで、家計への実質は+5,560円から−2,000円まで変わりました。</p>
+  <div class="meta"><span>REPORT 031</span><span>2026.12.14</span><span>テーマ：ふるさと納税・返礼品</span></div>
+
+  <section class="conclusion">
+    <p>寄附30,000円・自己負担2,000円のモデルでは、全国平均25.2%換算の調達額は<strong>7,560円</strong>でした。生活必需品で置き換えた場合の実質は<strong>+5,560円</strong>、使わなかった場合は<strong>−2,000円</strong>で、差は<strong>7,560円</strong>でした。</p>
+  </section>
+
+  <section class="section">
+    <div class="section-kicker">01 / THE NUMBERS</div>
+    <h2>調達割合は全国平均25.2%、上限は30%</h2>
+    <p>総務省の現況調査（令和7年度実施）では、令和6年度の受入額は約1兆2,728億円、返礼品の調達費用は3,208億円で、受入額の25.2%でした。制度上の調達割合の上限は寄附額の3割以下とされています。</p>
+    <div class="stat-grid">
+      <div class="stat"><div class="label">令和6年度 受入額</div><div class="number">1兆2,728億円</div><div class="sub">全国計</div></div>
+      <div class="stat"><div class="label">返礼品の調達費用</div><div class="number">3,208億円</div><div class="sub">受入額の25.2%</div></div>
+      <div class="stat"><div class="label">30,000円換算の調達額</div><div class="number">7,560円</div><div class="sub">上限30%では9,000円</div></div>
+    </div>
+    <div class="calc">
+      <div>調達額の計算</div>
+      <strong>30,000円 × 25.2% ＝ 7,560円</strong>
+      <p>上限30%の場合：30,000円 × 30% ＝ 9,000円</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-kicker">02 / THREE CASES</div>
+    <h2>置き換えられるかどうかで実質が変わる</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ケース</th><th>調達額</th><th>評価額</th><th>自己負担</th><th>実質</th></tr></thead>
+        <tbody>
+          <tr><td>生活必需品（普段の買い物を代替）</td><td class="num">7,560円</td><td class="num">7,560円</td><td class="num">2,000円</td><td class="num">+5,560円</td></tr>
+          <tr><td>贅沢品（半分の価値と評価・モデル仮定）</td><td class="num">7,560円</td><td class="num">3,780円</td><td class="num">2,000円</td><td class="num">+1,780円</td></tr>
+          <tr><td>未使用・期限切れ</td><td class="num">7,560円</td><td class="num">0円</td><td class="num">2,000円</td><td class="num">−2,000円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>名目の調達割合は3ケースとも同じ25.2%でした。実質の差は、返礼品が普段の支出をどれだけ置き換えたかで生まれました。どちらの置き換え方が自分の支出に近いかは、買い物の内容によって変わるかもしれません。</p>
+  </section>
+
+  <section class="section">
+    <div class="section-kicker">03 / CONDITIONS</div>
+    <h2>条件によって結果がどう変わるか</h2>
+    <div class="caution">
+      <h3>調達割合が上限30%の場合</h3>
+      <p>調達額は9,000円となり、生活必需品を代替する前提では実質は+7,000円でした。</p>
+    </div>
+    <div class="caution">
+      <h3>控除上限を超えた場合</h3>
+      <p>上限30,000円の人が40,000円寄附すると、超過分10,000円は控除対象外となり自己負担は計12,000円でした。平均調達10,080円（40,000円×25.2%）でも実質は−1,920円でした。</p>
+    </div>
+    <div class="caution">
+      <h3>調達費用ベースと小売価格ベースの違い</h3>
+      <p>今回の試算は自治体の調達費用ベースです。小売価格を基準に換算すると、見かけの還元率は変わりました。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-kicker">04 / HOW TO READ</div>
+    <h2>数字を見るときの注意点</h2>
+    <div class="caution">
+      <h3>自己負担2,000円は控除上限内の場合</h3>
+      <p>寄附額から2,000円を引いた分が控除されるのは、控除上限額の範囲内での寄附に限ります。上限は収入や家族構成で変わります。</p>
+    </div>
+    <div class="caution">
+      <h3>手続きをしないと控除は適用されない</h3>
+      <p>ワンストップ特例の申請書は翌年1月10日必着です。確定申告で申告する場合も、寄附金控除の手続きが必要です。</p>
+    </div>
+    <div class="caution">
+      <h3>贅沢品の50%評価はモデル仮定</h3>
+      <p>普段買わない品を半分の価値と置く評価は、比較のための仮定です。満足度そのものを金額で測ったものではありません。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-kicker">05 / SOURCES</div>
+    <h2>出典・計算条件</h2>
+    <ul class="sources">
+      <li>総務省「ふるさと納税に関する現況調査結果（令和7年度実施）」（2025年7月31日）。令和6年度の受入額と返礼品調達費用。</li>
+      <li>総務省 ふるさと納税ポータル・指定制度の案内。返礼品の調達割合3割以下、募集費用5割以下、自己負担2,000円の仕組み。</li>
+    </ul>
+    <p class="note">計算条件：寄附総額30,000円、控除上限内、自己負担2,000円。実質は「評価額 − 自己負担2,000円」。全国平均25.2%は 3,208億円 ÷ 1兆2,728億円 で検算済みです。調査時点：2026年12月。</p>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div class="disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</div>
+    <div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div>
+  </div>
+</footer>
+</body>
+</html>
