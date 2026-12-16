@@ -109,12 +109,14 @@
 
     .site-banner {
       width: 100%;
-      height: auto;
+      height: clamp(110px, 18vw, 230px);
+      object-fit: cover;
+      object-position: center 40%;
       display: block;
     }
 
     .hero {
-      padding: 110px 0 120px;
+      padding: 52px 0 58px;
       position: relative;
       overflow: hidden;
     }
@@ -149,7 +151,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(48px, 8vw, 92px);
+      font-size: clamp(38px, 6vw, 62px);
       line-height: 1.2;
       font-weight: 900;
       letter-spacing: -0.07em;
@@ -190,7 +192,7 @@
       display: flex;
       justify-content: space-between;
       align-items: end;
-      margin-top: 75px;
+      margin-top: 36px;
       padding-top: 20px;
       border-top: 1px solid var(--light-gray);
     }
@@ -504,7 +506,7 @@
       }
 
       .hero {
-        padding: 80px 0 75px;
+        padding: 44px 0 42px;
       }
 
       .hero::after {
@@ -626,10 +628,57 @@ html,body{overflow-x:clip}
 
     /* === life-pillar identity (added 2026-12-16): warm kinari + shiro/kuro strip === */
     body { background: radial-gradient(900px 420px at 12% -60px, rgba(249,115,22,.07), transparent 60%), radial-gradient(900px 420px at 88% -60px, rgba(244,180,90,.10), transparent 60%), var(--bg); }
-    .mascot-strip { width: min(1120px, calc(100% - 48px)); margin: 22px auto 0; background: linear-gradient(90deg, #fff1e4, #fdf6e0); border: 1px solid #f0dfc2; border-radius: 20px; padding: 14px 22px; display: flex; align-items: center; gap: 18px; }
-    .mascot-strip img { width: 92px; height: 92px; object-fit: cover; border-radius: 16px; flex: none; box-shadow: 0 4px 12px rgba(120,72,20,.18); }
+    .mascot-strip { width: min(1120px, calc(100% - 48px)); margin: 12px auto 0; background: linear-gradient(90deg, #fff1e4, #fdf6e0); border: 1px solid #f0dfc2; border-radius: 16px; padding: 9px 16px; display: flex; align-items: center; gap: 18px; }
+    .mascot-strip img { width: 60px; height: 60px; object-fit: cover; border-radius: 16px; flex: none; box-shadow: 0 4px 12px rgba(120,72,20,.18); }
     .mascot-strip p { font-size: 14px; color: #5c4a32; line-height: 1.7; }
-    @media (max-width: 640px) { .mascot-strip { padding: 12px 14px; gap: 12px; } .mascot-strip img { width: 68px; height: 68px; } .mascot-strip p { font-size: 12.5px; } }
+    @media (max-width: 640px) { .mascot-strip { padding: 12px 14px; gap: 12px; } .mascot-strip img { width: 50px; height: 50px; } .mascot-strip p { font-size: 12.5px; } }
+
+    /* === top density pass (2026-12-16): stats band / photo report cards / field colors === */
+    .stats-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 44px; }
+    .stat-cell { background: var(--white); border: 1px solid #e9e1cb; border-top: 5px solid var(--black); padding: 18px 20px 14px; }
+    .stat-cell.c2 { border-top-color: #e8a13a; }
+    .stat-cell.c3 { border-top-color: #7a9e43; }
+    .stat-num { font-family: Arial, sans-serif; font-size: 36px; font-weight: 900; line-height: 1.1; letter-spacing: -.02em; }
+    .stat-num span { font-size: 15px; font-weight: 800; margin-left: 3px; }
+    .stat-num.date { font-size: 25px; padding-top: 7px; }
+    .stat-label { font-size: 11px; color: var(--gray); margin-top: 6px; letter-spacing: .04em; }
+    @media (max-width: 700px) { .stats-band { grid-template-columns: 1fr 1fr; } .stat-cell.c3 { grid-column: 1 / -1; } .stat-num { font-size: 29px; } }
+
+    .report-card { display: block; background: var(--white); border: 1px solid #d9d9d5; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+    .report-card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
+    .report-thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #eee7d2; }
+    .report-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+    .report-card:hover .report-thumb img { transform: scale(1.04); }
+    .report-body { display: block; padding: 20px 22px 24px; }
+    .report-card h3 { font-size: 17px; font-weight: 800; line-height: 1.6; margin-bottom: 8px; }
+    .report-card p { color: var(--gray); font-size: 12px; line-height: 1.95; }
+    .report-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .report-date { font-size: 11px; color: var(--gray); letter-spacing: .03em; }
+    .field-chip { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .05em; padding: 4px 11px; border-radius: 999px; border: 1px solid; }
+    .f-money .field-chip { background: #fdf0d5; color: #96660a; border-color: #e8cf9a; }
+    .f-shopping .field-chip { background: #fde3da; color: #a03d21; border-color: #f0bda9; }
+    .f-time .field-chip { background: #e7f0d2; color: #4c6b1f; border-color: #c6dba0; }
+    .f-life .field-chip { background: #dcefe4; color: #27614c; border-color: #aed6bf; }
+    .report-card.feature { grid-column: 1 / -1; display: grid; grid-template-columns: 46% 54%; }
+    .report-card.feature .report-thumb { aspect-ratio: auto; height: 100%; min-height: 240px; }
+    .report-card.feature .report-body { padding: 28px 30px; align-self: center; }
+    .report-card.feature h3 { font-size: 21px; }
+    @media (max-width: 700px) { .report-card.feature { grid-template-columns: 1fr; } .report-card.feature .report-thumb { aspect-ratio: 16 / 9; height: auto; min-height: 0; } }
+
+    .report-empty { border-top: 4px solid #ddd8c6; }
+    .report-empty.f-money { border-top-color: #e8a13a; }
+    .report-empty.f-shopping { border-top-color: #e2725b; }
+    .report-empty.f-time { border-top-color: #7a9e43; }
+    .report-empty.f-life { border-top-color: #4f9070; }
+    .report-empty.f-money .empty-symbol { background: #fdf0d5; border-color: #e8cf9a; color: #96660a; }
+    .report-empty.f-shopping .empty-symbol { background: #fde3da; border-color: #f0bda9; color: #a03d21; }
+    .report-empty.f-time .empty-symbol { background: #e7f0d2; border-color: #c6dba0; color: #4c6b1f; }
+    .report-empty.f-life .empty-symbol { background: #dcefe4; border-color: #aed6bf; color: #27614c; }
+
+    .category-card:nth-child(1) .category-icon { background: #f5b942; }
+    .category-card:nth-child(2) .category-icon { background: #f0835a; }
+    .category-card:nth-child(3) .category-icon { background: #a8c256; }
+    .category-card:nth-child(4) .category-icon { background: #5fa88a; }
   </style>
 </head>
 
@@ -686,6 +735,21 @@ html,body{overflow-x:clip}
           <a href="#categories" class="scroll-mark en">
             EXPLORE ↓
           </a>
+        </div>
+
+        <div class="stats-band">
+          <div class="stat-cell">
+            <div class="stat-num">32<span>本</span></div>
+            <div class="stat-label">公開中の検証レポート</div>
+          </div>
+          <div class="stat-cell c2">
+            <div class="stat-num">4<span>分野</span></div>
+            <div class="stat-label">検証領域（お金・買い物・時間・生活）</div>
+          </div>
+          <div class="stat-cell c3">
+            <div class="stat-num date">2026.12.15</div>
+            <div class="stat-label">最新レポートの公開日</div>
+          </div>
         </div>
 
       </div>
@@ -789,96 +853,88 @@ html,body{overflow-x:clip}
         </div>
 
         <div class="report-grid">
-        <a href="report-032.html" class="report-empty">
-          <div class="empty-symbol">↗</div>
-          <h3>ノンフライヤーは本当に元が取れるか？ 回収は約40回だった</h3>
-          <p>
-            本体13,140円の4.7Lクラスで、唐揚げ400g分は自宅683円・惣菜1,016円で差は333円でした。回収は約40回、週1回で約40週でした
-            <br>
-            #買い物・スペック ｜ 2026年12月15日
-          </p>
-          <span class="report-status">READ REPORT →</span>
+        <a href="report-032.html" class="report-card feature f-shopping">
+          <span class="report-thumb"><img src="cover-032.jpg" alt="エアフライヤーのバスケットで揚がる唐揚げ" loading="lazy"></span>
+          <span class="report-body">
+            <span class="report-meta"><span class="field-chip">買い物・スペック</span><span class="report-date">2026年12月15日</span></span>
+            <h3>ノンフライヤーは本当に元が取れるか？ 回収は約40回だった</h3>
+            <p>本体13,140円の4.7Lクラスで、唐揚げ400g分は自宅683円・惣菜1,016円で差は333円でした。回収は約40回、週1回で約40週でした</p>
+            <span class="report-status">READ REPORT →</span>
+          </span>
         </a>
 
 
-        <a href="report-031.html" class="report-empty">
-          <div class="empty-symbol">↗</div>
-          <h3>ふるさと納税の返礼品、生活必需品と贅沢品で実質は最大7,560円違った</h3>
-          <p>
-            寄附30,000円のモデルで調達額は全国平均25.2%の7,560円でした。生活必需品で置き換えた場合の実質は+5,560円、使わなかった場合は−2,000円でした
-            <br>
-            #お金・節約 ｜ 2026年12月14日
-          </p>
-          <span class="report-status">READ REPORT →</span>
+        <a href="report-031.html" class="report-card f-money">
+          <span class="report-thumb"><img src="cover-031.jpg" alt="ふるさと納税の返礼品の精肉と御礼状" loading="lazy"></span>
+          <span class="report-body">
+            <span class="report-meta"><span class="field-chip">お金・節約</span><span class="report-date">2026年12月14日</span></span>
+            <h3>ふるさと納税の返礼品、生活必需品と贅沢品で実質は最大7,560円違った</h3>
+            <p>寄附30,000円のモデルで調達額は全国平均25.2%の7,560円でした。生活必需品で置き換えた場合の実質は+5,560円、使わなかった場合は−2,000円でした</p>
+            <span class="report-status">READ REPORT →</span>
+          </span>
         </a>
 
-        <a href="report-030.html" class="report-empty">
-          <div class="empty-symbol">↗</div>
-          <h3>年賀はがきはピークの約8分の1に、1枚85円の負担はどう変わったか</h3>
-          <p>
-            当初発行枚数はピークの2004年用44億4,780万枚から2027年用5億5,593万枚へ約87.5%減でした。1枚は50円から85円で、50枚のはがき代は2,500円から4,250円でした
-            <br>
-            #生活の通説 ｜ 2026年12月13日
-          </p>
-          <span class="report-status">READ REPORT →</span>
+        <a href="report-030.html" class="report-card f-life">
+          <span class="report-thumb"><img src="cover-030.jpg" alt="積み重なった年賀はがき" loading="lazy"></span>
+          <span class="report-body">
+            <span class="report-meta"><span class="field-chip">生活の通説</span><span class="report-date">2026年12月13日</span></span>
+            <h3>年賀はがきはピークの約8分の1に、1枚85円の負担はどう変わったか</h3>
+            <p>当初発行枚数はピークの2004年用44億4,780万枚から2027年用5億5,593万枚へ約87.5%減でした。1枚は50円から85円で、50枚のはがき代は2,500円から4,250円でした</p>
+            <span class="report-status">READ REPORT →</span>
+          </span>
         </a>
 
-        <a href="report-029.html" class="report-empty">
-          <div class="empty-symbol">↗</div>
-          <h3>アクアラインの通行料金、時間帯で片道1,560円違った</h3>
-          <p>
-            2027年4月からの土日祝日・ETC普通車は、上りが400円〜1,960円で最大差1,560円、下りが400円〜1,200円で最大差800円でした。境界付近だけのずれでは差は400円〜800円が中心でした
-            <br>
-            #時間・タイパ ｜ 2026年12月12日
-          </p>
-          <span class="report-status">READ REPORT →</span>
+        <a href="report-029.html" class="report-card f-time">
+          <span class="report-thumb"><img src="cover-029.jpg" alt="海の上をまっすぐ伸びる海上橋" loading="lazy"></span>
+          <span class="report-body">
+            <span class="report-meta"><span class="field-chip">時間・タイパ</span><span class="report-date">2026年12月12日</span></span>
+            <h3>アクアラインの通行料金、時間帯で片道1,560円違った</h3>
+            <p>2027年4月からの土日祝日・ETC普通車は、上りが400円〜1,960円で最大差1,560円、下りが400円〜1,200円で最大差800円でした。境界付近だけのずれでは差は400円〜800円が中心でした</p>
+            <span class="report-status">READ REPORT →</span>
+          </span>
         </a>
 
-        <a href="report-028.html" class="report-empty">
-          <div class="empty-symbol">↗</div>
-          <h3>加湿器の電気代、方式で1シーズン10,490円違った</h3>
-          <p>
-            1日8時間・150日・31円/kWhの試算で、気化式は670円、超音波式は893円、ハイブリッド式は8,370円、スチーム式は11,160円でした。最も低い気化式と最も高いスチーム式の差は10,490円でした
-            <br>
-            #買い物・スペック ｜ 2026年12月11日
-          </p>
-          <span class="report-status">READ REPORT →</span>
+        <a href="report-028.html" class="report-card f-shopping">
+          <span class="report-thumb"><img src="cover-028.jpg" alt="ミストを出す加湿器のあるリビング" loading="lazy"></span>
+          <span class="report-body">
+            <span class="report-meta"><span class="field-chip">買い物・スペック</span><span class="report-date">2026年12月11日</span></span>
+            <h3>加湿器の電気代、方式で1シーズン10,490円違った</h3>
+            <p>1日8時間・150日・31円/kWhの試算で、気化式は670円、超音波式は893円、ハイブリッド式は8,370円、スチーム式は11,160円でした。最も低い気化式と最も高いスチーム式の差は10,490円でした</p>
+            <span class="report-status">READ REPORT →</span>
+          </span>
         </a>
 
-        <a href="report-027.html" class="report-empty">
-          <div class="empty-symbol">↗</div>
-          <h3>前払いで安くなる固定費はどれ？ NHK・水道・携帯を比べてみた</h3>
-          <p>
-            前払いで金額が下がったのはNHK受信料だけでした。12か月前払いで地上は年924円、衛星は年1,635円の差（約7.0%）。水道は前払い割引なしで口座振替割引が年600円［税抜］、携帯の月額プランには前払い割引がありませんでした
-            <br>
-            #お金・節約 ｜ 2026年12月10日
-          </p>
-          <span class="report-status">READ REPORT →</span>
+        <a href="report-027.html" class="report-card f-money">
+          <span class="report-thumb"><img src="cover-027.jpg" alt="請求書と電卓で固定費を計算する様子" loading="lazy"></span>
+          <span class="report-body">
+            <span class="report-meta"><span class="field-chip">お金・節約</span><span class="report-date">2026年12月10日</span></span>
+            <h3>前払いで安くなる固定費はどれ？ NHK・水道・携帯を比べてみた</h3>
+            <p>前払いで金額が下がったのはNHK受信料だけでした。12か月前払いで地上は年924円、衛星は年1,635円の差（約7.0%）。水道は前払い割引なしで口座振替割引が年600円［税抜］、携帯の月額プランには前払い割引がありませんでした</p>
+            <span class="report-status">READ REPORT →</span>
+          </span>
         </a>
 
-        <a href="report-026.html" class="report-empty">
-          <div class="empty-symbol">↗</div>
-          <h3>年賀状は自宅プリンターと印刷会社、どっちが安い？ 宛名印刷の有無で順位が逆転した</h3>
-          <p>
-            写真入り50枚で自宅は約5,970〜6,460円、印刷サービスは9,710円と10,730円でした。宛名印刷を付けると、無料の方は10,730円のまま、有料の方は12,360円になり、印刷サービス同士の順位が入れ替わりました
-            <br>
-            #生活の通説 ｜ 2026年12月9日
-          </p>
-          <span class="report-status">READ REPORT →</span>
+        <a href="report-026.html" class="report-card f-life">
+          <span class="report-thumb"><img src="cover-026.jpg" alt="写真を印刷する家庭用プリンター" loading="lazy"></span>
+          <span class="report-body">
+            <span class="report-meta"><span class="field-chip">生活の通説</span><span class="report-date">2026年12月9日</span></span>
+            <h3>年賀状は自宅プリンターと印刷会社、どっちが安い？ 宛名印刷の有無で順位が逆転した</h3>
+            <p>写真入り50枚で自宅は約5,970〜6,460円、印刷サービスは9,710円と10,730円でした。宛名印刷を付けると、無料の方は10,730円のまま、有料の方は12,360円になり、印刷サービス同士の順位が入れ替わりました</p>
+            <span class="report-status">READ REPORT →</span>
+          </span>
         </a>
 
-        <a href="report-025.html" class="report-empty">
-          <div class="empty-symbol">↗</div>
-          <h3>福袋2027は本当に得か？ クーポンとくじの期待値まで全部計算してみた</h3>
-          <p>
-            セブン-イレブン福袋2027は、クーポン3,500円分とくじの期待値50円を合わせても回収率92.2％でした。マクドナルドは無料券だけで101.4％、ゼッテリアはちょうど100％。半分しか使えないと46.8％まで下がりました
-            <br>
-            #買い物・スペック ｜ 2026年12月9日
-          </p>
-          <span class="report-status">READ REPORT →</span>
+        <a href="report-025.html" class="report-card f-shopping">
+          <span class="report-thumb"><img src="cover-025.jpg" alt="福袋の紙袋" loading="lazy"></span>
+          <span class="report-body">
+            <span class="report-meta"><span class="field-chip">買い物・スペック</span><span class="report-date">2026年12月9日</span></span>
+            <h3>福袋2027は本当に得か？ クーポンとくじの期待値まで全部計算してみた</h3>
+            <p>セブン-イレブン福袋2027は、クーポン3,500円分とくじの期待値50円を合わせても回収率92.2％でした。マクドナルドは無料券だけで101.4％、ゼッテリアはちょうど100％。半分しか使えないと46.8％まで下がりました</p>
+            <span class="report-status">READ REPORT →</span>
+          </span>
         </a>
 
-        <a href="report-024.html" class="report-empty">
+        <a href="report-024.html" class="report-empty f-time">
           <div class="empty-symbol">↗</div>
           <h3>おせちは手作りと買うの、どっちが得か？ 材料費と調理時間の時給換算で試算</h3>
           <p>
@@ -889,7 +945,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-023.html" class="report-empty">
+        <a href="report-023.html" class="report-empty f-shopping">
           <div class="empty-symbol">↗</div>
           <h3>ペットボトル水と浄水器、1Lあたりで比べるとどうなるか？ 回収期間まで試算</h3>
           <p>
@@ -900,7 +956,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-022.html" class="report-empty">
+        <a href="report-022.html" class="report-empty f-money">
           <div class="empty-symbol">↗</div>
           <h3>セールで日用品をまとめ買うと本当に得か？ 実質単価と廃棄リスクで検証</h3>
           <p>
@@ -911,7 +967,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-021.html" class="report-empty">
+        <a href="report-021.html" class="report-empty f-money">
           <div class="empty-symbol">↗</div>
           <h3>電力会社の見直しと家電の省エネ買い替え、年間節約額が大きいのはどっち？</h3>
           <p>
@@ -922,7 +978,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-020.html" class="report-empty">
+        <a href="report-020.html" class="report-empty f-shopping">
           <div class="empty-symbol">↗</div>
           <h3>同じ商品、買う場所で総額はいくら変わるのか？ 販売店ごとに比べてみた</h3>
           <p>
@@ -933,7 +989,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-019.html" class="report-empty">
+        <a href="report-019.html" class="report-empty f-life">
           <div class="empty-symbol">↗</div>
           <h3>洗濯は「まとめ洗い」の方が安いは本当か？ 回数を半分にした年間の差を調べた</h3>
           <p>
@@ -944,7 +1000,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-018.html" class="report-empty">
+        <a href="report-018.html" class="report-empty f-shopping">
           <div class="empty-symbol">↗</div>
           <h3>同じ商品でも「単価」で比べるとどれだけ違うのか？ 容量と買う場所で追ってみた</h3>
           <p>
@@ -955,7 +1011,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-017.html" class="report-empty">
+        <a href="report-017.html" class="report-empty f-time">
           <div class="empty-symbol">↗</div>
           <h3>ネットスーパーと実店舗、時間とお金を合わせて比べるとどう違うのか？</h3>
           <p>
@@ -966,7 +1022,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-016.html" class="report-empty">
+        <a href="report-016.html" class="report-empty f-shopping">
           <div class="empty-symbol">↗</div>
           <h3>大容量のまとめ買いパックは本当に安いのか？ 日用品3組で単価を比べてみた</h3>
           <p>
@@ -977,7 +1033,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-015.html" class="report-empty">
+        <a href="report-015.html" class="report-empty f-money">
           <div class="empty-symbol">↗</div>
           <h3>格安SIMと大手キャリア、実際の料金差と通信速度はどこまで違うのか？</h3>
           <p>
@@ -988,7 +1044,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-014.html" class="report-empty">
+        <a href="report-014.html" class="report-empty f-money">
           <div class="empty-symbol">↗</div>
           <h3>電気毛布は本当に安い？エアコン暖房・こたつと電気代を比べてみた</h3>
           <p>
@@ -999,7 +1055,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-013.html" class="report-empty">
+        <a href="report-013.html" class="report-empty f-life">
           <div class="empty-symbol">↗</div>
           <h3>深夜電力プランは本当にお得か？</h3>
           <p>
@@ -1010,7 +1066,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-012.html" class="report-empty">
+        <a href="report-012.html" class="report-empty f-time">
           <div class="empty-symbol">↗</div>
           <h3>ロボット掃除機は本当に元が取れるのか？</h3>
           <p>
@@ -1021,7 +1077,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-011.html" class="report-empty">
+        <a href="report-011.html" class="report-empty f-shopping">
           <div class="empty-symbol">↗</div>
           <h3>冷蔵庫は大きいほうが電気代が安くなるというのは本当か？</h3>
           <p>
@@ -1032,7 +1088,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-010.html" class="report-empty">
+        <a href="report-010.html" class="report-empty f-money">
           <div class="empty-symbol">↗</div>
           <h3>ふるさと納税は実質2,000円でどれくらいの価値を受け取れるのか？</h3>
           <p>
@@ -1043,7 +1099,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-009.html" class="report-empty">
+        <a href="report-009.html" class="report-empty f-life">
           <div class="empty-symbol">↗</div>
           <h3>エアコンは「つけっぱなし」が安いは本当か？</h3>
           <p>
@@ -1054,7 +1110,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-008.html" class="report-empty">
+        <a href="report-008.html" class="report-empty f-time">
           <div class="empty-symbol">↗</div>
           <h3>洗濯乾燥機と「部屋干し＋除湿機」、時間と電気代はどう違う？</h3>
           <p>
@@ -1065,7 +1121,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-007.html" class="report-empty">
+        <a href="report-007.html" class="report-empty f-shopping">
           <div class="empty-symbol">↗</div>
           <h3>ドラム式洗濯乾燥機は「最新」と「型落ち」でどれくらい違うのか？</h3>
           <p>
@@ -1076,7 +1132,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-006.html" class="report-empty">
+        <a href="report-006.html" class="report-empty f-money">
           <div class="empty-symbol">↗</div>
           <h3>ポイント還元は「1本化」と「使い分け」で年間いくら差が出るのか？</h3>
           <p>
@@ -1087,7 +1143,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-005.html" class="report-empty">
+        <a href="report-005.html" class="report-empty f-life">
           <div class="empty-symbol">↗</div>
           <h3>「シャワーだけの方が安い」は本当か？</h3>
           <p>
@@ -1098,7 +1154,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-004.html" class="report-empty">
+        <a href="report-004.html" class="report-empty f-time">
           <div class="empty-symbol">↗</div>
           <h3>食洗機と手洗い、本当に得なのはどっち？</h3>
           <p>
@@ -1109,7 +1165,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-003.html" class="report-empty">
+        <a href="report-003.html" class="report-empty f-shopping">
           <div class="empty-symbol">↗</div>
           <h3>100均の単3乾電池とエボルタNEO、本当にコスパが良いのはどっち？</h3>
           <p>
@@ -1119,7 +1175,7 @@ html,body{overflow-x:clip}
           </p>
           <span class="report-status">READ REPORT →</span>
         </a>
-        <a href="report-002.html" class="report-empty">
+        <a href="report-002.html" class="report-empty f-money">
           <div class="empty-symbol">↗</div>
           <h3>自炊は「まとめ買い＆作り置き」と「都度買い」どちらが得か？</h3>
           <p>
@@ -1130,7 +1186,7 @@ html,body{overflow-x:clip}
           <span class="report-status">READ REPORT →</span>
         </a>
 
-        <a href="report-001.html" class="report-empty">
+        <a href="report-001.html" class="report-empty f-money">
           <div class="empty-symbol">↗</div>
           <h3>動画サブスク「つけっぱなし」vs「単発加入」</h3>
           <p>
@@ -1276,6 +1332,7 @@ html,body{overflow-x:clip}
         <div class="footer-logo">AI研究部 白黒ラボ</div>
         <div class="copyright">
           <p style="font-size:11px;opacity:.65;line-height:1.7;margin:0 0 10px">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+          <p style="font-size:10px;opacity:.55;line-height:1.7;margin:0 0 10px">レポートカードの写真は各テーマのイメージ写真です（出典：thestayathomechef.com、manetatsu.com、auctions.yahoo.co.jp、content4travel.com、cleanventair.com、hmscomfort.com、anboxing.com、chibatoyota.co.jp）。</p>
           © 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）
           <br>
           <a href="/portal/" style="color:#171717;font-weight:700;text-decoration:underline;text-underline-offset:4px;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg> AI研究部ポータル</a>
