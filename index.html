@@ -12,12 +12,12 @@
 <meta property="og:image" content="https://ai-kenkyubu.github.io/shirokuro-lab/header.webp">
 <meta name="twitter:card" content="summary_large_image">
 
-  <meta name="theme-color" content="#f7f7f5">
+  <meta name="theme-color" content="#faf6ec">
   <title>AI研究部 白黒ラボ｜日常のモヤモヤ数値化研究所</title>
 
   <style>
     :root {
-      --bg: #f7f7f5;
+      --bg: #faf6ec;
       --white: #ffffff;
       --black: #171717;
       --gray: #777777;
@@ -623,7 +623,14 @@ html,body{overflow-x:clip}
     .shop-card p{color:var(--gray);font-size:12px;line-height:2}
     .shop-card .shop-go{display:inline-block;margin-top:16px;font-size:12px;font-weight:800;color:var(--black);border-bottom:2px solid var(--accent);padding-bottom:2px}
     @media (max-width:700px){.shop-grid{grid-template-columns:1fr}}
-</style>
+
+    /* === life-pillar identity (added 2026-12-16): warm kinari + shiro/kuro strip === */
+    body { background: radial-gradient(900px 420px at 12% -60px, rgba(249,115,22,.07), transparent 60%), radial-gradient(900px 420px at 88% -60px, rgba(244,180,90,.10), transparent 60%), var(--bg); }
+    .mascot-strip { width: min(1120px, calc(100% - 48px)); margin: 22px auto 0; background: linear-gradient(90deg, #fff1e4, #fdf6e0); border: 1px solid #f0dfc2; border-radius: 20px; padding: 14px 22px; display: flex; align-items: center; gap: 18px; }
+    .mascot-strip img { width: 92px; height: 92px; object-fit: cover; border-radius: 16px; flex: none; box-shadow: 0 4px 12px rgba(120,72,20,.18); }
+    .mascot-strip p { font-size: 14px; color: #5c4a32; line-height: 1.7; }
+    @media (max-width: 640px) { .mascot-strip { padding: 12px 14px; gap: 12px; } .mascot-strip img { width: 68px; height: 68px; } .mascot-strip p { font-size: 12.5px; } }
+  </style>
 </head>
 
 <body>
@@ -648,6 +655,8 @@ html,body{overflow-x:clip}
   <main>
 
     <img class="site-banner" src="header.webp" alt="AI研究部 白黒ラボ｜日常のモヤモヤ数値化研究所">
+
+    <div class="mascot-strip"><img src="placard-shirokuro.webp" alt="白黒ラボの案内役 シロとクロ"><p>白黒ラボの案内役は、シロとクロ。毎日の暮らしのモヤモヤを、感覚ではなく数字で検証しています。</p></div>
 
     <!-- Hero -->
     <section class="hero">
