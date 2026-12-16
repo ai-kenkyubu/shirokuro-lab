@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="白黒ラボの過去の検証レポート一覧。お金・買い物・時間・生活のモヤモヤを数字で検証した全レポートを日付順にまとめています。">
+  <link rel="canonical" href="https://ai-kenkyubu.com/shirokuro-lab/archive.html">
+  <meta property="og:title" content="過去の記事｜AI研究部 白黒ラボ">
+  <meta property="og:description" content="白黒ラボの検証レポート全件アーカイブ。前提条件と計算式をすべて公開した検証記事です。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ai-kenkyubu.com/shirokuro-lab/archive.html">
+  <meta property="og:image" content="https://ai-kenkyubu.github.io/shirokuro-lab/header.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#faf6ec">
+  <title>過去の記事｜AI研究部 白黒ラボ</title>
+
+  <style>
+    :root {
+      --bg: #faf6ec;
+      --white: #ffffff;
+      --black: #171717;
+      --gray: #777777;
+      --light-gray: #e5e5e2;
+      --accent: #e8ff47;
+      --font: -apple-system, BlinkMacSystemFont,
+        "Noto Sans JP", "Hiragino Kaku Gothic ProN",
+        "Yu Gothic", Meiryo, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(900px 420px at 12% -60px, rgba(249,115,22,.07), transparent 60%), radial-gradient(900px 420px at 88% -60px, rgba(244,180,90,.10), transparent 60%), var(--bg);
+      color: var(--black);
+      font-family: var(--font);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+    html, body { overflow-x: clip; }
+    .container { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .en { font-family: Arial, Helvetica, sans-serif; letter-spacing: 0.12em; }
+    .ic { width: 1.05em; height: 1.05em; vertical-align: -.17em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+    header {
+      height: 76px;
+      border-bottom: 1px solid var(--light-gray);
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: min(1200px, calc(100% - 48px));
+      margin: auto;
+    }
+    .logo { font-size: 21px; font-weight: 900; letter-spacing: -0.04em; }
+    .logo span {
+      display: inline-block;
+      margin-left: 7px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--gray);
+    }
+    .nav { display: flex; gap: 32px; font-size: 12px; font-weight: 700; }
+    .nav a { transition: opacity .2s; }
+    .nav a:hover { opacity: .5; }
+
+    .archive-hero { padding: 64px 0 8px; }
+    .section-number {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      color: var(--gray);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(27px, 4vw, 38px);
+      font-weight: 900;
+      letter-spacing: -.05em;
+      line-height: 1.4;
+    }
+    .section-lead { color: #666; font-size: 13px; margin-top: 13px; }
+
+    .archive-list { padding: 40px 0 90px; }
+    .arc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .arc-card {
+      display: flex;
+      gap: 16px;
+      background: var(--white);
+      border: 1px solid #d9d9d5;
+      border-top: 4px solid #ddd8c6;
+      padding: 16px 18px;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .arc-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,.10); }
+    .arc-card.f-money { border-top-color: #e8a13a; }
+    .arc-card.f-shopping { border-top-color: #e2725b; }
+    .arc-card.f-time { border-top-color: #7a9e43; }
+    .arc-card.f-life { border-top-color: #4f9070; }
+    .arc-thumb {
+      flex: none;
+      width: 118px;
+      height: 88px;
+      overflow: hidden;
+      background: #eee7d2;
+      display: grid;
+      place-items: center;
+    }
+    .arc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .arc-symbol { font-size: 24px; border: 1px solid #ccc; background: var(--white); }
+    .f-money .arc-symbol { background: #fdf0d5; border-color: #e8cf9a; color: #96660a; }
+    .f-shopping .arc-symbol { background: #fde3da; border-color: #f0bda9; color: #a03d21; }
+    .f-time .arc-symbol { background: #e7f0d2; border-color: #c6dba0; color: #4c6b1f; }
+    .f-life .arc-symbol { background: #dcefe4; border-color: #aed6bf; color: #27614c; }
+    .arc-body { display: block; min-width: 0; }
+    .report-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .report-date { font-size: 11px; color: var(--gray); letter-spacing: .03em; }
+    .arc-no { font-family: Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .1em; color: #aaa; }
+    .field-chip { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .05em; padding: 4px 11px; border-radius: 999px; border: 1px solid; }
+    .f-money .field-chip { background: #fdf0d5; color: #96660a; border-color: #e8cf9a; }
+    .f-shopping .field-chip { background: #fde3da; color: #a03d21; border-color: #f0bda9; }
+    .f-time .field-chip { background: #e7f0d2; color: #4c6b1f; border-color: #c6dba0; }
+    .f-life .field-chip { background: #dcefe4; color: #27614c; border-color: #aed6bf; }
+    .arc-card h3 { font-size: 15px; font-weight: 800; line-height: 1.6; margin-bottom: 6px; }
+    .arc-card p { color: var(--gray); font-size: 11.5px; line-height: 1.9; }
+
+    .back-link-wrap { text-align: center; margin-top: 44px; }
+    .back-link {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .05em;
+      padding: 16px 34px;
+      transition: .25s;
+    }
+    .back-link:hover { background: #444; transform: translateY(-3px); }
+
+    footer { background: var(--black); color: var(--white); padding: 45px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-logo { font-size: 20px; font-weight: 900; }
+    .copyright { color: #999; font-size: 10px; letter-spacing: .05em; }
+
+    @media (max-width: 700px) {
+      .container { width: calc(100% - 36px); }
+      header { height: 65px; }
+      .header-inner { width: calc(100% - 36px); }
+      .logo { font-size: 18px; }
+      .logo span { display: none; }
+      .nav { gap: 15px; font-size: 10px; }
+      .arc-grid { grid-template-columns: 1fr; }
+      .arc-thumb { width: 96px; height: 76px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+<a href="/portal/" style="display:block;text-align:center;padding:12px 10px;background:#111;color:#E8FF47;font-weight:900;font-size:16px;text-decoration:none;letter-spacing:.05em;position:relative;z-index:99">← <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg> AI研究部ポータル TOPへ</a>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        AI研究部 白黒ラボ
+        <span>日常のモヤモヤ数値化研究所</span>
+      </a>
+
+      <nav class="nav">
+        <a href="index.html#categories">検証領域</a>
+        <a href="index.html#reports">レポート</a>
+        <a href="index.html#about">実験ノート</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Archive hero -->
+    <section class="archive-hero">
+      <div class="container">
+        <div class="section-number">ARCHIVE / RESEARCH REPORT</div>
+        <h1 class="section-title">過去の記事</h1>
+        <p class="section-lead">
+          白黒ラボの検証レポート全33本を、新しい順にまとめています。前提条件と計算式をすべて公開。あなたの生活スタイルに当てはめて判断できる検証記事です。
+        </p>
+      </div>
+    </section>
+
+    <!-- Archive list -->
+    <section class="archive-list">
+      <div class="container">
+        <div class="arc-grid">
+
+        <a href="report-033.html" class="arc-card f-time">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">時間・タイパ</span><span class="report-date">2026年12月16日</span><span class="arc-no">REPORT 033</span></span>
+            <h3>2027年3月JRダイヤ改正、速くなる区間と遅くなる区間はそれぞれ何分か？</h3>
+            <p>速くなるのは最大3分（つばさ最速・のぞみの一部）、所要時間が延びるのは最大36分（サンライズ瀬戸・高松〜東京）でした。かがやき最終は発車が6分遅くなっても所要時間は2分短縮でした</p>
+          </span>
+        </a>
+
+        <a href="report-032.html" class="arc-card f-shopping">
+          <span class="arc-thumb"><img src="cover-032.jpg" alt="エアフライヤーのバスケットで揚がる唐揚げ" loading="lazy"></span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">買い物・スペック</span><span class="report-date">2026年12月15日</span><span class="arc-no">REPORT 032</span></span>
+            <h3>ノンフライヤーは本当に元が取れるか？ 回収は約40回だった</h3>
+            <p>本体13,140円の4.7Lクラスで、唐揚げ400g分は自宅683円・惣菜1,016円で差は333円でした。回収は約40回、週1回で約40週でした</p>
+          </span>
+        </a>
+
+        <a href="report-031.html" class="arc-card f-money">
+          <span class="arc-thumb"><img src="cover-031.jpg" alt="ふるさと納税の返礼品の精肉と御礼状" loading="lazy"></span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">お金・節約</span><span class="report-date">2026年12月14日</span><span class="arc-no">REPORT 031</span></span>
+            <h3>ふるさと納税の返礼品、生活必需品と贅沢品で実質は最大7,560円違った</h3>
+            <p>寄附30,000円のモデルで調達額は全国平均25.2%の7,560円でした。生活必需品で置き換えた場合の実質は+5,560円、使わなかった場合は−2,000円でした</p>
+          </span>
+        </a>
+
+        <a href="report-030.html" class="arc-card f-life">
+          <span class="arc-thumb"><img src="cover-030.jpg" alt="積み重なった年賀はがき" loading="lazy"></span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">生活の通説</span><span class="report-date">2026年12月13日</span><span class="arc-no">REPORT 030</span></span>
+            <h3>年賀はがきはピークの約8分の1に、1枚85円の負担はどう変わったか</h3>
+            <p>当初発行枚数はピークの2004年用44億4,780万枚から2027年用5億5,593万枚へ約87.5%減でした。1枚は50円から85円で、50枚のはがき代は2,500円から4,250円でした</p>
+          </span>
+        </a>
+
+        <a href="report-029.html" class="arc-card f-time">
+          <span class="arc-thumb"><img src="cover-029.jpg" alt="海の上をまっすぐ伸びる海上橋" loading="lazy"></span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">時間・タイパ</span><span class="report-date">2026年12月12日</span><span class="arc-no">REPORT 029</span></span>
+            <h3>アクアラインの通行料金、時間帯で片道1,560円違った</h3>
+            <p>2027年4月からの土日祝日・ETC普通車は、上りが400円〜1,960円で最大差1,560円、下りが400円〜1,200円で最大差800円でした。境界付近だけのずれでは差は400円〜800円が中心でした</p>
+          </span>
+        </a>
+
+        <a href="report-028.html" class="arc-card f-shopping">
+          <span class="arc-thumb"><img src="cover-028.jpg" alt="ミストを出す加湿器のあるリビング" loading="lazy"></span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">買い物・スペック</span><span class="report-date">2026年12月11日</span><span class="arc-no">REPORT 028</span></span>
+            <h3>加湿器の電気代、方式で1シーズン10,490円違った</h3>
+            <p>1日8時間・150日・31円/kWhの試算で、気化式は670円、超音波式は893円、ハイブリッド式は8,370円、スチーム式は11,160円でした。最も低い気化式と最も高いスチーム式の差は10,490円でした</p>
+          </span>
+        </a>
+
+        <a href="report-027.html" class="arc-card f-money">
+          <span class="arc-thumb"><img src="cover-027.jpg" alt="請求書と電卓で固定費を計算する様子" loading="lazy"></span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">お金・節約</span><span class="report-date">2026年12月10日</span><span class="arc-no">REPORT 027</span></span>
+            <h3>前払いで安くなる固定費はどれ？ NHK・水道・携帯を比べてみた</h3>
+            <p>前払いで金額が下がったのはNHK受信料だけでした。12か月前払いで地上は年924円、衛星は年1,635円の差（約7.0%）。水道は前払い割引なしで口座振替割引が年600円［税抜］、携帯の月額プランには前払い割引がありませんでした</p>
+          </span>
+        </a>
+
+        <a href="report-026.html" class="arc-card f-life">
+          <span class="arc-thumb"><img src="cover-026.jpg" alt="写真を印刷する家庭用プリンター" loading="lazy"></span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">生活の通説</span><span class="report-date">2026年12月9日</span><span class="arc-no">REPORT 026</span></span>
+            <h3>年賀状は自宅プリンターと印刷会社、どっちが安い？ 宛名印刷の有無で順位が逆転した</h3>
+            <p>写真入り50枚で自宅は約5,970〜6,460円、印刷サービスは9,710円と10,730円でした。宛名印刷を付けると、無料の方は10,730円のまま、有料の方は12,360円になり、印刷サービス同士の順位が入れ替わりました</p>
+          </span>
+        </a>
+
+        <a href="report-025.html" class="arc-card f-shopping">
+          <span class="arc-thumb"><img src="cover-025.jpg" alt="福袋の紙袋" loading="lazy"></span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">買い物・スペック</span><span class="report-date">2026年12月9日</span><span class="arc-no">REPORT 025</span></span>
+            <h3>福袋2027は本当に得か？ クーポンとくじの期待値まで全部計算してみた</h3>
+            <p>セブン-イレブン福袋2027は、クーポン3,500円分とくじの期待値50円を合わせても回収率92.2％でした。マクドナルドは無料券だけで101.4％、ゼッテリアはちょうど100％。半分しか使えないと46.8％まで下がりました</p>
+          </span>
+        </a>
+
+        <a href="report-024.html" class="arc-card f-time">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">時間・タイパ</span><span class="report-date">2026年12月8日</span><span class="arc-no">REPORT 024</span></span>
+            <h3>おせちは手作りと買うの、どっちが得か？ 材料費と調理時間の時給換算で試算</h3>
+            <p>購入おせちの平均は29,296円、材料費1万円の手作りとの差は約19,296円でした。調理時間を時給1,226円で換算すると約15.7時間で差が消え、通販中央値との比較では分岐は約6.1時間でした</p>
+          </span>
+        </a>
+
+        <a href="report-023.html" class="arc-card f-shopping">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">買い物・スペック</span><span class="report-date">2026年12月7日</span><span class="arc-no">REPORT 023</span></span>
+            <h3>ペットボトル水と浄水器、1Lあたりで比べるとどうなるか？ 回収期間まで試算</h3>
+            <p>ペットボトル水は1Lあたり約83円、浄水器は約19円でした（1日2Lの場合）。1日2Lなら年間約46,857円の差でしたが、1日0.5Lでは差がほぼ消える試算でした</p>
+          </span>
+        </a>
+
+        <a href="report-022.html" class="arc-card f-money">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">お金・節約</span><span class="report-date">2026年12月6日</span><span class="arc-no">REPORT 022</span></span>
+            <h3>セールで日用品をまとめ買うと本当に得か？ 実質単価と廃棄リスクで検証</h3>
+            <p>セールのまとめ買いは洗剤で約7%安い結果でした。ただしケース買いが1パック約57%高い例もあり、捨てる割合が約7%を超えると得が消える試算でした</p>
+          </span>
+        </a>
+
+        <a href="report-021.html" class="arc-card f-money">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">お金・節約</span><span class="report-date">2026年12月6日</span><span class="arc-no">REPORT 021</span></span>
+            <h3>電力会社の見直しと家電の省エネ買い替え、年間節約額が大きいのはどっち？</h3>
+            <p>プランの単価が2円/kWh下がると年9,600円の差。冷蔵庫とエアコンの買い替え合計は年約7,750〜9,300円の差でしたが、本体代の回収には20年以上かかる試算でした</p>
+          </span>
+        </a>
+
+        <a href="report-020.html" class="arc-card f-shopping">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">買い物・スペック</span><span class="report-date">2026年12月5日</span><span class="arc-no">REPORT 020</span></span>
+            <h3>同じ商品、買う場所で総額はいくら変わるのか？ 販売店ごとに比べてみた</h3>
+            <p>伊右衛門2Lを6本そろえる総額は約1,373円から1,942円まで約570円の差。天然水ではセール価格を含むと最大約890円の差でした</p>
+          </span>
+        </a>
+
+        <a href="report-019.html" class="arc-card f-life">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">生活の通説</span><span class="report-date">2026年12月5日</span><span class="arc-no">REPORT 019</span></span>
+            <h3>洗濯は「まとめ洗い」の方が安いは本当か？ 回数を半分にした年間の差を調べた</h3>
+            <p>年間の差は約4,510円。そのうち電気は約180円だけで、大半は水道代 約4,360円（16.75m³）でした</p>
+          </span>
+        </a>
+
+        <a href="report-018.html" class="arc-card f-shopping">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">買い物・スペック</span><span class="report-date">2026年12月4日</span><span class="arc-no">REPORT 018</span></span>
+            <h3>同じ商品でも「単価」で比べるとどれだけ違うのか？ 容量と買う場所で追ってみた</h3>
+            <p>同じ緑茶でも100mlあたりの値段は買い方で最大約3.4倍。2リットル分で約540円の差、同じ2Lボトルでも店によって1本約95円の差でした</p>
+          </span>
+        </a>
+
+        <a href="report-017.html" class="arc-card f-time">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">時間・タイパ</span><span class="report-date">2026年12月4日</span><span class="arc-no">REPORT 017</span></span>
+            <h3>ネットスーパーと実店舗、時間とお金を合わせて比べるとどう違うのか？</h3>
+            <p>1回40分の短縮、時間換算で約853円。配送料330円なら約568円のプラス、4,000円の少額注文では約32円のマイナスでした</p>
+          </span>
+        </a>
+
+        <a href="report-016.html" class="arc-card f-shopping">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">買い物・スペック</span><span class="report-date">2026年12月3日</span><span class="arc-no">REPORT 016</span></span>
+            <h3>大容量のまとめ買いパックは本当に安いのか？ 日用品3組で単価を比べてみた</h3>
+            <p>調べた3組すべて、4個セットが1個買いより高い結果でした。最大の差は1個あたり145円、4個で580円でした</p>
+          </span>
+        </a>
+
+        <a href="report-015.html" class="arc-card f-money">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">お金・節約</span><span class="report-date">2026年12月2日</span><span class="arc-no">REPORT 015</span></span>
+            <h3>格安SIMと大手キャリア、実際の料金差と通信速度はどこまで違うのか？</h3>
+            <p>月10GB利用なら料金差は年間77,580円。ただし昼12時台の実測はIIJmio 16.93Mbpsまで低下、ahamoは88.92Mbpsでした</p>
+          </span>
+        </a>
+
+        <a href="report-014.html" class="arc-card f-money">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">お金・節約</span><span class="report-date">2026年12月1日</span><span class="arc-no">REPORT 014</span></span>
+            <h3>電気毛布は本当に安い？エアコン暖房・こたつと電気代を比べてみた</h3>
+            <p>1晩の電気代は電気毛布 約4.9円 vs エアコン暖房 約134円で約27倍の差。本体5,980円の回収は約46晩でした</p>
+          </span>
+        </a>
+
+        <a href="report-013.html" class="arc-card f-life">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">生活の通説</span><span class="report-date">2026年12月1日</span><span class="arc-no">REPORT 013</span></span>
+            <h3>深夜電力プランは本当にお得か？</h3>
+            <p>夜トク8が安くなるのは夜間割合が約79%を超えた場合だけ。夜間20%では月1,936円の割高でした</p>
+          </span>
+        </a>
+
+        <a href="report-012.html" class="arc-card f-time">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">時間・タイパ</span><span class="report-date">2026年11月30日</span><span class="arc-no">REPORT 012</span></span>
+            <h3>ロボット掃除機は本当に元が取れるのか？</h3>
+            <p>週3回で年間65時間の削減、純便益53,887円で回収は約13.2か月。週1回では約11年に伸びる結果でした</p>
+          </span>
+        </a>
+
+        <a href="report-011.html" class="arc-card f-shopping">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">買い物・スペック</span><span class="report-date">2026年11月29日</span><span class="arc-no">REPORT 011</span></span>
+            <h3>冷蔵庫は大きいほうが電気代が安くなるというのは本当か？</h3>
+            <p>450〜549Lの中央値は265kWh・年間約8,200円で全容量帯で最も低く、350〜449Lより年間約2,100円安い結果でした</p>
+          </span>
+        </a>
+
+        <a href="report-010.html" class="arc-card f-money">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">お金・節約</span><span class="report-date">2026年11月28日</span><span class="arc-no">REPORT 010</span></span>
+            <h3>ふるさと納税は実質2,000円でどれくらいの価値を受け取れるのか？</h3>
+            <p>年収500万円（独身・共働き）の上限は61,000円、控除59,000円、返礼品は最大18,300円相当。上限を超えた分は全額自己負担でした</p>
+          </span>
+        </a>
+
+        <a href="report-009.html" class="arc-card f-life">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">生活の通説</span><span class="report-date">2026年11月27日</span><span class="arc-no">REPORT 009</span></span>
+            <h3>エアコンは「つけっぱなし」が安いは本当か？</h3>
+            <p>冬の暖房で30分間隔の入り切りは24時間23.9kWh、つけっぱなしは16.1kWh。生活パターンに合わせた停止では差は約30円でした</p>
+          </span>
+        </a>
+
+        <a href="report-008.html" class="arc-card f-time">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">時間・タイパ</span><span class="report-date">2026年11月26日</span><span class="arc-no">REPORT 008</span></span>
+            <h3>洗濯乾燥機と「部屋干し＋除湿機」、時間と電気代はどう違う？</h3>
+            <p>ドラム式（6kg）は約98分・約24.8円、部屋干し＋除湿機（約2kg）は約122分・約11.8円。1kgあたりでは順位が逆転</p>
+          </span>
+        </a>
+
+        <a href="report-007.html" class="arc-card f-shopping">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">買い物・スペック</span><span class="report-date">2026年11月25日</span><span class="arc-no">REPORT 007</span></span>
+            <h3>ドラム式洗濯乾燥機は「最新」と「型落ち」でどれくらい違うのか？</h3>
+            <p>価格差は101,170円（型落ちが約27%安い）。電気代の差は0円でした</p>
+          </span>
+        </a>
+
+        <a href="report-006.html" class="arc-card f-money">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">お金・節約</span><span class="report-date">2026年11月24日</span><span class="arc-no">REPORT 006</span></span>
+            <h3>ポイント還元は「1本化」と「使い分け」で年間いくら差が出るのか？</h3>
+            <p>月10万円の試算で差は年16,200円相当。使い分け年28,200円相当 vs 1本化年12,000円相当</p>
+          </span>
+        </a>
+
+        <a href="report-005.html" class="arc-card f-life">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">生活の通説</span><span class="report-date">2026年11月24日</span><span class="arc-no">REPORT 005</span></span>
+            <h3>「シャワーだけの方が安い」は本当か？</h3>
+            <p>損益分岐点はシャワー合計 約17分</p>
+          </span>
+        </a>
+
+        <a href="report-004.html" class="arc-card f-time">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">時間・タイパ</span><span class="report-date">2026年11月24日</span><span class="arc-no">REPORT 004</span></span>
+            <h3>食洗機と手洗い、本当に得なのはどっち？</h3>
+            <p>年間約11,200円の節約＆約92時間の時短、本体代の回収は約6年</p>
+          </span>
+        </a>
+
+        <a href="report-003.html" class="arc-card f-shopping">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">買い物・スペック</span><span class="report-date">2026年11月24日</span><span class="arc-no">REPORT 003</span></span>
+            <h3>100均の単3乾電池とエボルタNEO、本当にコスパが良いのはどっち？</h3>
+            <p>1円あたりの稼働時間は100均が約3.9倍。長期保存の条件ではメーカー品に分があった</p>
+          </span>
+        </a>
+
+        <a href="report-002.html" class="arc-card f-money">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">お金・節約</span><span class="report-date">2026年11月24日</span><span class="arc-no">REPORT 002</span></span>
+            <h3>自炊は「まとめ買い＆作り置き」と「都度買い」どちらが得か？</h3>
+            <p>食材ロス率19%と36%の損益分岐点</p>
+          </span>
+        </a>
+
+        <a href="report-001.html" class="arc-card f-money">
+          <span class="arc-thumb arc-symbol">↗</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">お金・節約</span><span class="report-date">2026年11月24日</span><span class="arc-no">REPORT 001</span></span>
+            <h3>動画サブスク「つけっぱなし」vs「単発加入」</h3>
+            <p>数字で決める損益分岐点と年間コスト試算</p>
+          </span>
+        </a>
+
+        </div>
+
+        <div class="back-link-wrap">
+          <a class="back-link" href="index.html#reports">← トップの最新レポートへ戻る</a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- admax --><script src="https://adm.shinobi.jp/s/0fa86914b2fe80d8d6af60b2792f37d8"></script><!-- admax -->
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">AI研究部 白黒ラボ</div>
+        <div class="copyright">
+          <p style="font-size:11px;opacity:.65;line-height:1.7;margin:0 0 10px">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+          <p style="font-size:10px;opacity:.55;line-height:1.7;margin:0 0 10px">レポートカードの写真は各テーマのイメージ写真です（出典：thestayathomechef.com、manetatsu.com、auctions.yahoo.co.jp、content4travel.com、cleanventair.com、hmscomfort.com、anboxing.com、chibatoyota.co.jp）。</p>
+          © 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）
+          <br>
+          <a href="/portal/" style="color:#171717;font-weight:700;text-decoration:underline;text-underline-offset:4px;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg> AI研究部ポータル</a>
+          　｜　
+          <a href="https://ai-kenkyubu.github.io/" style="color:#171717;font-weight:700;text-decoration:underline;text-underline-offset:4px;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.4"/><circle cx="18.5" cy="16.5" r="3.4"/><path d="M5.5 16.5L9.8 8.5h5.7l3 8"/><path d="M9.8 8.5L12.3 16.5h6.2"/><path d="M8.2 6h3.2"/></svg> AI研究部 予想検証ラボ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -675,6 +675,13 @@ html,body{overflow-x:clip}
     .report-empty.f-time .empty-symbol { background: #e7f0d2; border-color: #c6dba0; color: #4c6b1f; }
     .report-empty.f-life .empty-symbol { background: #dcefe4; border-color: #aed6bf; color: #27614c; }
 
+    /* === top shows latest 8 reports only; the rest live in archive.html (2026-12-16) === */
+    .report-grid > *:nth-child(n+9) { display: none; }
+    .archive-link-wrap { text-align: center; margin-top: 44px; }
+    .archive-link { display: inline-block; background: var(--black); color: var(--white); font-size: 13px; font-weight: 800; letter-spacing: .05em; padding: 16px 34px; transition: .25s; }
+    .archive-link:hover { background: #444; transform: translateY(-3px); }
+    .archive-note { color: var(--gray); font-size: 11px; margin-top: 14px; }
+
     .category-card:nth-child(1) .category-icon { background: #f5b942; }
     .category-card:nth-child(2) .category-icon { background: #f0835a; }
     .category-card:nth-child(3) .category-icon { background: #a8c256; }
@@ -1208,6 +1215,11 @@ html,body{overflow-x:clip}
           </p>
           <span class="report-status">READ REPORT →</span>
         </a>
+        </div>
+
+        <div class="archive-link-wrap">
+          <a class="archive-link" href="archive.html">過去の記事をもっと見る →</a>
+          <p class="archive-note">トップには最新の8本だけを表示しています。これまでの全レポートは「過去の記事」にまとめています。</p>
         </div>
 
       </div>
