@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="格安SIMへの乗り換えが得になるかは、明細の4つの数字で決まります。払ってよい月額の上限を計算してから、全社の料金表を読むための計算シートです。">
+<link rel="canonical" href="https://ai-kenkyubu.com/shirokuro-lab/sim-calc.html">
+<title>格安SIMは自分の明細で計算してから決める｜払ってよい月額の上限を出すシート｜白黒ラボ</title>
+<style>
+:root{--bg:#f7f7f5;--white:#fff;--black:#171717;--gray:#666;--lime:#E8FF47;--border:#deded9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.85;font-size:15px}
+.portal-bar{background:var(--black);padding:10px 20px;font-size:13px;font-weight:800}.portal-bar a{color:var(--lime);text-decoration:none}
+main{max-width:900px;margin:0 auto;padding:44px 22px 90px}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.4;letter-spacing:-.04em;margin:14px 0 18px}
+h2{font-size:21px;margin:52px 0 14px;border-top:3px solid var(--black);padding-top:18px}
+.pr-note{background:var(--white);border:1px solid var(--border);border-left:6px solid var(--black);padding:14px 18px;margin:0 0 30px}
+.tag{background:var(--black);color:var(--lime);padding:5px 10px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.box{background:var(--white);border:1px solid var(--border);padding:22px;margin:20px 0}
+.dark{background:var(--black);color:#eee;padding:26px;margin:24px 0}.dark b{color:var(--lime)}
+table{width:100%;border-collapse:collapse;background:var(--white);font-size:13.5px}
+th,td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}th{background:#efefeb}
+.small{color:var(--gray);font-size:12.5px}
+label{display:block;margin:14px 0 4px;font-weight:700}
+input{width:100%;max-width:260px;padding:10px;font-size:16px;border:1px solid #bbb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}@media(max-width:640px){.grid{grid-template-columns:1fr} table{font-size:12.5px}}
+#result{margin-top:22px} .over{color:#888} .under{font-weight:800}
+footer{background:var(--black);color:#ccc;padding:34px 22px;font-size:13px}footer .in{max-width:900px;margin:0 auto}
+a{color:inherit}
+</style></head><body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.com/portal/">← AI研究部 ポータルへ</a>　<a href="./index.html">白黒ラボ</a></div>
+<main>
+<span class="tag">CALCULATION SHEET</span>
+<h1>格安SIMは、自分の明細で計算してから決める</h1>
+<p class="pr-note">※本ページには広告・プロモーションが含まれています。検証の数字と結論は、広告の有無で変えていません。広告リンクには（PR）を付け、付いていないリンクは各社の公式サイトへの通常リンクです。</p>
+
+<p>白黒ラボの<a href="./report-015.html">REPORT 015</a>では、月10GBのモデルで年間77,580円の差が出ました。計算は（ドコモ eximo 割引前7,865円 − IIJmio 10GB 1,400円）×12か月です。ただし、これは割引前・月10GBという1点の数字で、あなたの数字ではありません。</p>
+<p>家族割や光回線とのセット割が効いていれば差は縮みますし、通話が多ければ別の費用が足されます。だからこのページに順位はありません。やることは4つだけです。明細から数字を取り出す、払ってよい月額の上限を出す、上限以下の会社だけ残す、昼と通話でさらに落とす。ここで何も残らなければ、乗り換えないほうが得、というのが答えになります。</p>
+
+<h2>1. 明細から4つの数字を取り出す</h2>
+<ul>
+<li><strong>直近数か月でいちばん多かった月のデータ量（GB）</strong>。平均ではなく最大です。平均で容量を選ぶと、多かった月だけ速度制限か追加購入になります。auとソフトバンクはアプリで6か月分、ドコモはWeb版が当月・前月のみなので、アプリか請求内訳でさかのぼってください。</li>
+<li><strong>今の支払額</strong>。割引後の、実際に払っている月額です。端末の分割代金は乗り換えても消えないので除きます。</li>
+<li><strong>自分が抜けたときに増える家族側の負担と、失うセット割</strong>。たとえばドコモのみんなドコモ割は3回線以上で1,100円引き、2回線だと550円引きです。3人から1人抜けると、残る2人の割引も小さくなります。光回線とのセット割（ドコモは1,100円）も、回線を残すかどうかで扱いが変わります。</li>
+<li><strong>月の通話時間（分）</strong>。明細の通話料から逆算しても構いません。22円／30秒なら1分44円です。</li>
+</ul>
+<p class="small">端末の設定画面は補助に回してください。iPhoneの「現在の期間」はリセットを押した時点からの累計で請求の締め日にそろわず、Androidも通信会社側の計測とずれることがあると、AppleとGoogleがそれぞれ公式に書いています。アプリ別の内訳を見るのには便利です。</p>
+
+<h2>2. 払ってよい月額の上限を出す</h2>
+<div class="dark">上限 ＝ <b>今の支払額</b> − <b>家族側の増額</b> − <b>失うセット割</b> − <b>別途払うことになる付帯サービス</b></div>
+<p>この上限より安い乗り換え先だけが、お金の上では候補になります。上限が数百円しか残らない、あるいはマイナスになるなら、ここで読むのをやめて大丈夫です。家族割とセット割がフルに効いている人は、実際にそうなりがちです。ドコモ eximoは割引前7,865円でも、割引をすべて当てると5,478円まで下がります。</p>
+
+<div class="box">
+<h3>計算シート</h3>
+<p class="small">入力した数字はこの画面の中だけで計算し、どこにも送りません。料金は2026年12月19日に各社公式で確認した、税込・割引前の基本料金です。キャンペーン割引は入れていません。終わる時期が読めない割引を前提にすると、終わった月から計算が狂うからです。</p>
+<div class="grid">
+<div><label>今の支払額（円／月・端末代を除く）</label><input id="cur" type="number" value="7865"></div>
+<div><label>いちばん多かった月のデータ量（GB）</label><input id="gb" type="number" value="10" step="0.5"></div>
+<div><label>家族側の増額＋失うセット割（円／月）</label><input id="loss" type="number" value="0"></div>
+<div><label>月の通話時間（分）</label><input id="call" type="number" value="0"></div>
+</div>
+<div id="result"></div>
+<p class="small">通話料は「従量で払う場合」と「かけ放題を付けた場合」の安いほうで概算しています。5分以内無料のような1回あたりの条件は計算に入れていないので、短い通話が多い人は実際にはこれより安くなります。初期費用（3,300〜3,850円＋SIM発行料など）は初月だけ別にかかります。</p>
+</div>
+
+<h2>3. 上限以下の会社だけ残す</h2>
+<p>下の表は提携や広告の有無にかかわらず、比べる意味のある会社を全部載せています。並びは50音順で固定していて、順位ではありません。容量帯が変わっても並びは変えません。最安の会社がどこかも言い切りません。論点は、あなたの上限以下かどうかだけです。</p>
+<p class="small">ドコモのeximoとirumoは2025年6月4日に新規申込み受付を終了しているので、「今契約している人の料金」として本文でだけ触れ、表には入れていません。ahamoは2026年12月1日に3段階制へ変わり、REPORT 015の時点の30GB 2,970円はもうありません。現行は〜40GB 3,135円です。</p>
+<table><tr><th>会社</th><th>プランと月額（割引前・税込）</th><th>回線</th><th>店頭相談</th><th>PR</th><th>リンク</th></tr>
+<tr><td><strong>IIJmio（ギガプラン）</strong><br><span class="small">初期費用3,850円＋SIM発行433.4円〜。余りは翌月へ繰越。制限時 最大300kbps。</span></td><td>2GB 850円／5GB 950円／10GB 1,400円／15GB 1,600円／25GB 2,000円／35GB 2,400円／45GB 3,300円／55GB 3,900円</td><td>借用回線</td><td>なし（オンライン中心）</td><td class="pr">—</td><td><a href="https://www.iijmio.jp/" rel="noopener">公式サイト</a></td></tr>
+<tr><td><strong>ahamo</strong><br><span class="small">使った量で自動で決まる3段階。5分以内の国内通話無料が基本料金に含まれる。事務手数料0円。</span></td><td>〜40GB 3,135円／〜60GB 4,125円／〜120GB 5,115円</td><td>ドコモ自社回線</td><td>なし（オンライン専用）</td><td class="pr">—</td><td><a href="https://ahamo.com/" rel="noopener">公式サイト</a></td></tr>
+<tr><td><strong>トーンモバイル</strong><br><span class="small">容量制ではないので表の自動判定から外してあります。月額1,210円で動画以外使い放題、動画は月2GB分まで。</span></td><td>月額1,210円（動画以外使い放題・動画2GB）</td><td>借用回線</td><td>なし</td><td class="pr">—</td><td><a href="https://tone.ne.jp/" rel="noopener">公式サイト</a></td></tr>
+<tr><td><strong>BIGLOBEモバイル</strong><br><span class="small">通話は専用アプリ発信で9.9円/30秒。時間無制限のかけ放題はない。エンタメフリー308円/月。</span></td><td>1GB 1,078円／3GB 1,320円／6GB 1,870円／12GB 3,740円／20GB 5,720円／30GB 8,195円</td><td>借用回線</td><td>なし</td><td class="pr">—</td><td><a href="https://join.biglobe.ne.jp/mobile/" rel="noopener">公式サイト</a></td></tr>
+<tr><td><strong>povo2.0</strong><br><span class="small">基本料0円でトッピングを買う方式。30日単位で繰越がないので、月額制と単純には並びません。</span></td><td>3GB/30日 990円／5GB/30日 1,380円／30GB/30日 2,780円</td><td>au自社回線</td><td>なし（オンライン専用）</td><td class="pr">—</td><td><a href="https://povo.jp/" rel="noopener">公式サイト</a></td></tr>
+<tr><td><strong>mineo（マイピタ）</strong><br><span class="small">パケット放題（15GB以上は3Mbps）を月額無料で申し込める。余りは全量翌月へ繰越。初期費用3,850円＋SIM440円。</span></td><td>3GB 1,298円／7GB 1,518円／15GB 1,958円／30GB 2,178円／50GB 2,948円</td><td>借用回線</td><td>一部店舗あり</td><td class="pr">—</td><td><a href="https://mineo.jp/" rel="noopener">公式サイト</a></td></tr>
+<tr><td><strong>UQモバイル</strong><br><span class="small">自宅セット割▲1,100円・家族セット割▲550円・カード割▲220円は条件を満たせば別途効きます（表は割引前）。</span></td><td>トクトクプラン2 〜5GB 2,948円／トクトクプラン2 30GB 4,048円／コミコミプランバリュー 35GB 3,828円</td><td>au自社回線</td><td>あり（au Style等）</td><td class="pr">—</td><td><a href="https://www.uqwimax.jp/mobile/" rel="noopener">公式サイト</a></td></tr>
+<tr><td><strong>LINEMO</strong><br><span class="small">30GBは5分以内の国内通話無料を含む。LINEのギガフリー対応。新規契約事務手数料3,850円。</span></td><td>〜3GB 990円／〜10GB 2,090円／30GB 2,970円</td><td>ソフトバンク自社回線</td><td>なし（オンライン専用）</td><td class="pr">—</td><td><a href="https://www.linemo.jp/" rel="noopener">公式サイト</a></td></tr>
+</table>
+<p class="small">（PR）の付いたリンクから申し込むと、運営側に紹介料が入ることがあります。表の並びや数字は、それで変えていません。</p>
+
+<h2>4. 昼と通話でさらに落とす</h2>
+<p><strong>昼。</strong>REPORT 015の検証では、昼12時台のダウンロード速度がIIJmio 16.93Mbps、mineo 20.91Mbpsまで落ちる一方、ahamoは88.92Mbpsを維持していました（2026年11月14日時点の集計値）。回線を借りている会社は、利用者が集中する昼にここまで落ちる、という1つの結果です。速度は場所と時間帯で変わるので、あなたの職場や学校で同じになるとは言えません。</p>
+<p>判断は数字そのものより、昼に何をするかで決まります。昼休みに動画やオンライン会議、大容量の送受信をするなら、自社回線の会社だけ残すのが安全です。文字中心の閲覧やメッセージが主なら、昼の低下は体感に出にくい範囲です。</p>
+<p><strong>通話。</strong>ここは見落とされがちで、計算すると分岐がはっきり出ます。かけ放題が元を取る月間通話時間は、IIJmioで1,400円÷22円/分＝約64分、mineoで1,210円÷20円/分＝約61分、povo2.0とLINEMOで1,650円÷44円/分＝約38分です。明細の通話時間がこれより短ければ、かけ放題は付けないほうが安くなります。逆に毎月2時間以上かける人は、通話込みの月額で比べ直す必要があります。BIGLOBEには時間無制限のかけ放題がないので、通話が多い人はここで落ちます。</p>
+
+<h2>ここで残らなければ、乗り換えないほうが得</h2>
+<p>家族割とセット割が効いていて上限が小さい人、昼に重い通信をしていて自社回線しか残らないのに上限に届かない人、通話が多くて通話込みだと差が消える人、店頭で相談できることを月額の一部として払っている自覚のある人。このあたりは、乗り換えないのが正解になりやすいところです。</p>
+<p>残った会社があるなら、最後に公式サイトで3つだけ確かめてください。今の端末が対応しているか、初期費用がいくらか、申し込み時点の料金がこのページの数字と合っているか。料金は2026年12月19日に公式で確認したものですが、ahamoが12月1日に料金体系ごと変わったように、数か月で前提が動くことがあります。</p>
+
+<h2>前提と出典</h2>
+<ul class="small">
+<li>料金は2026年12月19日に各社の公式料金ページ、提供条件書、報道発表、公式FAQで確認。税込・音声SIM・割引前の基本料金で、キャンペーン割引は含めていません。</li>
+<li>速度の数字は<a href="./report-015.html">REPORT 015</a>の検証結果（2026年11月14日時点の集計値）です。場所・時間帯・環境で変動します。</li>
+<li>「誰でも年7.8万円安くなる」とは言えません。77,580円は割引前同士、月10GB、通話料と初期費用を含まないモデルケースです。</li>
+<li>未確認のまま書かなかったもの：ahamoで120GBを超えた後の速度、UQモバイルの初期費用、トーンモバイルの制限時速度など。公式で裏が取れなかった数字は載せていません。</li>
+</ul>
+</main>
+<footer><div class="in">AI研究部 白黒ラボ<br>AIを使用して運営しています。価格・料金は調査時点のものです。試算は入力した条件による概算で、実際の損得は契約内容によって変わります。<br>© 2026 AI研究部 白黒ラボ</div></footer>
+<script>
+const C=[{"name": "IIJmio（ギガプラン）", "plans": [[2, 850, "2GB"], [5, 950, "5GB"], [10, 1400, "10GB"], [15, 1600, "15GB"], [25, 2000, "25GB"], [35, 2400, "35GB"], [45, 3300, "45GB"], [55, 3900, "55GB"]], "permin": 22, "unlimited": 1400, "noon": "借用回線", "store": "なし（オンライン中心）", "url": "https://www.iijmio.jp/", "note": "初期費用3,850円＋SIM発行433.4円〜。余りは翌月へ繰越。制限時 最大300kbps。"}, {"name": "ahamo", "plans": [[40, 3135, "〜40GB"], [60, 4125, "〜60GB"], [120, 5115, "〜120GB"]], "permin": 44, "unlimited": 1100, "noon": "ドコモ自社回線", "store": "なし（オンライン専用）", "url": "https://ahamo.com/", "note": "使った量で自動で決まる3段階。5分以内の国内通話無料が基本料金に含まれる。事務手数料0円。"}, {"name": "トーンモバイル", "plans": [], "permin": 22, "unlimited": null, "noon": "借用回線", "store": "なし", "url": "https://tone.ne.jp/", "note": "容量制ではないので表の自動判定から外してあります。月額1,210円で動画以外使い放題、動画は月2GB分まで。"}, {"name": "BIGLOBEモバイル", "plans": [[1, 1078, "1GB"], [3, 1320, "3GB"], [6, 1870, "6GB"], [12, 3740, "12GB"], [20, 5720, "20GB"], [30, 8195, "30GB"]], "permin": 19.8, "unlimited": null, "noon": "借用回線", "store": "なし", "url": "https://join.biglobe.ne.jp/mobile/", "note": "通話は専用アプリ発信で9.9円/30秒。時間無制限のかけ放題はない。エンタメフリー308円/月。"}, {"name": "povo2.0", "plans": [[3, 990, "3GB/30日"], [5, 1380, "5GB/30日"], [30, 2780, "30GB/30日"]], "permin": 44, "unlimited": 1650, "noon": "au自社回線", "store": "なし（オンライン専用）", "url": "https://povo.jp/", "note": "基本料0円でトッピングを買う方式。30日単位で繰越がないので、月額制と単純には並びません。"}, {"name": "mineo（マイピタ）", "plans": [[3, 1298, "3GB"], [7, 1518, "7GB"], [15, 1958, "15GB"], [30, 2178, "30GB"], [50, 2948, "50GB"]], "permin": 20, "unlimited": 1210, "noon": "借用回線", "store": "一部店舗あり", "url": "https://mineo.jp/", "note": "パケット放題（15GB以上は3Mbps）を月額無料で申し込める。余りは全量翌月へ繰越。初期費用3,850円＋SIM440円。"}, {"name": "UQモバイル", "plans": [[5, 2948, "トクトクプラン2 〜5GB"], [30, 4048, "トクトクプラン2 30GB"], [35, 3828, "コミコミプランバリュー 35GB"]], "permin": 44, "unlimited": 1980, "noon": "au自社回線", "store": "あり（au Style等）", "url": "https://www.uqwimax.jp/mobile/", "note": "自宅セット割▲1,100円・家族セット割▲550円・カード割▲220円は条件を満たせば別途効きます（表は割引前）。"}, {"name": "LINEMO", "plans": [[3, 990, "〜3GB"], [10, 2090, "〜10GB"], [30, 2970, "30GB"]], "permin": 44, "unlimited": 1650, "noon": "ソフトバンク自社回線", "store": "なし（オンライン専用）", "url": "https://www.linemo.jp/", "note": "30GBは5分以内の国内通話無料を含む。LINEのギガフリー対応。新規契約事務手数料3,850円。"}];
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
+function calc(){
+ const cur=+document.getElementById('cur').value||0, gb=+document.getElementById('gb').value||0,
+ loss=+document.getElementById('loss').value||0, call=+document.getElementById('call').value||0;
+ const limit=cur-loss; let h='<p>乗り換え先に払ってよい月額の上限は <strong>'+yen(limit)+'／月</strong> です。</p>';
+ if(limit<=500) h+='<p>上限がほとんど残っていません。今の割引がよく効いている状態なので、乗り換えないほうが得という答えに近いです。</p>';
+ h+='<table><tr><th>会社（50音順）</th><th>'+gb+'GBが収まるプラン</th><th>通話込み月額（概算）</th><th>上限との差×12か月</th></tr>';
+ for(const c of C){
+   const p=c.plans.filter(x=>x[0]>=gb).sort((a,b)=>a[1]-b[1])[0];
+   if(!p){h+='<tr class="over"><td>'+c.name+'</td><td colspan="3">'+(c.plans.length?'この容量に収まるプランがありません':'容量制ではないので自動判定の対象外です（下の表を見てください）')+'</td></tr>';continue}
+   let cc=call*c.permin; if(c.unlimited) cc=Math.min(cc,c.unlimited);
+   const total=p[1]+cc, diff=(limit-total)*12;
+   h+='<tr class="'+(total<=limit?'under':'over')+'"><td>'+c.name+'</td><td>'+p[2]+' '+yen(p[1])+'</td><td>'+yen(total)+'</td><td>'+(diff>=0?'年 '+yen(diff)+' 下がる計算':'年 '+yen(-diff)+' 上がる計算')+'</td></tr>';
+ }
+ document.getElementById('result').innerHTML=h+'</table>';
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+</script></body></html>
