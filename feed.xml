@@ -6,7 +6,15 @@
 <atom:link href="https://ai-kenkyubu.com/shirokuro-lab/feed.xml" rel="self" type="application/rss+xml"/>
 <description>日常の「なんとなく損している気がする問題」を、一次データとリアルな試算で検証する白黒ラボの更新フィード。お金・買い物・時間・生活の通説を、損益分岐の数字まで出して公開しています。</description>
 <language>ja</language>
-<lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0900</lastBuildDate>
+<lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0900</lastBuildDate>
+<item>
+<title>夜トク8・12は本当に安い？自分の夜間割合で損益分岐を計算するシート｜白黒ラボ</title>
+<link>https://ai-kenkyubu.com/shirokuro-lab/denki-yorutoku-calc.html</link>
+<guid isPermaLink="true">https://ai-kenkyubu.com/shirokuro-lab/denki-yorutoku-calc.html</guid>
+<pubDate>Sun, 20 Dec 2026 00:00:00 +0900</pubDate>
+<enclosure url="https://ai-kenkyubu.com/shirokuro-lab/og-denki-yorutoku-calc.jpg" length="79953" type="image/jpeg"/>
+<description>東京電力の夜トク8・夜トク12が安くなるかは、料金表ではなく自分の家の夜間割合で決まります。月の使用量と夜に使う割合を入れると、従量電灯B・スタンダードSとの差と、損益分岐の夜間割合をその場で計算します。2026年11月1日以降の公式単価使用。</description>
+</item>
 <item>
 <title>生ごみ処理機は助成金で元が取れるか？ ごみ袋は最大でも年1,022円だった｜白黒ラボ</title>
 <link>https://ai-kenkyubu.com/shirokuro-lab/report-037.html</link>

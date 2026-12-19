@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="東京電力の夜トク8・夜トク12が安くなるかは、料金表ではなく自分の家の夜間割合で決まります。月の使用量と夜に使う割合を入れると、従量電灯B・スタンダードSとの差と、損益分岐の夜間割合をその場で計算します。2026年11月1日以降の公式単価使用。">
+<!-- 公開時に有効化: <link rel="canonical" href="https://ai-kenkyubu.com/shirokuro-lab/denki-yorutoku-calc.html"> -->
+<title>夜トク8・12は本当に安い？自分の夜間割合で損益分岐を計算するシート｜白黒ラボ</title>
+<style>
+:root{--bg:#f7f7f5;--white:#fff;--black:#171717;--gray:#666;--lime:#E8FF47;--border:#deded9;--good:#0a6b2d;--bad:#a33}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.85;font-size:15px}
+.portal-bar{background:var(--black);padding:10px 20px;font-size:13px;font-weight:800}.portal-bar a{color:var(--lime);text-decoration:none}
+main{max-width:900px;margin:0 auto;padding:44px 22px 90px}
+h1{font-size:clamp(25px,5vw,38px);line-height:1.4;letter-spacing:-.04em;margin:14px 0 18px}
+h2{font-size:21px;margin:52px 0 14px;border-top:3px solid var(--black);padding-top:18px}
+h3{font-size:17px;margin:26px 0 8px}
+.tag{background:var(--black);color:var(--lime);padding:5px 10px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.box{background:var(--white);border:1px solid var(--border);padding:22px;margin:20px 0}
+.dark{background:var(--black);color:#eee;padding:26px;margin:24px 0}.dark b{color:var(--lime)}
+table{width:100%;border-collapse:collapse;background:var(--white);font-size:13.5px;margin:14px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}th{background:#efefeb}
+.small{color:var(--gray);font-size:12.5px}
+label{display:block;margin:16px 0 4px;font-weight:700}
+input,select{width:100%;max-width:260px;padding:10px;font-size:16px;border:1px solid #bbb;background:#fff}
+input[type=range]{max-width:420px;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}table{font-size:12.5px}th,td{padding:8px 6px}main{padding:32px 16px 70px}}
+.verdict{font-size:17px;font-weight:800;line-height:1.7}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.bar{height:14px;background:#e6e6e0;position:relative;margin:6px 0 2px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--black)}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:3px;background:#c0392b;text-decoration:none}
+footer{background:var(--black);color:#ccc;padding:34px 22px;font-size:13px}footer .in{max-width:900px;margin:0 auto}
+a{color:inherit}
+</style><!-- shirokuro-meta:start (build_site_meta.py) -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="AI研究部 白黒ラボ" href="https://ai-kenkyubu.com/shirokuro-lab/feed.xml">
+<meta property="og:title" content="夜トク8・12は本当に安い？自分の夜間割合で損益分岐を計算するシート｜白黒ラボ">
+<meta property="og:description" content="東京電力の夜トク8・夜トク12が安くなるかは、料金表ではなく自分の家の夜間割合で決まります。月の使用量と夜に使う割合を入れると、従量電灯B・スタンダードSとの差と、損益分岐の夜間割合をその場で計算します。2026年11月1日以降の公式単価使用。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.com/shirokuro-lab/denki-yorutoku-calc.html">
+<meta property="og:site_name" content="AI研究部 白黒ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-denki-yorutoku-calc.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="670">
+<meta property="og:image:alt" content="夜トク8・12は本当に安い？自分の夜間割合で損益分岐を計算するシート">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-denki-yorutoku-calc.jpg">
+<meta property="article:published_time" content="2026-12-20">
+<meta property="article:modified_time" content="2026-12-20">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"夜トク8・12は本当に安い？自分の夜間割合で損益分岐を計算するシート","description":"東京電力の夜トク8・夜トク12が安くなるかは、料金表ではなく自分の家の夜間割合で決まります。月の使用量と夜に使う割合を入れると、従量電灯B・スタンダードSとの差と、損益分岐の夜間割合をその場で計算します。2026年11月1日以降の公式単価使用。","image":["https://ai-kenkyubu.com/shirokuro-lab/og-denki-yorutoku-calc.jpg"],"author":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/"},"publisher":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/","logo":{"@type":"ImageObject","url":"https://ai-kenkyubu.com/shirokuro-lab/header.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-kenkyubu.com/shirokuro-lab/denki-yorutoku-calc.html"},"inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"AI研究部 白黒ラボ","url":"https://ai-kenkyubu.com/shirokuro-lab/"},"datePublished":"2026-12-20","dateModified":"2026-12-20"}</script>
+<!-- shirokuro-meta:end -->
+</head><body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.com/portal/">← AI研究部 ポータルへ</a>　<a href="./index.html">白黒ラボ</a></div>
+<main>
+<span class="tag">CALCULATION SHEET</span>
+<h1>夜トク8・12が安くなるかどうかは、料金表ではなく「夜に何割使うか」で決まる</h1>
+
+<p>白黒ラボの<a href="./report-013.html">REPORT 013</a>で試算したところ、月300kWhの家庭では、東京電力エナジーパートナーの夜トク8が従量電灯Bより安くなるのは、夜間（23時〜翌7時）の割合が約79%を超えた場合だけでした。夜間割合20%では月1,936円高く、50%でも949円高い、という結果です。</p>
+<p>ただし分岐は固定の数字ではありません。使用量が多い家ほど下がり、契約アンペアと夜トク側の契約電力でも動きます。料金表を並べた記事では自分の家がどちら側か分からないので、このページでは順位を付けず、あなたの数字を入れて分岐そのものを出します。分岐に届かなければ、今のプランのままが正解です。</p>
+<p class="small">このページに広告リンクはありません。料金は2026年11月1日以降・関東エリア・税込の公式単価で、2026年12月19日に東京電力エナジーパートナーの公式ページで確認しました。</p>
+<!-- PR枠: 将来アフィリエイトを入れる場合は、ここに「※本ページには広告・プロモーションが含まれています」の表記と、リンクごとの（PR）を必ず付けること。結論と分岐の数字は広告に合わせて変えない。 -->
+
+<h2>1. 自分の数字を入れる</h2>
+<div class="box">
+<p class="small">入力した数字はこの画面の中だけで計算し、どこにも送りません。比べるのは基本料金と電力量料金だけです。燃料費調整額と再生可能エネルギー発電促進賦課金は、月ごとに変わるうえ使用量が同じなら両プランに同じ量だけ乗るため除いています（例外は下の「燃料費調整の上限」に書きました）。</p>
+<div class="grid">
+<div>
+<label>月の使用量（kWh）</label><input id="kwh" type="number" value="300" min="1" step="10">
+<p class="small">検針票か、くらしTEPCO webの「使用電力量」です。冬と夏で大きく違う家は、まず一番多い月と一番少ない月の両方で試してください。</p>
+<label>今の契約アンペア（従量電灯B／スタンダードS）</label>
+<select id="amps"><option>10</option><option>15</option><option>20</option><option>30</option><option selected>40</option><option>50</option><option>60</option></select>
+<label>夜トクの契約電力（kW）</label><input id="kw" type="number" value="4" min="1" step="0.5">
+<p class="small">ここが一番の落とし穴です。夜トクの基本料金はアンペアではなく、30分ごとの使用電力の最大（その月と前11か月のうち一番大きい値）で決まります。一度に家電を重ねた日があると、その月の値が1年残ります。分からなければ、まずアンペア÷10で置き、次に1kW大きい値でも試してください。</p>
+</div>
+<div>
+<label>23時〜翌7時に使う割合：<span id="s8v"></span>%</label>
+<input id="s8" type="range" min="0" max="100" value="25">
+<label>21時〜翌9時に使う割合：<span id="s12v"></span>%</label>
+<input id="s12" type="range" min="0" max="100" value="40">
+<p class="small">夜トク8と12では「夜」の窓が違うので、割合も別々に聞いています。21時〜翌9時のほうが窓が広い分、普通は下の数字のほうが大きくなります。時間帯別の使用量がWebサービスで見られる契約なら、直近1か月分から割合を出すのが一番確かです。見られない場合は、まず低めと高めの2通りで試して、答えが変わるかどうかを見てください。変わらないなら、それが答えです。</p>
+<label>夜に増える予定の使用量（kWh／月・EV充電など）</label><input id="extra" type="number" value="0" min="0" step="10">
+<p class="small">EVの夜間充電やエコキュートのように、夜の窓の中に確実に入る分だけ入れてください。この分は使用量と夜間の両方に足して計算します。</p>
+</div>
+</div>
+<div id="result"></div>
+</div>
+
+<h2>2. なぜ分岐がこんなに高いのか</h2>
+<p>夜トク8の夜間単価31.69円は、従量電灯Bの第1段階（最初の120kWhまで29.85円）より高い単価です。つまり最初の120kWhについては、夜に寄せても従量電灯のほうが安い。夜トクが効いてくるのは、第2段階36.45円と第3段階40.54円に食い込んでいる分に対してだけです。逆に昼間42.65円は第3段階より高いので、昼に使う分はすべて割高になります。</p>
+<div class="dark">分岐 ＝ <b>昼に残した分の割高</b> を、<b>夜へ移した分の割安</b> がちょうど追い越す夜間割合</div>
+<p>だから使用量が多い家ほど分岐は下がります。第3段階の分が増えるほど、夜へ移した1kWhの効きが大きくなるからです。逆に使用量が少ない家では分岐が100%を超えます。40A・4kWの例では、夜トク8は月150kWhで分岐101.2%、夜トク12は月200kWhでも105.5%で、全部を夜に寄せても安くなりません。上の計算シートは、その場合もそのまま表示します。</p>
+
+<h3>使用量ごとの分岐（40A・4kWの例）</h3>
+<div id="sens"><table><tr><th>月の使用量</th><th>今のプラン（40A）</th><th>夜トク8の分岐（23〜7時）</th><th>夜トク12の分岐（21〜9時）</th></tr>
+<tr><td>200kWh</td><td>8,066円</td><td>90.0%</td><td>届かない</td></tr>
+<tr><td>300kWh</td><td>11,711円</td><td>78.9%</td><td>94.2%</td></tr>
+<tr><td>400kWh</td><td>15,765円</td><td>64.0%</td><td>79.1%</td></tr>
+<tr><td>500kWh</td><td>19,819円</td><td>55.0%</td><td>70.1%</td></tr>
+<tr><td>600kWh</td><td>23,873円</td><td>49.1%</td><td>64.1%</td></tr>
+<tr><td>800kWh</td><td>31,981円</td><td>41.6%</td><td>56.5%</td></tr></table></div>
+<p class="small">契約アンペアと契約電力は上の入力に連動します。使用量だけを振った表です。</p>
+
+<h2>3. 分岐に届かない家が、代わりに見るところ</h2>
+<ul>
+<li><strong>単価そのもの。</strong><a href="./report-021.html">REPORT 021</a>の試算では、月400kWhの世帯で電力量単価が2円/kWh下がると年9,600円の差になり、冷蔵庫とエアコンの買い替え合計（年約7,750〜9,300円）と同程度か、それ以上でした。時間帯を動かすより、単価のほうが効く家は多いはずです。</li>
+<li><strong>契約アンペア。</strong>10Aあたり392.06円です。ブレーカーが落ちたことが一度もないなら、下げられる余地があるかもしれません。ただし下げすぎると同時に使える家電が減るので、ここは生活の実態と相談してください。</li>
+<li><strong>大きな消費電力の家電の時間。</strong>加湿器は方式で1シーズン10,490円の差（REPORT 028（取り下げ済み））、就寝8時間の暖房は電気毛布約4.9円に対してエアコン約134円（<a href="./report-014.html">REPORT 014</a>）でした。プランの分岐に届かない家でも、こちらはそのまま効きます。</li>
+</ul>
+
+<h2>よくある質問</h2>
+<h3>夜トク8は夜に何割使えば安くなりますか？</h3>
+<p>月300kWh・40A・契約電力4kWなら約79%、月400kWhなら約64%です。使用量と契約で変わるので、固定の目安ではなく上のシートで自分の数字を入れてください。</p>
+<h3>EVを夜に充電すれば夜トクが得になりますか？</h3>
+<p>なり得ますが、自動的にはなりません。REPORT 013の月600kWh・夜間60%のモデルでは夜トク8が月約719円安い試算でした。充電量を「夜に増える予定の使用量」に入れると、自分の家で分岐を越えるかどうかが出ます。充電で30分あたりの使用電力が跳ねると契約電力も上がるので、kWの欄も一緒に上げて試してください。</p>
+<h3>燃料費調整額を除いているのはなぜですか？</h3>
+<p>使用量が同じなら、両プランに同じ単価が同じ量だけ乗るため、差額と分岐には効かないからです。例外が1つあります。従量電灯のような規制料金には燃料費調整額の上限がある一方、夜トクのような自由料金には上限がありません。公式ページも、燃料価格が高騰した場合には自由料金のほうが調整額が高くなる可能性があると書いています。つまりこのシートで夜トクがわずかに勝つ程度なら、その余裕は燃料価格次第で消え得ます。</p>
+<h3>スタンダードSでも使えますか？</h3>
+<p>使えます。関東エリアのスタンダードSは、2026年11月1日以降の基本料金と3段階の電力量単価が従量電灯Bと同じです（公式の料金単価表で確認）。違うのは燃料費調整の上限の有無など、単価表の外の部分です。</p>
+
+<h2>前提と出典</h2>
+<ul class="small">
+<li>夜トク8：基本料金377.36円/kW、7〜23時42.65円/kWh、23〜翌7時31.69円/kWh。夜トク12：基本料金377.36円/kW、9〜21時44.21円/kWh、21〜翌9時33.38円/kWh。最低月額料金368.64円。東京電力エナジーパートナー「夜トクプラン」公式ページ（2026年11月1日以降・税込）、2026年12月19日確認。 https://www.tepco.co.jp/ep/private/plan/yorutoku/index-j.html</li>
+<li>従量電灯B：基本料金10A 392.06円〜60A 2,352.36円、最初の120kWhまで29.85円、120kWhをこえ300kWhまで36.45円、上記超過40.54円（いずれも1kWh・税込）。同「従量電灯B・C」公式ページ、2026年12月19日確認。 https://www.tepco.co.jp/ep/private/plan/old01.html</li>
+<li>スタンダードS（関東）の単価が従量電灯Bと同じことは、同「電気料金単価表（低圧）」2026年11月1日見直し後で確認。 https://www.tepco.co.jp/ep/renewable_energy/plan/pdf/20261101.pdf</li>
+<li>契約電力の決まり方（30分ごとの使用電力、その月と前11か月の最大需要電力のうち大きい値）と、規制料金と自由料金で燃料費調整額の上限が違うことは、上記「夜トクプラン」公式ページの記載によります。</li>
+<li>計算に含めていないもの：燃料費調整額、再生可能エネルギー発電促進賦課金、口座振替割引、ポイント、紙の検針票・振込用紙の手数料、まったく使わない月の基本料金半額。実際の請求額はこのシートの金額より大きくなります。比べているのは差と分岐です。</li>
+<li>検算：REPORT 013の公表値（月300kWh・40Aで従量電灯B 11,711円、夜トク8は夜間20%で13,647円・50%で12,660円・80%で11,674円、分岐約79%／月400kWhで約64%／月600kWh・夜間60%で月約719円安い）を、このシートの計算式がそのまま再現することを確認済みです。</li>
+<li>料金は改定されます。2026年11月1日にも基本料金が大きく上がりました。申し込む前に、公式ページで今の単価を必ず確かめてください。</li>
+</ul>
+</main>
+<footer><div class="in">AI研究部 白黒ラボ<br>AIを使用して運営しています。価格・料金は調査時点のものです。試算は入力した条件による概算で、実際の損得は契約内容によって変わります。特定のサービス・商品を推奨するものではありません。<br>© 2026 AI研究部 白黒ラボ</div></footer>
+<script>
+// 東京電力エナジーパートナー 関東エリア・税込・2026年11月1日以降（2026-12-19 公式確認）
+const BASIC_A={10:392.06,15:588.10,20:784.12,30:1176.18,40:1568.24,50:1960.30,60:2352.36};
+const TIERS=[[120,29.85],[300,36.45],[Infinity,40.54]];
+const YORU={8:{name:"夜トク8",window:"23時〜翌7時",basicKw:377.36,day:42.65,night:31.69},
+            12:{name:"夜トク12",window:"21時〜翌9時",basicKw:377.36,day:44.21,night:33.38}};
+const MINIMUM=368.64;
+function tierCost(kwh){let c=0,prev=0;for(const[cap,rate]of TIERS){const q=Math.max(0,Math.min(kwh,cap)-prev);c+=q*rate;prev=cap;if(kwh<=cap)break}return c}
+function baseCost(kwh,amps){return Math.max(MINIMUM,BASIC_A[amps]+tierCost(kwh))}
+// share = そのプランの夜の窓に入る割合(0-1)
+function yoruCost(kwh,kw,plan,share){const p=YORU[plan];return Math.max(MINIMUM,kw*p.basicKw+kwh*((1-share)*p.day+share*p.night))}
+// 損益分岐の夜間割合。1超なら全量を夜にしても届かない、0未満なら昼だけでも安い
+function breakEven(kwh,amps,kw,plan){const p=YORU[plan];return (kw*p.basicKw+kwh*p.day-baseCost(kwh,amps))/(kwh*(p.day-p.night))}
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円'}
+function pct(s){return (s*100).toFixed(1)+'%'}
+if(typeof document!=="undefined"){
+const $=id=>document.getElementById(id);
+function calc(){
+ const baseKwh=Math.max(1,+$('kwh').value||0), amps=+$('amps').value, kw=Math.max(0.5,+$('kw').value||0),
+ extra=Math.max(0,+$('extra').value||0);
+ $('s8v').textContent=$('s8').value; $('s12v').textContent=$('s12').value;
+ const kwh=baseKwh+extra;
+ // 追加分は夜の窓の中に入る前提なので、割合は量で加重し直す
+ const share={8:(baseKwh*+$('s8').value/100+extra)/kwh, 12:(baseKwh*+$('s12').value/100+extra)/kwh};
+ const bc=baseCost(kwh,amps);
+ let h='<p class="verdict">月'+kwh.toLocaleString()+'kWh'+(extra?'（夜の追加'+extra+'kWh込み）':'')+'なら、今のプラン（'+amps+'A）は基本料金＋電力量料金で '+yen(bc)+'／月 です。</p>';
+ h+='<table><tr><th>プラン</th><th>あなたの夜間割合</th><th>損益分岐</th><th>月額（基本＋電力量）</th><th>今との差</th></tr>';
+ for(const plan of [8,12]){
+  const p=YORU[plan], be=breakEven(kwh,amps,kw,plan), c=yoruCost(kwh,kw,plan,share[plan]), d=c-bc;
+  const beTxt=be>1?'100%でも届きません':be<0?'昼だけでも安い計算':'夜間 '+pct(be)+' 以上';
+  h+='<tr><td><strong>'+p.name+'</strong><br><span class="small">夜＝'+p.window+'／'+kw+'kW</span></td>'
+    +'<td>'+pct(share[plan])+'<div class="bar"><i style="width:'+Math.min(100,share[plan]*100)+'%"></i>'
+    +(be>=0&&be<=1?'<u style="left:'+(be*100)+'%"></u>':'')+'</div><span class="small">赤線が分岐</span></td>'
+    +'<td>'+beTxt+'</td><td>'+yen(c)+'</td>'
+    +'<td class="'+(d<0?'good':'bad')+'"><strong>月 '+yen(Math.abs(d))+' '+(d<0?'安い':'高い')+'</strong><br><span class="small">年換算 '+yen(Math.abs(d)*12)+'</span></td></tr>';
+ }
+ h+='</table>';
+ for(const plan of [8,12]){
+  const p=YORU[plan], be=breakEven(kwh,amps,kw,plan), gap=be-share[plan];
+  if(be>1) h+='<p><strong>'+p.name+'：</strong>この使用量では、使用量の全部を'+p.window+'に寄せても今のプランより安くなりません。第1段階29.85円の分が効いているためです。</p>';
+  else if(gap>0) h+='<p><strong>'+p.name+'：</strong>分岐まであと夜間割合で'+(gap*100).toFixed(1)+'ポイント、量にすると月約'+Math.ceil(gap*kwh)+'kWhを昼から'+p.window+'へ移す必要があります。1日あたり約'+(gap*kwh/30).toFixed(1)+'kWhです。洗濯乾燥や食洗機のタイマーで届く量かどうか、ここで見当が付きます。</p>';
+  else h+='<p><strong>'+p.name+'：</strong>分岐を'+(-gap*100).toFixed(1)+'ポイント上回っています。ただし差が月数百円程度なら、契約電力が1kW上がる（基本料金+377円）だけで消える幅です。kWの欄を1つ上げても勝ちが残るか確かめてください。</p>';
+ }
+ h+='<p class="small">金額は基本料金＋電力量料金のみで、燃料費調整額と再エネ賦課金を含みません。実際の請求額はこれより大きくなります。</p>';
+ $('result').innerHTML=h;
+ let s='<table><tr><th>月の使用量</th><th>今のプラン（'+amps+'A）</th><th>夜トク8の分岐（23〜7時）</th><th>夜トク12の分岐（21〜9時）</th></tr>';
+ for(const k of [200,300,400,500,600,800]){
+  const f=be=>be>1?'届かない':be<0?'常に安い':pct(be);
+  s+='<tr><td>'+k+'kWh</td><td>'+yen(baseCost(k,amps))+'</td><td>'+f(breakEven(k,amps,kw,8))+'</td><td>'+f(breakEven(k,amps,kw,12))+'</td></tr>';
+ }
+ $('sens').innerHTML=s+'</table>';
+}
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));calc();
+}
+</script></body></html>
