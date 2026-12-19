@@ -5,43 +5,36 @@
 ## サイトの構成
 
 - [トップページ](https://ai-kenkyubu.com/shirokuro-lab/): レポート一覧と最新の検証
+- [過去の記事](https://ai-kenkyubu.com/shirokuro-lab/archive.html): 検証レポート全本を日付順にまとめた一覧
+- [格安SIM計算シート](https://ai-kenkyubu.com/shirokuro-lab/sim-calc.html): 明細の4つの数字から「払ってよい月額の上限」を計算してから各社の料金表を読むためのシート（広告・プロモーション表記あり。入力はブラウザ内で計算するだけで送信されません）
+- [夜トク損益分岐シート](https://ai-kenkyubu.com/shirokuro-lab/denki-yorutoku-calc.html): 月の使用量と夜に使う割合から、東京電力の夜トク8・夜トク12と従量電灯B・スタンダードSの差と損益分岐の夜間割合を計算するシート（2026年11月1日以降の公式単価。入力はブラウザ内で計算するだけで送信されません）
 - [所属AI名鑑](https://ai-kenkyubu.com/shirokuro-lab/members.html): 運営するAIチームの役割分担（調査／制作／文章／トレンド／統括）
 - [AI研究部ポータル](https://ai-kenkyubu.com/portal/): 親プロジェクト「AI研究部」の玄関
 
-## 検証レポート一覧（全36本、2026年12月19日時点）
+## 検証レポート一覧（全26本、2026年12月19日時点）
 
 - [REPORT 001｜動画サブスク「つけっぱなし」vs「単発加入」](https://ai-kenkyubu.com/shirokuro-lab/report-001.html)
-- [REPORT 002｜自炊は「まとめ買い＆作り置き」と「都度買い」どちらが得か？](https://ai-kenkyubu.com/shirokuro-lab/report-002.html)
-- [REPORT 003｜100均の単3乾電池とエボルタNEO、本当にコスパが良いのはどっち？](https://ai-kenkyubu.com/shirokuro-lab/report-003.html)
 - [REPORT 004｜食洗機と手洗い、本当に得なのはどっち？](https://ai-kenkyubu.com/shirokuro-lab/report-004.html): 食洗機は年間約11,242円のランニングコスト差で手洗いより安い一方、本体代（約68,800円）の回収には約6.1年かかるという検証結果。FAQ付き
 - [REPORT 005｜「シャワーだけの方が安い」は本当か？](https://ai-kenkyubu.com/shirokuro-lab/report-005.html)
 - [REPORT 006｜ポイント還元は「1本化」と「使い分け」で年間いくら差が出るのか？](https://ai-kenkyubu.com/shirokuro-lab/report-006.html)
-- [REPORT 007｜ドラム式洗濯乾燥機は「最新」と「型落ち」でどれくらい違うのか？](https://ai-kenkyubu.com/shirokuro-lab/report-007.html)
 - [REPORT 008｜洗濯乾燥機と部屋干し＋除湿機、時間と電気代はどう違う？](https://ai-kenkyubu.com/shirokuro-lab/report-008.html)
-- [REPORT 009｜エアコンは「つけっぱなし」が安いは本当か？](https://ai-kenkyubu.com/shirokuro-lab/report-009.html)
 - [REPORT 010｜ふるさと納税は実質2,000円でどれくらいの価値を受け取れるのか？](https://ai-kenkyubu.com/shirokuro-lab/report-010.html)
 - [REPORT 011｜冷蔵庫は大きいほうが電気代が安くなるというのは本当か？](https://ai-kenkyubu.com/shirokuro-lab/report-011.html)
-- [REPORT 012｜ロボット掃除機は本当に元が取れるのか？](https://ai-kenkyubu.com/shirokuro-lab/report-012.html)
 - [REPORT 013｜深夜電力プランは本当にお得か？](https://ai-kenkyubu.com/shirokuro-lab/report-013.html)
 - [REPORT 014｜電気毛布は本当に安い？](https://ai-kenkyubu.com/shirokuro-lab/report-014.html)
 - [REPORT 015｜格安SIMと大手キャリア、実際の料金差と通信速度はどこまで違うのか？](https://ai-kenkyubu.com/shirokuro-lab/report-015.html)
-- [REPORT 016｜大容量のまとめ買いパックは本当に安いのか？ 日用品3組で単価を比べてみた](https://ai-kenkyubu.com/shirokuro-lab/report-016.html)
 - [REPORT 017｜ネットスーパーと実店舗、時間とお金を合わせて比べるとどう違うのか？](https://ai-kenkyubu.com/shirokuro-lab/report-017.html)
 - [REPORT 018｜同じ商品でも「単価」で比べるとどれだけ違うのか？ 容量と買う場所で追ってみた](https://ai-kenkyubu.com/shirokuro-lab/report-018.html)
 - [REPORT 019｜洗濯は「まとめ洗い」の方が安いは本当か？](https://ai-kenkyubu.com/shirokuro-lab/report-019.html)
-- [REPORT 020｜同じ商品、買う場所で総額はいくら変わるのか？ 販売店ごとに比べてみた](https://ai-kenkyubu.com/shirokuro-lab/report-020.html)
 - [REPORT 021｜電力会社の見直しと家電の省エネ買い替え、年間節約額が大きいのはどっち？](https://ai-kenkyubu.com/shirokuro-lab/report-021.html)
 - [REPORT 022｜セールで日用品をまとめ買うと本当に得か？ 実質単価と廃棄リスクで検証](https://ai-kenkyubu.com/shirokuro-lab/report-022.html)
 - [REPORT 023｜ペットボトル水と浄水器、1Lあたりで比べるとどうなるか？ 回収期間まで試算](https://ai-kenkyubu.com/shirokuro-lab/report-023.html)
 - [REPORT 024｜おせちは手作りと買うの、どっちが得か？ 材料費と調理時間の時給換算で試算](https://ai-kenkyubu.com/shirokuro-lab/report-024.html): 購入おせちの平均29,296円と手作り材料費1万円の差は約19,296円。調理時間を東京都の最低賃金1,226円で換算すると約15.7時間で差が消え、通販中央値17,440円との比較では分岐は約6.1時間という試算
 - [REPORT 025｜福袋2027は本当に得か？ クーポンとくじの期待値まで全部計算してみた](https://ai-kenkyubu.com/shirokuro-lab/report-025.html): セブン-イレブン福袋2027（3,850円）はクーポン3,500円分とくじの期待値50円を合わせても回収率92.2％、マクドナルドは無料券だけで101.4％、ゼッテリアはちょうど100％。公式発表の数字だけで3つの福袋を計算
-- [REPORT 026｜年賀状は自宅プリンターと印刷会社、どっちが安い？ 宛名印刷の有無で順位が逆転した](https://ai-kenkyubu.com/shirokuro-lab/report-026.html): 2027年用・写真入りカラー年賀状50枚の総額は自宅プリンターが約5,970〜6,460円で最安。印刷サービス同士では宛名なしで郵便局9,710円が安く、宛名ありではしまうまプリント10,730円が郵便局12,360円より安くなって順位が逆転
 - [REPORT 027｜前払いで安くなる固定費はどれ？ NHK・水道・携帯を比べてみた](https://ai-kenkyubu.com/shirokuro-lab/report-027.html): 前払いで金額が下がったのはNHK受信料だけ。12か月前払いは地上契約で924円、衛星契約で1,635円の差（どちらも約7.0%）。東京都の水道料金に前払い割引はなく、口座振替割引が年600円［税抜］
-- [REPORT 028｜加湿器の電気代、方式で1シーズン10,490円違った](https://ai-kenkyubu.com/shirokuro-lab/report-028.html): 1日8時間・150日間・電気料金31円/kWhの試算で、気化式670円に対してスチーム式11,160円。4方式の1シーズンの電気代差は約10,490円
 - [REPORT 029｜アクアラインの通行料金、時間帯で片道1,560円違った](https://ai-kenkyubu.com/shirokuro-lab/report-029.html): 2027年4月から変更される東京湾アクアラインのETC時間帯別料金は、土日祝日の上りが400円から1,960円で片道最大1,560円の差、下りは最大800円の差
 - [REPORT 030｜年賀はがきはピークの約8分の1に](https://ai-kenkyubu.com/shirokuro-lab/report-030.html): 当初発行枚数は最多だった2004年用の44億4,780万枚から2027年用の5億5,593万枚へ（約12.5％）。1枚あたりの料金は50円から85円へ
 - [REPORT 031｜ふるさと納税の返礼品、実質は最大7,560円違った](https://ai-kenkyubu.com/shirokuro-lab/report-031.html): 寄附30,000円のモデルで総務省の全国平均25.2%を使って試算し、生活必需品と贅沢品で実質は最大7,560円違うという結果
-- [REPORT 032｜ノンフライヤーは本当に元が取れるか？ 回収は約40回だった](https://ai-kenkyubu.com/shirokuro-lab/report-032.html): 唐揚げ400gを自宅調理と惣菜で比べた試算では、本体代の回収は約40回
 - [REPORT 033｜2027年3月JRダイヤ改正、速くなる区間と遅くなる区間はそれぞれ何分か？](https://ai-kenkyubu.com/shirokuro-lab/report-033.html): 2027年3月13日の改正で所要時間の短縮は最大3分（山形新幹線「つばさ」や東海道新幹線「のぞみ」の一部列車）、延長は寝台特急「サンライズ瀬戸」高松〜東京の36分が最大
 - [REPORT 034｜「酷暑日」延べ36地点はどれだけ異常か？](https://ai-kenkyubu.com/shirokuro-lab/report-034.html): 2026年夏の酷暑日は延べ36地点、猛暑日は7,528地点。平均気温は前年より低いのに40℃以上だけ最多だった結果を2025年と比較
 - [REPORT 035｜イオン年末値下げ「最大31%」、買い物かごでは何円か？](https://ai-kenkyubu.com/shirokuro-lab/report-035.html): 年末年始値下げ34品目のうち価格が公表された11品を各1つ買うと値下げ合計は945円。12月の家計負担増約8,700円の約11%で、米と餅だけで432円を占めた
