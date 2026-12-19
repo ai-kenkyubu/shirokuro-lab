@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="鎌倉市の助成（電動75%・上限3万円）と有料ごみ袋1リットル2円で計算すると、生ごみ500gが毎日丸ごと消えても袋代は年1,022円しか浮かず、電気代とフィルター代の年11,335〜19,390円に届きませんでした。におい対策としての値段は1日約42〜64円です。"><link rel="canonical" href="https://ai-kenkyubu.com/shirokuro-lab/report-037.html">
+<title>生ごみ処理機は助成金で元が取れるか？ ごみ袋は最大でも年1,022円だった｜白黒ラボ</title><style>
+:root{--black:#171717;--gray:#666;--light-gray:#e8e8e5;--bg:#f7f7f5;--white:#fff;--lime:#E8FF47;--green:#405000;--red:#8b3434}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);padding:11px 20px;text-align:center}
+.portal-bar a{color:var(--lime);text-decoration:none;font-size:14px;font-weight:800;letter-spacing:.04em}
+.site-header{background:var(--white);border-bottom:1px solid var(--light-gray)}
+.header-inner{max-width:1080px;margin:auto;padding:20px 24px}
+.logo{font-size:18px;font-weight:900;letter-spacing:.04em;text-decoration:none}
+.logo span{display:block;font-size:10px;color:var(--gray);letter-spacing:.12em;font-weight:600}
+main{max-width:900px;margin:0 auto;padding:42px 24px 80px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.report-label{background:var(--black);color:var(--lime);padding:4px 11px;font-size:11px;font-weight:900;letter-spacing:.12em}
+.category{font-size:12px;color:var(--gray);font-weight:700}
+h1{font-size:clamp(27px,5vw,43px);line-height:1.45;letter-spacing:-.035em;font-weight:900;margin:0 0 24px}
+.lead{color:#555;font-size:15px;line-height:2;margin-bottom:32px}
+.conclusion{background:var(--black);color:var(--white);padding:27px 30px;margin:30px 0 46px;border-left:6px solid var(--lime)}
+.conclusion-label{display:inline-block;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:12px}
+.conclusion p{margin:0;font-size:15px;line-height:2}
+.conclusion strong{color:var(--lime);font-size:21px}
+h2{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.5;margin:0 0 20px}
+h3{font-size:17px;font-weight:900;margin:0 0 12px}
+section{margin:0 0 48px}
+.section-no{display:block;color:#888;font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:5px}
+.section-intro{color:var(--gray);margin:-8px 0 20px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 40px}
+.stat{background:var(--white);border:1px solid var(--light-gray);padding:20px 15px}
+.stat-label{font-size:11px;font-weight:700;color:var(--gray);display:block;margin-bottom:8px}
+.stat-value{display:block;font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;letter-spacing:-.04em}
+.stat-value.fast{color:var(--green)}
+.stat-value.slow{color:var(--red)}
+.stat-note{font-size:11px;color:var(--gray);margin-top:8px}
+.table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--light-gray);margin:18px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;text-align:left}
+th{background:var(--black);color:var(--white);font-weight:800;padding:13px 14px;white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid var(--light-gray);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#f8f8f6}
+td:first-child{font-weight:700}
+.change{font-weight:900}
+.minus{color:var(--green)}
+.plus{color:var(--red)}
+.zero{color:var(--gray)}
+.table-caption{font-size:11px;color:var(--gray);margin-top:8px}
+.result-box{border:1px solid var(--light-gray);background:var(--white);padding:23px;margin:20px 0}
+.result-box.dark{background:var(--black);color:var(--white);border-color:var(--black)}
+.result-box.dark .muted{color:#bbb}
+.highlight{background:var(--lime);color:var(--black);font-weight:900;padding:2px 5px}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.analysis-card{background:var(--white);border:1px solid var(--light-gray);padding:20px}
+.analysis-card .number{font-size:28px;font-weight:900;display:block;margin:8px 0}
+.analysis-card p{font-size:13px;color:#555;margin:0}
+.bar-comparison{margin:20px 0;padding:22px;background:var(--white);border:1px solid var(--light-gray)}
+.bar-row{margin:17px 0}
+.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;margin-bottom:7px}
+.bar-track{height:13px;background:#e8e8e5;overflow:hidden}
+.bar-fill{height:100%;background:var(--black)}
+.bar-fill.lime{background:#b5ca24}
+.bar-fill.red{background:#777}
+.note{background:#ededeb;padding:20px 22px;border-left:4px solid #888;font-size:13px;margin:20px 0}
+.note strong{display:block;margin-bottom:7px}
+.source-list{padding-left:20px;font-size:13px;color:#555}
+.source-list li{margin-bottom:8px}
+footer{background:var(--black);color:#ccc;padding:35px 24px}
+.footer-inner{max-width:900px;margin:auto}
+.footer-logo{color:var(--white);font-weight:900;font-size:17px;margin-bottom:14px}
+.disclaimer{font-size:11px;line-height:1.9;color:#aaa;margin-bottom:20px}
+.copyright{border-top:1px solid #444;padding-top:16px;font-size:11px;color:#888}
+@media (max-width:600px){main{padding:30px 17px 55px}.header-inner{padding:16px 17px}h1{font-size:27px}h2{font-size:21px}.conclusion{padding:22px 19px}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:15px 17px}.stat-value{font-size:27px}.analysis-grid{grid-template-columns:1fr}.result-box{padding:18px}}
+</style><!-- shirokuro-meta:start (build_site_meta.py) -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="AI研究部 白黒ラボ" href="https://ai-kenkyubu.com/shirokuro-lab/feed.xml">
+<meta property="og:title" content="生ごみ処理機は助成金で元が取れるか？ ごみ袋は最大でも年1,022円だった｜白黒ラボ">
+<meta property="og:description" content="鎌倉市の助成（電動75%・上限3万円）と有料ごみ袋1リットル2円で計算すると、生ごみ500gが毎日丸ごと消えても袋代は年1,022円しか浮かず、電気代とフィルター代の年11,335〜19,390円に届きませんでした。におい対策としての値段は1日約42〜64円です。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.com/shirokuro-lab/report-037.html">
+<meta property="og:site_name" content="AI研究部 白黒ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-037.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="670">
+<meta property="og:image:alt" content="生ごみ処理機は助成金で元が取れるか？ ごみ袋は最大でも年1,022円だった">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-037.jpg">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-19">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"生ごみ処理機は助成金で元が取れるか？ ごみ袋は最大でも年1,022円だった","description":"鎌倉市の助成（電動75%・上限3万円）と有料ごみ袋1リットル2円で計算すると、生ごみ500gが毎日丸ごと消えても袋代は年1,022円しか浮かず、電気代とフィルター代の年11,335〜19,390円に届きませんでした。におい対策としての値段は1日約42〜64円です。","image":["https://ai-kenkyubu.com/shirokuro-lab/og-report-037.jpg"],"author":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/"},"publisher":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/","logo":{"@type":"ImageObject","url":"https://ai-kenkyubu.com/shirokuro-lab/header.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-kenkyubu.com/shirokuro-lab/report-037.html"},"inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"AI研究部 白黒ラボ","url":"https://ai-kenkyubu.com/shirokuro-lab/"},"datePublished":"2026-12-19","dateModified":"2026-12-19","articleSection":"買い物・スペック"}</script>
+<!-- shirokuro-meta:end -->
+</head><body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.com/portal/">← AI研究部ポータル TOPへ</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a></div></header>
+<main>
+<div class="report-meta"><span class="report-label">REPORT 037</span><span class="category">#買い物・スペック</span><span class="category">2026.12.19</span></div>
+<h1>生ごみ処理機は助成金で元が取れるか？ ごみ袋は最大でも年1,022円だった</h1>
+<p class="lead">助成金が3万円も出るなら、生ごみ処理機はごみ袋代で元が取れるのではないか。そう思って、助成とごみ袋の両方の数字が公式ページでそろう鎌倉市を物差しに、メーカー公式価格の電動乾燥式で計算しました。結論を先に言うと、袋の値段が安すぎました。</p>
+<div class="conclusion"><span class="conclusion-label">VERIFICATION RESULT</span>
+<p>鎌倉市の指定収集袋は<strong>1リットルあたり2円</strong>です。生ごみ500gは約1.4リットルなので、乾燥で丸ごと消えたと仮定しても、浮く袋代は<strong>1日最大2.8円、1年で1,022円</strong>でした。同じ500gを乾かす電気代は1回19〜26円で、電気代だけで袋代の7〜9倍かかります。<br><br>本体55,000円の機種は助成3万円で自己負担25,000円まで下がりますが、<span class="highlight">毎年の収支が最初からマイナスなので、回収年数というものが存在しませんでした。</span>電気代と脱臭フィルター代を足すと年11,335〜19,390円、袋代を引いても年10,313〜18,368円の持ち出しです。<br><br>ただし、これは「買う意味がない」という結果ではありません。本体代まで含めて5年で割ると<strong>1日約42〜64円</strong>で、これは節約の値段ではなく、夏の台所からにおいとコバエと液だれを消す値段でした。その値段に納得できるかどうかで答えが分かれる買い物です。</p></div>
+<div class="stats">
+<div class="stat"><span class="stat-label">袋代の節約（上限・年）</span><span class="stat-value">1,022円</span><div class="stat-note">500gが毎日丸ごと消えた場合</div></div>
+<div class="stat"><span class="stat-label">電気代＋フィルター（年）</span><span class="stat-value slow">1.1〜1.9万円</span><div class="stat-note">1日1回・500gの運転</div></div>
+<div class="stat"><span class="stat-label">5年で割った1日あたり</span><span class="stat-value">約42〜64円</span><div class="stat-note">助成後の本体代込み</div></div>
+</div>
+
+<section><span class="section-no">01 / THE UPPER BOUND</span><h2>「丸ごと消える」という上限で計算しても届かなかった</h2>
+<p>乾燥式は水分を飛ばすので、残りかすは残ります。減る割合は中身で大きく変わるため、今回は処理機にいちばん有利な置き方をしました。入れた生ごみが袋から丸ごと消える、という上限です。実際の節約は必ずこれより小さくなります。</p>
+<p>物差しにした鎌倉市では、指定収集袋が5リットル10円から40リットル80円まで、どのサイズでも1リットル2円にそろっています。市自身が「1リットルあたり2円の手数料で設定しています」と説明している数字です。札幌市も40リットル80円で同じ2円でした。有料化した自治体の中でも高い側の水準で、それでも1リットル2円です。</p>
+<div class="table-wrap"><table><thead><tr><th>1日の生ごみ</th><th>体積の目安</th><th>袋代の節約（上限・日）</th><th>同・年</th><th>電気代（1回）</th></tr></thead><tbody>
+<tr><td>300g</td><td>約0.8リットル</td><td>約1.7円</td><td>約613円</td><td>19〜26円</td></tr>
+<tr><td>500g</td><td>約1.4リットル</td><td class="change">2.8円</td><td class="change">1,022円</td><td>19〜26円</td></tr>
+<tr><td>1,000g</td><td>約2.8リットル</td><td>5.6円</td><td>2,044円</td><td>33〜52円</td></tr>
+</tbody></table></div>
+<p class="table-caption">※体積はシマ PPC-15の仕様（マックスモード約500gで約1.4リットル、約1,000gで約2.8リットル）から。電気代は同仕様の公表値で、ハーフモード約19〜26円、マックスモード約33〜52円です。</p>
+<p>量を増やしても逆転しません。生ごみが2倍になれば袋代の節約も2倍になりますが、電気代もほぼ比例して増えるからです。釣り合うには、電気代だけでも袋の手数料が1リットル約14〜19円、フィルター代まで入れると約22〜38円必要でした。今の2円の7倍から19倍です。ごみ袋がそこまで値上がりする前提は、現実の計算には置けません。</p>
+<div class="note"><strong>無料の自治体では、節約は0円です</strong>指定袋があっても手数料を含まない地域や、透明袋でよい地域では、袋代の節約は袋そのものの値段だけになります。上の1,022円は「有料化自治体の高い側」で計算した上限なので、多くの家庭ではもっと小さい数字になります。</div>
+</section>
+
+<section><span class="section-no">02 / SUBSIDY</span><h2>助成金は本体代を大きく下げますが、毎年の収支は変えません</h2>
+<p>鎌倉市の助成は電動型が購入費の75%、非電動型が90%で、どちらも1台3万円が上限です。メーカーの公式オーダーシートにある価格で自己負担を出すと、こうなりました。</p>
+<div class="table-wrap"><table><thead><tr><th>機種（公式価格）</th><th>本体</th><th>助成</th><th>自己負担</th></tr></thead><tbody>
+<tr><td>シマ パリパリキュー PPC-15</td><td>55,000円</td><td>30,000円（上限）</td><td class="change">25,000円</td></tr>
+<tr><td>シマ パリパリキュー ライト PCL-35</td><td>30,360円</td><td>22,770円（75%）</td><td class="change">7,590円</td></tr>
+<tr><td>脱臭フィルター2個入（PPC-15用）</td><td>6,600円</td><td>対象外</td><td>6,600円</td></tr>
+</tbody></table></div>
+<p class="table-caption">※送料やポイント充当分は入れていません。鎌倉市は本体価格＋消費税＋送料が対象で、ポイントを充てた分は対象外、申請は購入日から6か月以内です。自治体ごとに率も上限も違うため、お住まいの自治体の公式ページで確認してください。</p>
+<p>助成の効き方が大きいのは確かで、ライト機種なら自己負担は7,590円まで下がります。それでも回収の計算が成立しないのは、運転するたびに赤字が積み上がるからです。PPC-15を1日1回500gで回すと、電気代は年6,935〜9,490円。脱臭フィルターは1個3,300円で交換目安が約4〜9か月なので、年4,400〜9,900円かかります。フィルター代が電気代と同じくらい大きいのは、買う前に見落としやすいところでした。</p>
+<div class="analysis-grid">
+<div class="analysis-card"><span class="category">5年間の総額（500g・毎日）</span><span class="number">約7.7万〜11.7万円</span><p>自己負担25,000円＋運転費5年分から、袋代の節約5,110円を引いた金額です。故障や買い替えは入れていません。</p></div>
+<div class="analysis-card"><span class="category">1日あたりに直すと</span><span class="number">約42〜64円</span><p>においの出ない台所と、ごみ出しの軽さに払う値段として見ると、判断しやすい大きさになります。</p></div>
+<div class="analysis-card"><span class="category">2日に1回に減らすと</span><span class="number">運転費はほぼ半分</span><p>ただし、たまった生ごみを置いておく時間が増えます。におい対策として買うなら、本来の目的とぶつかる使い方です。</p></div>
+<div class="analysis-card"><span class="category">乾燥物の肥料としての価値</span><span class="number">金額に入れていません</span><p>家庭菜園で使うなら肥料代の一部は浮きますが、量と使い道で幅が大きすぎるため、見出しの計算からは外しました。</p></div>
+</div>
+</section>
+
+<section><span class="section-no">03 / NON-ELECTRIC</span><h2>袋代で回収できる可能性があるのは、電気を使わない側でした</h2>
+<p>コンポストなどの非電動型は、鎌倉市では助成率が90%まで上がります。電気代もフィルター代もかからないので、こちらは初めて回収の計算が成立します。</p>
+<p>500gを毎日処理できて袋から丸ごと消えるなら、5年の袋代の上限は5,110円です。助成後の自己負担がこれを下回るのは、本体が35,110円までの非電動型でした。鎌倉市が代表例として挙げるコンポスト型は4,000〜40,000円程度なので、その範囲の大半が入ります。1万円の容器なら自己負担は1,000円で、袋代の上限だけ見れば1年ほどで並ぶ計算です。</p>
+<p>ただ、これは上限同士の比べ方です。実際には堆肥が残り、使い切れない分は結局ごみに出ることもあります。基材や微生物資材を買い足す型なら、その分だけ回収は遠のきます。置き場所と、虫やにおいとの付き合い方も、電動式とは別の条件になります。お金だけなら非電動型、手間とにおいの確実さなら電動式、という分かれ方でした。</p>
+</section>
+
+<section><span class="section-no">04 / NOTES &amp; SOURCES</span><h2>前提・注意点</h2>
+<ul class="source-list">
+<li>袋代の節約は「入れた生ごみが丸ごと消える」上限です。乾燥物や堆肥が残る分、実際の節約はこれより小さくなります。上限でも届かないことを示すための置き方です。</li>
+<li>生ごみの体積は仕様表の目安から取りました。水切り具合や中身で、同じ500gでも袋の占め方は変わります。</li>
+<li>電気代はメーカー仕様の公表値（電力料金目安単価での計算）です。契約単価が高い家庭や、冬場の低い室温では増えます。</li>
+<li>助成の率・上限・対象・期限は自治体ごとに違い、予算で締め切ることもあります。購入前に公式ページで確認してください。ここでは鎌倉市を物差しに使いました。</li>
+<li>本体の故障、買い替え、廃棄の費用は入れていません。5年という期間も寿命の保証ではなく、割って見るための置き方です。</li>
+</ul>
+<p>助成金は本体代を半分以下にしてくれますが、ごみ袋1リットル2円という安さの前では、節約で取り返す道が最初からありませんでした。生ごみ処理機は節約家電ではなく、1日数十円で台所の不快を買い取る家電だった。それが今回、上限で数えて見えた結果です。</p>
+</section>
+<!-- sources:start --><section class="src-box" data-sources="1"><h2>出典と加工の有無</h2><p>他人の文章・図表・画像は転載していません。価格・仕様・制度の入力と、AI研究部の計算を分けています。</p><style>.src-box{max-width:880px;margin:32px auto;padding:20px 22px;border:1px solid #ddd;border-radius:12px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}.src-box table{width:100%;border-collapse:collapse}.src-box th,.src-box td{border-top:1px solid #e5e5e5;padding:8px 6px;text-align:left;vertical-align:top}@media(max-width:640px){.src-box{font-size:13px;padding:14px}}</style><table><thead><tr><th>出典名</th><th>URL</th><th>閲覧日・時点</th><th>加工の有無</th></tr></thead><tbody>
+<tr><td>鎌倉市「生ごみ処理機購入費助成制度」（電動75%・非電動90%・上限3万円）</td><td><a href="https://www.city.kamakura.kanagawa.jp/gomi/josei.html">https://www.city.kamakura.kanagawa.jp/gomi/josei.html</a></td><td>2026年12月19日</td><td>自己負担額はAI研究部が加工して作成</td></tr>
+<tr><td>鎌倉市「家庭系ごみの有料化について」（指定収集袋 40リットル80円ほか）</td><td><a href="https://www.city.kamakura.kanagawa.jp/gomi/kobetsu-zenshi.html">https://www.city.kamakura.kanagawa.jp/gomi/kobetsu-zenshi.html</a></td><td>2026年12月19日</td><td>1リットル2円への換算はAI研究部が加工して作成</td></tr>
+<tr><td>鎌倉市 よくある質問（手数料は1リットルあたり2円）</td><td><a href="https://www.city.kamakura.kanagawa.jp/qa/gomi/yuryouka/yuryouka0005n.html">https://www.city.kamakura.kanagawa.jp/qa/gomi/yuryouka/yuryouka0005n.html</a></td><td>2026年12月19日</td><td>加工なし</td></tr>
+<tr><td>鎌倉市「代表的な生ごみ処理機の種類と特徴」（コンポスト型の価格帯）</td><td><a href="https://www.city.kamakura.kanagawa.jp/gomi/shoriki1.html">https://www.city.kamakura.kanagawa.jp/gomi/shoriki1.html</a></td><td>2026年12月19日</td><td>加工なし</td></tr>
+<tr><td>札幌市「指定ごみ袋について」（40リットル5枚400円）</td><td><a href="https://www.city.sapporo.jp/s066/41603.html">https://www.city.sapporo.jp/s066/41603.html</a></td><td>2026年12月19日</td><td>1枚80円への換算はAI研究部が加工して作成</td></tr>
+<tr><td>シマ株式会社 公式オーダーシート（PPC-15 55,000円、PCL-35 30,360円、フィルター2個入6,600円）</td><td><a href="https://www.parisparis.jp/pdf/ordersheet.pdf">https://www.parisparis.jp/pdf/ordersheet.pdf</a></td><td>2026年12月19日</td><td>加工なし</td></tr>
+<tr><td>ヨドバシ.com PPC-15-WH 商品スペック（処理量・電気代の仕様値）</td><td><a href="https://www.yodobashi.com/product/100000001009563293/">https://www.yodobashi.com/product/100000001009563293/</a></td><td>2026年12月19日</td><td>年額換算はAI研究部が加工して作成。仕様の数点のみ参照</td></tr>
+<tr><td>ヨドバシ.com 交換用脱臭フィルター PPC-15-AC33（交換目安 約4〜9か月）</td><td><a href="https://www.yodobashi.com/product/100000001009563291">https://www.yodobashi.com/product/100000001009563291</a></td><td>2026年12月19日</td><td>年額換算はAI研究部が加工して作成</td></tr>
+</tbody></table></section><!-- sources:end --></main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div>
+<p class="disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+<div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+</body></html>
