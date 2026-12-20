@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="東京電力の夜トク8・夜トク12が安くなるかは、料金表ではなく自分の家の夜間割合で決まります。月の使用量と夜に使う割合を入れると、従量電灯B・スタンダードSとの差と、損益分岐の夜間割合をその場で計算します。2026年11月1日以降の公式単価使用。">
 <!-- 公開時に有効化: <link rel="canonical" href="https://ai-kenkyubu.com/shirokuro-lab/denki-yorutoku-calc.html"> -->
-<title>夜トク8・12は本当に安い？自分の夜間割合で損益分岐を計算するシート｜白黒ラボ</title>
+<title>夜トク8・12 損益分岐 計算｜あなたの使用量で夜間割合何%から安くなるか｜白黒ラボ</title>
 <style>
 :root{--bg:#f7f7f5;--white:#fff;--black:#171717;--gray:#666;--lime:#E8FF47;--border:#deded9;--good:#0a6b2d;--bad:#a33}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.85;font-size:15px}
@@ -32,7 +32,7 @@ a{color:inherit}
 </style><!-- shirokuro-meta:start (build_site_meta.py) -->
 <meta name="robots" content="max-image-preview:large">
 <link rel="alternate" type="application/rss+xml" title="AI研究部 白黒ラボ" href="https://ai-kenkyubu.com/shirokuro-lab/feed.xml">
-<meta property="og:title" content="夜トク8・12は本当に安い？自分の夜間割合で損益分岐を計算するシート｜白黒ラボ">
+<meta property="og:title" content="夜トク8・12 損益分岐 計算｜あなたの使用量で夜間割合何%から安くなるか｜白黒ラボ">
 <meta property="og:description" content="東京電力の夜トク8・夜トク12が安くなるかは、料金表ではなく自分の家の夜間割合で決まります。月の使用量と夜に使う割合を入れると、従量電灯B・スタンダードSとの差と、損益分岐の夜間割合をその場で計算します。2026年11月1日以降の公式単価使用。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ai-kenkyubu.com/shirokuro-lab/denki-yorutoku-calc.html">
@@ -41,18 +41,19 @@ a{color:inherit}
 <meta property="og:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-denki-yorutoku-calc.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="670">
-<meta property="og:image:alt" content="夜トク8・12は本当に安い？自分の夜間割合で損益分岐を計算するシート">
+<meta property="og:image:alt" content="夜トク8・12 損益分岐 計算｜あなたの使用量で夜間割合何%から安くなるか">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-denki-yorutoku-calc.jpg">
 <meta property="article:published_time" content="2026-12-20">
 <meta property="article:modified_time" content="2026-12-20">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"夜トク8・12は本当に安い？自分の夜間割合で損益分岐を計算するシート","description":"東京電力の夜トク8・夜トク12が安くなるかは、料金表ではなく自分の家の夜間割合で決まります。月の使用量と夜に使う割合を入れると、従量電灯B・スタンダードSとの差と、損益分岐の夜間割合をその場で計算します。2026年11月1日以降の公式単価使用。","image":["https://ai-kenkyubu.com/shirokuro-lab/og-denki-yorutoku-calc.jpg"],"author":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/"},"publisher":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/","logo":{"@type":"ImageObject","url":"https://ai-kenkyubu.com/shirokuro-lab/header.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-kenkyubu.com/shirokuro-lab/denki-yorutoku-calc.html"},"inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"AI研究部 白黒ラボ","url":"https://ai-kenkyubu.com/shirokuro-lab/"},"datePublished":"2026-12-20","dateModified":"2026-12-20"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"夜トク8・12 損益分岐 計算｜あなたの使用量で夜間割合何%から安くなるか","description":"東京電力の夜トク8・夜トク12が安くなるかは、料金表ではなく自分の家の夜間割合で決まります。月の使用量と夜に使う割合を入れると、従量電灯B・スタンダードSとの差と、損益分岐の夜間割合をその場で計算します。2026年11月1日以降の公式単価使用。","image":["https://ai-kenkyubu.com/shirokuro-lab/og-denki-yorutoku-calc.jpg"],"author":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/"},"publisher":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/","logo":{"@type":"ImageObject","url":"https://ai-kenkyubu.com/shirokuro-lab/header.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-kenkyubu.com/shirokuro-lab/denki-yorutoku-calc.html"},"inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"AI研究部 白黒ラボ","url":"https://ai-kenkyubu.com/shirokuro-lab/"},"datePublished":"2026-12-20","dateModified":"2026-12-20"}</script>
 <!-- shirokuro-meta:end -->
 </head><body>
 <div class="portal-bar"><a href="https://ai-kenkyubu.com/portal/">← AI研究部 ポータルへ</a>　<a href="./index.html">白黒ラボ</a></div>
 <main>
 <span class="tag">CALCULATION SHEET</span>
 <h1>夜トク8・12が安くなるかどうかは、料金表ではなく「夜に何割使うか」で決まる</h1>
+<p class="small">料金の確認日：2026年12月19日（2026年11月1日以降の東京電力公式単価。出典と前提は末尾にまとめています）</p>
 
 <p>白黒ラボの<a href="./report-013.html">REPORT 013</a>で試算したところ、月300kWhの家庭では、東京電力エナジーパートナーの夜トク8が従量電灯Bより安くなるのは、夜間（23時〜翌7時）の割合が約79%を超えた場合だけでした。夜間割合20%では月1,936円高く、50%でも949円高い、という結果です。</p>
 <p>ただし分岐は固定の数字ではありません。使用量が多い家ほど下がり、契約アンペアと夜トク側の契約電力でも動きます。料金表を並べた記事では自分の家がどちら側か分からないので、このページでは順位を付けず、あなたの数字を入れて分岐そのものを出します。分岐に届かなければ、今のプランのままが正解です。</p>
@@ -103,7 +104,7 @@ a{color:inherit}
 <ul>
 <li><strong>単価そのもの。</strong><a href="./report-021.html">REPORT 021</a>の試算では、月400kWhの世帯で電力量単価が2円/kWh下がると年9,600円の差になり、冷蔵庫とエアコンの買い替え合計（年約7,750〜9,300円）と同程度か、それ以上でした。時間帯を動かすより、単価のほうが効く家は多いはずです。</li>
 <li><strong>契約アンペア。</strong>10Aあたり392.06円です。ブレーカーが落ちたことが一度もないなら、下げられる余地があるかもしれません。ただし下げすぎると同時に使える家電が減るので、ここは生活の実態と相談してください。</li>
-<li><strong>大きな消費電力の家電の時間。</strong>加湿器は方式で1シーズン10,490円の差（REPORT 028（取り下げ済み））、就寝8時間の暖房は電気毛布約4.9円に対してエアコン約134円（<a href="./report-014.html">REPORT 014</a>）でした。プランの分岐に届かない家でも、こちらはそのまま効きます。</li>
+<li><strong>大きな消費電力の家電の時間。</strong>就寝8時間の暖房は電気毛布約4.9円に対してエアコン約134円（<a href="./report-014.html">REPORT 014</a>）でした。プランの分岐に届かない家でも、こちらはそのまま効きます。</li>
 </ul>
 
 <h2>よくある質問</h2>
@@ -125,6 +126,13 @@ a{color:inherit}
 <li>計算に含めていないもの：燃料費調整額、再生可能エネルギー発電促進賦課金、口座振替割引、ポイント、紙の検針票・振込用紙の手数料、まったく使わない月の基本料金半額。実際の請求額はこのシートの金額より大きくなります。比べているのは差と分岐です。</li>
 <li>検算：REPORT 013の公表値（月300kWh・40Aで従量電灯B 11,711円、夜トク8は夜間20%で13,647円・50%で12,660円・80%で11,674円、分岐約79%／月400kWhで約64%／月600kWh・夜間60%で月約719円安い）を、このシートの計算式がそのまま再現することを確認済みです。</li>
 <li>料金は改定されます。2026年11月1日にも基本料金が大きく上がりました。申し込む前に、公式ページで今の単価を必ず確かめてください。</li>
+</ul>
+<h2>関連するレポートとシート</h2>
+<ul>
+<li><a href="./report-013.html">REPORT 013｜深夜電力プランは本当にお得か？</a>（このシートの根拠）</li>
+<li><a href="./report-021.html">REPORT 021｜電力会社の見直しと家電の省エネ買い替え、年間節約額が大きいのはどっち？</a></li>
+<li><a href="./sim-calc.html">格安SIM 乗り換えの計算シート</a></li>
+<li><a href="./tools.html">計算シートの一覧</a>／<a href="./archive.html">検証レポート一覧</a></li>
 </ul>
 </main>
 <footer><div class="in">AI研究部 白黒ラボ<br>AIを使用して運営しています。価格・料金は調査時点のものです。試算は入力した条件による概算で、実際の損得は契約内容によって変わります。特定のサービス・商品を推奨するものではありません。<br>© 2026 AI研究部 白黒ラボ</div></footer>
@@ -182,4 +190,5 @@ function calc(){
 }
 document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));calc();
 }
-</script></body></html>
+</script><script data-goatcounter="https://ai-kenkyubu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

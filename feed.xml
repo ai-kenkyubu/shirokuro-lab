@@ -6,7 +6,16 @@
 <atom:link href="https://ai-kenkyubu.com/shirokuro-lab/feed.xml" rel="self" type="application/rss+xml"/>
 <description>日常の「なんとなく損している気がする問題」を、一次データとリアルな試算で検証する白黒ラボの更新フィード。お金・買い物・時間・生活の通説を、損益分岐の数字まで出して公開しています。</description>
 <language>ja</language>
-<lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0900</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0900</lastBuildDate>
+<item>
+<title>自炊中心と中食・外食中心、食費は月29,000円違う計算だった。でも1食23分で答えが入れ替わります｜白黒ラボ</title>
+<link>https://ai-kenkyubu.com/shirokuro-lab/report-039.html</link>
+<guid isPermaLink="true">https://ai-kenkyubu.com/shirokuro-lab/report-039.html</guid>
+<pubDate>Sun, 20 Dec 2026 00:00:00 +0900</pubDate>
+<category>お金・節約</category>
+<enclosure url="https://ai-kenkyubu.com/shirokuro-lab/og-report-039.jpg" length="131018" type="image/jpeg"/>
+<description>1人90食のモデル（自炊300円・調理食品650円・外食900円は明示した予算仮定）では、自炊中心33,500円と中食・外食中心62,500円で現金の差は月29,000円。調理時間を令和8年度最低賃金の全国加重平均1,177円で換算すると、境目は1食あたり22.7分（約23分）でした。</description>
+</item>
 <item>
 <title>年末年始の高速渋滞、帰りを1日ずらすと何分得か？ 9か所中5か所は0分だった｜白黒ラボ</title>
 <link>https://ai-kenkyubu.com/shirokuro-lab/report-038.html</link>
@@ -17,11 +26,11 @@
 <description>NEXCO各社などの公式渋滞予測（2026年12月1日）から、1月2日と3日の両方に20km以上の渋滞が出る上りの同じボトルネック9か所を比べると、ピークの遅れが変わらない場所が5か所、最大でも30分でした。一方、同じ日に渋滞の時間帯の外へ通過時刻を移すと、公式の回避例では35〜165分縮みます。</description>
 </item>
 <item>
-<title>夜トク8・12は本当に安い？自分の夜間割合で損益分岐を計算するシート｜白黒ラボ</title>
+<title>夜トク8・12 損益分岐 計算｜あなたの使用量で夜間割合何%から安くなるか｜白黒ラボ</title>
 <link>https://ai-kenkyubu.com/shirokuro-lab/denki-yorutoku-calc.html</link>
 <guid isPermaLink="true">https://ai-kenkyubu.com/shirokuro-lab/denki-yorutoku-calc.html</guid>
 <pubDate>Sun, 20 Dec 2026 00:00:00 +0900</pubDate>
-<enclosure url="https://ai-kenkyubu.com/shirokuro-lab/og-denki-yorutoku-calc.jpg" length="79953" type="image/jpeg"/>
+<enclosure url="https://ai-kenkyubu.com/shirokuro-lab/og-denki-yorutoku-calc.jpg" length="86139" type="image/jpeg"/>
 <description>東京電力の夜トク8・夜トク12が安くなるかは、料金表ではなく自分の家の夜間割合で決まります。月の使用量と夜に使う割合を入れると、従量電灯B・スタンダードSとの差と、損益分岐の夜間割合をその場で計算します。2026年11月1日以降の公式単価使用。</description>
 </item>
 <item>
@@ -43,11 +52,11 @@
 <description>2026年11月の消費者物価指数でうるち米は前年同月比−33.2%でしたが、総合への寄与度は−0.25で、電気代+10.2%の+0.39に届きませんでした。率と家計への効き方がずれる理由と、自宅で判定できる分岐（コメ購入額が電気代の約19%）を計算。</description>
 </item>
 <item>
-<title>格安SIMは自分の明細で計算してから決める｜払ってよい月額の上限を出すシート｜白黒ラボ</title>
+<title>格安SIM 乗り換え 計算｜明細から払ってよい月額の上限を出すシート｜白黒ラボ</title>
 <link>https://ai-kenkyubu.com/shirokuro-lab/sim-calc.html</link>
 <guid isPermaLink="true">https://ai-kenkyubu.com/shirokuro-lab/sim-calc.html</guid>
 <pubDate>Sat, 19 Dec 2026 00:00:00 +0900</pubDate>
-<enclosure url="https://ai-kenkyubu.com/shirokuro-lab/og-sim-calc.jpg" length="85472" type="image/jpeg"/>
+<enclosure url="https://ai-kenkyubu.com/shirokuro-lab/og-sim-calc.jpg" length="76735" type="image/jpeg"/>
 <description>格安SIMへの乗り換えが得になるかは、明細の4つの数字で決まります。払ってよい月額の上限を計算してから、全社の料金表を読むための計算シートです。</description>
 </item>
 <item>

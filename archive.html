@@ -200,7 +200,7 @@
         <div class="section-number">ARCHIVE / RESEARCH REPORT</div>
         <h1 class="section-title">過去の記事</h1>
         <p class="section-lead">
-          白黒ラボの検証レポート全28本を、新しい順にまとめています。前提条件と計算式をすべて公開。あなたの生活スタイルに当てはめて判断できる検証記事です。
+          白黒ラボの検証レポート全29本を、新しい順にまとめています。前提条件と計算式をすべて公開。あなたの生活スタイルに当てはめて判断できる検証記事です。
         </p>
       </div>
     </section>
@@ -209,6 +209,15 @@
     <section class="archive-list">
       <div class="container">
         <div class="arc-grid">
+
+        <a href="report-039.html" class="arc-card f-money">
+          <span class="arc-thumb arc-symbol">¥</span>
+          <span class="arc-body">
+            <span class="report-meta"><span class="field-chip">お金・節約</span><span class="report-date">2026年12月20日</span><span class="arc-no">REPORT 039</span></span>
+            <h3>自炊中心と中食・外食中心、食費は月29,000円違う計算だった。でも1食23分で答えが入れ替わります</h3>
+            <p>90食モデル（1食の予算は仮定）では現金の差は月29,000円。でも調理時間を最低賃金1,177円で換算すると、境目は1食22.7分（約23分）で答えが入れ替わりました</p>
+          </span>
+        </a>
 
         <a href="report-038.html" class="arc-card f-time">
           <span class="arc-thumb arc-symbol">↗</span>
@@ -495,5 +504,16 @@
     </div>
   </footer>
 
+<script>
+// 検証領域カードからの ?field= で一覧を絞る（JSが無い場合は全件表示のまま）
+(function(){var f=new URLSearchParams(location.search).get('field');
+var names={money:'お金・節約',shopping:'買い物・スペック',time:'時間・タイパ',life:'生活の通説'};
+if(!names[f])return;var n=0;
+document.querySelectorAll('.arc-card').forEach(function(c){if(c.classList.contains('f-'+f)){n++}else{c.style.display='none'}});
+var lead=document.querySelector('.archive-hero .section-lead');
+if(lead)lead.innerHTML='「'+names[f]+'」のレポート'+n+'本だけを表示しています。<a href="archive.html">全件を見る →</a>';
+})();
+</script>
+<script data-goatcounter="https://ai-kenkyubu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

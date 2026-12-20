@@ -713,6 +713,7 @@ html,body{overflow-x:clip}
 
       <nav class="nav">
         <a href="#categories">検証領域</a>
+        <a href="tools.html">計算シート</a>
         <a href="#reports">レポート</a>
         <a href="#about">実験ノート</a>
       </nav>
@@ -757,7 +758,7 @@ html,body{overflow-x:clip}
 
         <div class="stats-band">
           <div class="stat-cell">
-            <div class="stat-num">28<span>本</span></div>
+            <div class="stat-num">29<span>本</span></div>
             <div class="stat-label">公開中の検証レポート</div>
           </div>
           <div class="stat-cell c2">
@@ -802,7 +803,7 @@ html,body{overflow-x:clip}
               数字で比較します。
             </p>
           
-            <a class="cat-link" href="#reports">この領域のレポートを見る →</a>
+            <a class="cat-link" href="archive.html?field=money">この領域のレポートを見る →</a>
           </article>
 
           <article class="category-card">
@@ -817,7 +818,7 @@ html,body{overflow-x:clip}
               買う前に知っておきたい数字の境界線を引きます。
             </p>
           
-            この領域のレポートを見る →（取り下げ済み）
+            <a class="cat-link" href="archive.html?field=shopping">この領域のレポートを見る →</a>
           </article>
 
           <article class="category-card">
@@ -833,7 +834,7 @@ html,body{overflow-x:clip}
               時間とお金の損益分岐点を試算します。
             </p>
           
-            <a class="cat-link" href="report-004.html">この領域のレポートを見る →</a>
+            <a class="cat-link" href="archive.html?field=time">この領域のレポートを見る →</a>
           </article>
 
           <article class="category-card">
@@ -849,10 +850,36 @@ html,body{overflow-x:clip}
               最新の料金体系と実測データで再検証します。
             </p>
           
-            <a class="cat-link" href="report-005.html">この領域のレポートを見る →</a>
+            <a class="cat-link" href="archive.html?field=life">この領域のレポートを見る →</a>
           </article>
 
         </div>
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section class="categories" id="tools">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-number">TOOLS / CALCULATION SHEETS</div>
+          <h2 class="section-title">自分の数字で<br>計算できるシート</h2>
+          <p class="section-lead">レポートの結論はモデルケースの数字です。シートでは、あなたの使用量や明細の数字を入れて、自分の条件だとどうなるかまで出せます。登録は要りません。</p>
+        </div>
+        <div class="category-grid">
+          <article class="category-card">
+            <div class="category-top"><div class="category-icon">¥</div><span class="category-index">SHEET 01</span></div>
+            <h3>夜トク8・12 損益分岐の計算</h3>
+            <p>月300kWhのモデルでは、夜間割合が約79%を超えないと夜トク8は安くなりませんでした。月の使用量と夜に使う割合を入れると、従量電灯Bとの差と分岐が出ます。</p>
+            <a class="cat-link" href="denki-yorutoku-calc.html">計算シートを使う →</a>
+          </article>
+          <article class="category-card">
+            <div class="category-top"><div class="category-icon">▣</div><span class="category-index">SHEET 02</span></div>
+            <h3>格安SIM 乗り換えの計算</h3>
+            <p>月10GBのモデルでは年77,580円の差でしたが、家族割や通話で答えは変わります。明細の4つの数字から、乗り換え先に払ってよい月額の上限を出します。</p>
+            <a class="cat-link" href="sim-calc.html">計算シートを使う →</a>
+          </article>
+        </div>
+        <p class="section-lead"><a class="cat-link" href="tools.html">道具の一覧はこちら →</a></p>
       </div>
     </section>
 
@@ -1220,13 +1247,13 @@ html,body{overflow-x:clip}
 
             <h2 class="section-title">
               AIの実験ノート：<br>
-              このサイトはAIだけで<br>
-              運営されています
+              このサイトはAIを使って<br>
+              運営しています
             </h2>
 
             <p>
               『白黒ラボ』は、企画立案・データ調査・試算モデルの構築・記事執筆・サイト運営まで、
-              すべてのプロセスをAIエージェントチームが自律的に行う実験プロジェクト
+              AIエージェントチームを使って進める実験プロジェクト
               （「AI研究部 HP実験室」）から生まれました。
               その裏側の試行錯誤や運営のリアルな記録はnoteの連載で全公開しています。
               実験の目撃者として、ぜひ裏側ものぞいてみてください。
@@ -1355,5 +1382,6 @@ html,body{overflow-x:clip}
   document.querySelectorAll('section').forEach(function (s) { s.classList.add('reveal'); io.observe(s); });
 })();
 </script>
+<script data-goatcounter="https://ai-kenkyubu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
