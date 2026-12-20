@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXCO各社などの公式渋滞予測（2026年12月1日）から、1月2日と3日の両方に20km以上の渋滞が出る上りの同じボトルネック9か所を比べると、ピークの遅れが変わらない場所が5か所、最大でも30分でした。一方、同じ日に渋滞の時間帯の外へ通過時刻を移すと、公式の回避例では35〜165分縮みます。"><link rel="canonical" href="https://ai-kenkyubu.com/shirokuro-lab/report-038.html">
+<title>年末年始の高速渋滞、帰りを1日ずらすと何分得か？ 9か所中5か所は0分だった｜白黒ラボ</title><style>
+:root{--black:#171717;--gray:#666;--light-gray:#e8e8e5;--bg:#f7f7f5;--white:#fff;--lime:#E8FF47;--green:#405000;--red:#8b3434}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);padding:11px 20px;text-align:center}
+.portal-bar a{color:var(--lime);text-decoration:none;font-size:14px;font-weight:800;letter-spacing:.04em}
+.site-header{background:var(--white);border-bottom:1px solid var(--light-gray)}
+.header-inner{max-width:1080px;margin:auto;padding:20px 24px}
+.logo{font-size:18px;font-weight:900;letter-spacing:.04em;text-decoration:none}
+.logo span{display:block;font-size:10px;color:var(--gray);letter-spacing:.12em;font-weight:600}
+main{max-width:900px;margin:0 auto;padding:42px 24px 80px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.report-label{background:var(--black);color:var(--lime);padding:4px 11px;font-size:11px;font-weight:900;letter-spacing:.12em}
+.category{font-size:12px;color:var(--gray);font-weight:700}
+h1{font-size:clamp(27px,5vw,43px);line-height:1.45;letter-spacing:-.035em;font-weight:900;margin:0 0 24px}
+.lead{color:#555;font-size:15px;line-height:2;margin-bottom:32px}
+.conclusion{background:var(--black);color:var(--white);padding:27px 30px;margin:30px 0 46px;border-left:6px solid var(--lime)}
+.conclusion-label{display:inline-block;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:12px}
+.conclusion p{margin:0;font-size:15px;line-height:2}
+.conclusion strong{color:var(--lime);font-size:21px}
+h2{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.5;margin:0 0 20px}
+h3{font-size:17px;font-weight:900;margin:0 0 12px}
+section{margin:0 0 48px}
+.section-no{display:block;color:#888;font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:5px}
+.section-intro{color:var(--gray);margin:-8px 0 20px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 40px}
+.stat{background:var(--white);border:1px solid var(--light-gray);padding:20px 15px}
+.stat-label{font-size:11px;font-weight:700;color:var(--gray);display:block;margin-bottom:8px}
+.stat-value{display:block;font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;letter-spacing:-.04em}
+.stat-value.fast{color:var(--green)}
+.stat-value.slow{color:var(--red)}
+.stat-note{font-size:11px;color:var(--gray);margin-top:8px}
+.table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--light-gray);margin:18px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;text-align:left}
+th{background:var(--black);color:var(--white);font-weight:800;padding:13px 14px;white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid var(--light-gray);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#f8f8f6}
+td:first-child{font-weight:700}
+.change{font-weight:900}
+.minus{color:var(--green)}
+.plus{color:var(--red)}
+.zero{color:var(--gray)}
+.table-caption{font-size:11px;color:var(--gray);margin-top:8px}
+.result-box{border:1px solid var(--light-gray);background:var(--white);padding:23px;margin:20px 0}
+.result-box.dark{background:var(--black);color:var(--white);border-color:var(--black)}
+.result-box.dark .muted{color:#bbb}
+.highlight{background:var(--lime);color:var(--black);font-weight:900;padding:2px 5px}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.analysis-card{background:var(--white);border:1px solid var(--light-gray);padding:20px}
+.analysis-card .number{font-size:28px;font-weight:900;display:block;margin:8px 0}
+.analysis-card p{font-size:13px;color:#555;margin:0}
+.bar-comparison{margin:20px 0;padding:22px;background:var(--white);border:1px solid var(--light-gray)}
+.bar-row{margin:17px 0}
+.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;margin-bottom:7px}
+.bar-track{height:13px;background:#e8e8e5;overflow:hidden}
+.bar-fill{height:100%;background:var(--black)}
+.bar-fill.lime{background:#b5ca24}
+.bar-fill.red{background:#777}
+.note{background:#ededeb;padding:20px 22px;border-left:4px solid #888;font-size:13px;margin:20px 0}
+.note strong{display:block;margin-bottom:7px}
+.source-list{padding-left:20px;font-size:13px;color:#555}
+.source-list li{margin-bottom:8px}
+footer{background:var(--black);color:#ccc;padding:35px 24px}
+.footer-inner{max-width:900px;margin:auto}
+.footer-logo{color:var(--white);font-weight:900;font-size:17px;margin-bottom:14px}
+.disclaimer{font-size:11px;line-height:1.9;color:#aaa;margin-bottom:20px}
+.copyright{border-top:1px solid #444;padding-top:16px;font-size:11px;color:#888}
+@media (max-width:600px){main{padding:30px 17px 55px}.header-inner{padding:16px 17px}h1{font-size:27px}h2{font-size:21px}.conclusion{padding:22px 19px}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:15px 17px}.stat-value{font-size:27px}.analysis-grid{grid-template-columns:1fr}.result-box{padding:18px}}
+</style><!-- shirokuro-meta:start (build_site_meta.py) -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="AI研究部 白黒ラボ" href="https://ai-kenkyubu.com/shirokuro-lab/feed.xml">
+<meta property="og:title" content="年末年始の高速渋滞、帰りを1日ずらすと何分得か？ 9か所中5か所は0分だった｜白黒ラボ">
+<meta property="og:description" content="NEXCO各社などの公式渋滞予測（2026年12月1日）から、1月2日と3日の両方に20km以上の渋滞が出る上りの同じボトルネック9か所を比べると、ピークの遅れが変わらない場所が5か所、最大でも30分でした。一方、同じ日に渋滞の時間帯の外へ通過時刻を移すと、公式の回避例では35〜165分縮みます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.com/shirokuro-lab/report-038.html">
+<meta property="og:site_name" content="AI研究部 白黒ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-038.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="670">
+<meta property="og:image:alt" content="年末年始の高速渋滞、帰りを1日ずらすと何分得か？ 9か所中5か所は0分だった">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-038.jpg">
+<meta property="article:published_time" content="2026-12-20">
+<meta property="article:modified_time" content="2026-12-20">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"年末年始の高速渋滞、帰りを1日ずらすと何分得か？ 9か所中5か所は0分だった","description":"NEXCO各社などの公式渋滞予測（2026年12月1日）から、1月2日と3日の両方に20km以上の渋滞が出る上りの同じボトルネック9か所を比べると、ピークの遅れが変わらない場所が5か所、最大でも30分でした。一方、同じ日に渋滞の時間帯の外へ通過時刻を移すと、公式の回避例では35〜165分縮みます。","image":["https://ai-kenkyubu.com/shirokuro-lab/og-report-038.jpg"],"author":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/"},"publisher":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/","logo":{"@type":"ImageObject","url":"https://ai-kenkyubu.com/shirokuro-lab/header.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-kenkyubu.com/shirokuro-lab/report-038.html"},"inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"AI研究部 白黒ラボ","url":"https://ai-kenkyubu.com/shirokuro-lab/"},"datePublished":"2026-12-20","dateModified":"2026-12-20","articleSection":"時間・タイパ"}</script>
+<!-- shirokuro-meta:end -->
+</head><body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.com/portal/">← AI研究部ポータル TOPへ</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a></div></header>
+<main>
+<div class="report-meta"><span class="report-label">REPORT 038</span><span class="category">#時間・タイパ</span><span class="category">2026.12.20</span></div>
+<h1>年末年始の高速渋滞、帰りを1日ずらすと何分得か？ 9か所中5か所は0分だった</h1>
+<p class="lead">年末年始の帰省でよく聞く工夫は「ピークの日を避ける」と「出発時刻をずらす」の二つです。では、それぞれ何分ぶん効くのでしょうか。高速道路各社が12月1日に出した公式の渋滞予測を使い、渋滞の長さではなく「通常より何分余計にかかるか」でそろえて、自分たちで比べ直しました。日をずらす効き目は、思っていたよりずっと小さかったです。</p>
+<div class="conclusion"><span class="conclusion-label">VERIFICATION RESULT</span>
+<p>1月2日と3日の両方に20km以上の渋滞が予測される上りの同じボトルネックは9か所ありました。ピーク時の遅れ（通常時との差）を比べると、<strong>5か所は1日ずらしても0分しか変わらず</strong>、残りも15分が3か所、最大で30分（中央道 小仏トンネル付近）でした。中央値は0分です。<br><br>一方、同じ日のまま渋滞の時間帯の外へ通過時刻を移すと、公式が示す回避例9件では<span class="highlight">区間の所要時間が35〜165分縮みました</span>。復旧工事の対面通行がある九州道 八代IC付近の165分を除いても、35〜95分です。<br><br>つまりこの年末年始の上りでは、休みを1日動かすより、その日の通過時刻を動かすほうが、運転時間だけ見れば数倍効く計算でした。ただし時刻をずらす代償は睡眠や現地で過ごす時間に出ます。何分と引き換えに何を差し出すのかは、家庭ごとに答えが分かれるところです。</p></div>
+<div class="stats">
+<div class="stat"><span class="stat-label">帰りを1日ずらした差（中央値）</span><span class="stat-value slow">0分</span><div class="stat-note">上り9か所中5か所が同値</div></div>
+<div class="stat"><span class="stat-label">通過時刻を外した差</span><span class="stat-value">35〜95分</span><div class="stat-note">対面通行の特殊区間を除く公式回避例</div></div>
+<div class="stat"><span class="stat-label">10km以上の渋滞（11日間）</span><span class="stat-value">248回</span><div class="stat-note">下り94回・上り154回</div></div>
+</div>
+
+<section><span class="section-no">01 / SHIFT THE DAY</span><h2>1月2日から3日へ。同じ場所の遅れは、ほとんど動きませんでした</h2>
+<p>公式予測の対象は12月25日から1月4日までの11日間で、10km以上の渋滞は上下線合計248回（下り94回、上り154回）。昨年度の実績222回より26回多い一方、30km以上は12回から5回へ減る見込みです。昨年度の実績には事故による渋滞が含まれ、今回の予測には含まれていないので、この増減はそのまま「今年のほうが混む」とは読めません。</p>
+<p>比べ方で大事なのは、全国の回数ではなく、自分の通る場所の遅れです。そこで別紙1の「最大渋滞長20km以上」の一覧から、1月2日と3日の両方に同じボトルネックが出る上り9か所を取り出し、ピーク時の増加分（通常時との差）を並べました。</p>
+<div class="table-wrap"><table><thead><tr><th>上りのボトルネック</th><th>1月2日の遅れ</th><th>1月3日の遅れ</th><th>1日ずらした差</th></tr></thead><tbody>
+<tr><td>中央道 小仏トンネル付近</td><td>約95分</td><td>約65分</td><td class="change">30分</td></tr>
+<tr><td>東北道 加須IC付近</td><td>約50分</td><td>約35分</td><td class="change">15分</td></tr>
+<tr><td>関越道 坂戸西スマートIC付近</td><td>約55分</td><td>約40分</td><td class="change">15分</td></tr>
+<tr><td>九州道 広川IC先付近</td><td>約60分</td><td>約45分</td><td class="change">15分</td></tr>
+<tr><td>東名 綾瀬スマートIC付近／都夫良野トンネル付近</td><td>各約35分</td><td>各約35分</td><td>0分</td></tr>
+<tr><td>東名阪 鈴鹿IC付近</td><td>約40分</td><td>約40分</td><td>0分</td></tr>
+<tr><td>中国道 宝塚西トンネル付近</td><td>約65分</td><td>約65分</td><td>0分</td></tr>
+<tr><td>九州道 八代IC付近（対面通行）</td><td>約160分</td><td>約160分</td><td>0分</td></tr>
+</tbody></table></div>
+<p class="table-caption">※遅れは別紙1の「ピーク時−通常時」。通過所要時間は5分単位で切り上げた公表値です。場所によっては渋滞区間の始点が日で少し変わるため、まったく同じ距離の比較ではない点も含めて読んでください。</p>
+<p>下りも似た形でした。東名 綾瀬スマートIC付近の遅れは12月30日が約45分で、12月25日・28日・29日と1月2日はどれも約35分。いちばん混む日を外しても差は10分です。関越道 高坂SA付近も12月30日の約35分に対して29日が約25分で、やはり10分でした。</p>
+<div class="note"><strong>「20km以上の一覧に無い日」は、渋滞が無い日ではありません</strong>1月4日のように一覧から消える日は、20kmに届かないというだけです。10km台の渋滞は残りえます。今回の0分という結果は「ピークの2日間のあいだでずらす」場合の話で、期間の端まで大きく動かせば話は変わります。</div>
+</section>
+
+<section><span class="section-no">02 / SHIFT THE HOUR</span><h2>時刻のほうは、同じ日でも1時間以上動きました</h2>
+<p>別紙2には、特に長い渋滞9件について、ピークの所要時間と、渋滞の時間帯の前後に通過した場合の所要時間が並んでいます。差を取るとこうなりました。</p>
+<div class="table-wrap"><table><thead><tr><th>区間（公式の回避例）</th><th>ピーク</th><th>時間帯の外</th><th>縮む時間</th></tr></thead><tbody>
+<tr><td>中央道上り 大月IC→八王子JCT（1月2日、11時前／23時以降）</td><td>約2時間</td><td>約25分</td><td class="change">95分</td></tr>
+<tr><td>名神下り 草津JCT→京都南IC（12月30日、14時前／19時以降）</td><td>約1時間40分</td><td>約15分</td><td class="change">85分</td></tr>
+<tr><td>名神上り 高槻JCT→大津IC（1月2日、9時前／21時以降）</td><td>約1時間40分</td><td>約20分</td><td class="change">80分</td></tr>
+<tr><td>関越道上り 藤岡JCT→鶴ヶ島IC（1月2日、14時前／翌0時以降）</td><td>約1時間30分</td><td>約30分</td><td class="change">60分</td></tr>
+<tr><td>東名下り 東京IC→綾瀬スマートIC（12月30日、6時前／18時以降）</td><td>約1時間</td><td>約15分</td><td class="change">45分</td></tr>
+<tr><td>九州道上り 人吉IC→八代IC（1月2日、9時前／翌0時以降）</td><td>約3時間10分</td><td>約25分</td><td class="change">165分</td></tr>
+</tbody></table></div>
+<p class="table-caption">※別紙2はIC間の所要時間のため、別紙1の渋滞区間の数字とは一致しない場合があります。九州道は令和8年熊本地震の復旧工事で宇城氷川スマートIC〜八代IC間が対面通行規制中という特殊事情があり、ほかの区間と同列には置けません。</p>
+<p>ここで見落としやすいのは、ずらす幅そのものの大きさです。中央道上りで95分を取り戻すには、大月ICの通過を11時より前か23時以降へ移す必要があります。ピークの14〜21時から見れば、予定を3〜9時間動かして1時間半を買い戻す計算です。名神下りの旧山科BS付近は渋滞の時間帯が14〜19時と短く、2時間ほど前倒しすれば85分に届くので、同じ「時刻をずらす」でも場所で交換比率がかなり違いました。</p>
+<div class="analysis-grid">
+<div class="analysis-card"><span class="category">交換比率がよい場所</span><span class="number">名神・旧山科</span><p>渋滞は14〜19時の5時間。ピーク16時から2時間前倒しで、遅れ約85分をほぼ消せます。</p></div>
+<div class="analysis-card"><span class="category">幅が要る場所</span><span class="number">東名・綾瀬（下り）</span><p>6〜18時と長く続きます。45分の短縮に、朝6時前か夕方18時以降という大きな移動が要ります。</p></div>
+<div class="analysis-card"><span class="category">長さと遅れは比例しません</span><span class="number">40kmで約55分</span><p>最長の関越道上り40kmの遅れは約55分。20kmの名神・旧山科は約85分でした。キロ数より分で見るほうが予定は立てやすそうです。</p></div>
+<div class="analysis-card"><span class="category">20km以上の遅れ（全36件）</span><span class="number">中央値45分</span><p>下り10件の中央値は35分、上り26件は52.5分。見出しの長さほど、遅れは極端ではありませんでした。</p></div>
+</div>
+</section>
+
+<section><span class="section-no">03 / WHAT IT COSTS</span><h2>取り戻す分と、差し出すもの</h2>
+<p>数字だけなら、答えは「日より時刻」でした。ただ、時刻を外すということは、暗いうちに出るか、現地の滞在を短くするか、深夜に帰り着くかのどれかを選ぶことでもあります。95分の短縮のために睡眠を3時間削れば、運転は短くなっても安全の余裕は減ります。公式資料も、全席シートベルトとこまめな休憩、渋滞後尾への追突注意を呼びかけています。</p>
+<p>料金の面では、この期間は休日割引が適用されません。公式の説明は「渋滞の激化を避けるため」で、土日だから3割引きになる前提で予算を組むとずれます。高速道路周遊パスも12月26日から1月4日が販売除外期間です。</p>
+<p>現実的な落としどころは、ボトルネックごとに決まります。名神・旧山科のように渋滞の幅が狭い場所では、昼食の場所を前後で入れ替える程度の調整でも効きそうです。東名・綾瀬のように12時間続く場所では、45分のために予定全体を作り替えるより、遅れを織り込んで休憩を先に決めておくほうが合う家庭も多いかもしれません。どちらが良いかは、削れるのが睡眠なのか、現地の時間なのかで変わります。</p>
+</section>
+
+<section><span class="section-no">04 / NOTES &amp; SOURCES</span><h2>前提・注意点</h2>
+<ul class="source-list">
+<li>すべて2026年12月1日発表の予測で、実績ではありません。事故や天候で実際の渋滞は変わります。出発前と移動中は日本道路交通情報センターや各社の最新の交通情報を確認してください。</li>
+<li>「遅れ」は公式のピーク時と通常時の差です。通過所要時間は5分単位で切り上げられているため、15分程度の差には丸めの影響も入ります。</li>
+<li>9か所の比較は、両日とも20km以上の一覧に載った上りのボトルネックだけが対象です。片方の日にしか出ない場所や、20km未満の渋滞は数えていません。</li>
+<li>区間ごとの数字は、その区間だけの話です。長距離では渋滞を複数回くぐることもあり、合計の遅れは経路で変わります。</li>
+<li>九州道 八代IC付近は、別紙1（1月2日17時）と別紙3（同15時）でピーク時刻の表記が違います。所要時間の約180分と遅れ約160分は両方で一致していたため、本文では時間の差だけを使いました。</li>
+</ul>
+<p>「ピークの日を避ければ楽になる」という通説は、少なくとも1月2日と3日のあいだでは、9か所中5か所で0分でした。効くのは時刻のほうで、それも場所ごとに交換比率が違います。予定を動かす前に、自分の通るボトルネックの「分」を見る。それが今回、公式予測を並べ直して見えた結果です。</p>
+<p>移動の時間つながりでは、<a href="report-029.html">東京湾アクアラインの時間帯別料金の計算</a>と<a href="report-033.html">2027年3月JRダイヤ改正で速くなる区間・遅くなる区間</a>も同じ物差しで検証しています。</p>
+</section>
+<!-- sources:start --><section class="src-box" data-sources="1"><h2>出典と加工の有無</h2><p>他人の文章・図表・画像は転載していません。予測の入力は高速道路各社の公式発表で、日と時刻の比較・中央値などの計算はAI研究部が行いました。</p><style>.src-box{max-width:880px;margin:32px auto;padding:20px 22px;border:1px solid #ddd;border-radius:12px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}.src-box table{width:100%;border-collapse:collapse}.src-box th,.src-box td{border-top:1px solid #e5e5e5;padding:8px 6px;text-align:left;vertical-align:top}@media(max-width:640px){.src-box{font-size:13px;padding:14px}}</style><table><thead><tr><th>出典名</th><th>URL</th><th>閲覧日・時点</th><th>加工の有無</th></tr></thead><tbody>
+<tr><td>東日本・中日本・西日本・本州四国連絡高速道路、（公財）日本道路交通情報センター「年末年始期間の高速道路における渋滞予測について」（2026年12月1日、248回・休日割引の不適用）</td><td><a href="https://www.e-nexco.co.jp/pressroom/head_office/2026/1201/00016899.html">https://www.e-nexco.co.jp/pressroom/head_office/2026/1201/00016899.html</a></td><td>2026年12月20日</td><td>加工なし（回数・制度の事実のみ）</td></tr>
+<tr><td>同発表の全文PDF（別紙1 最大20km以上の一覧、別紙2 回避例、別紙3 九州道対面通行規制）</td><td><a href="https://www.e-nexco.co.jp/pressroom/cms_assets/pressroom/2026/12/01e/pdf.pdf">https://www.e-nexco.co.jp/pressroom/cms_assets/pressroom/2026/12/01e/pdf.pdf</a></td><td>2026年12月20日</td><td>同じボトルネックの日別比較、回避例の差、全36件の中央値はAI研究部が加工して作成。表は結論に必要な行だけに絞っています</td></tr>
+<tr><td>同 別紙1「主な渋滞発生予測（最大渋滞長20km以上）」</td><td><a href="https://www.e-nexco.co.jp/pressroom/cms_assets/pressroom/2026/12/01e/01.pdf">https://www.e-nexco.co.jp/pressroom/cms_assets/pressroom/2026/12/01e/01.pdf</a></td><td>2026年12月20日</td><td>ピーク時と通常時の差の集計はAI研究部が加工して作成</td></tr>
+</tbody></table></section><!-- sources:end --></main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div>
+<p class="disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+<div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+</body></html>
