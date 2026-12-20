@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="1人90食のモデル（自炊300円・調理食品650円・外食900円は明示した予算仮定）では、自炊中心33,500円と中食・外食中心62,500円で現金の差は月29,000円。調理時間を令和8年度最低賃金の全国加重平均1,177円で換算すると、境目は1食あたり22.7分（約23分）でした。"><link rel="canonical" href="https://ai-kenkyubu.com/shirokuro-lab/report-039.html">
+<meta property="og:title" content="自炊中心と中食・外食中心、食費は月29,000円違う計算だった。でも1食23分で答えが入れ替わります"><meta property="og:description" content="1人90食のモデル（自炊300円・調理食品650円・外食900円は明示した予算仮定）では、自炊中心33,500円と中食・外食中心62,500円で現金の差は月29,000円。調理時間を令和8年度最低賃金の全国加重平均1,177円で換算すると、境目は1食あたり22.7分（約23分）でした。"><meta property="og:type" content="article"><meta property="og:url" content="https://ai-kenkyubu.com/shirokuro-lab/report-039.html"><meta property="og:image" content="https://ai-kenkyubu.com/shirokuro-lab/header.webp">
+<title>自炊中心と中食・外食中心、食費は月29,000円違う計算だった。でも1食23分で答えが入れ替わります｜白黒ラボ</title><style>
+:root{--black:#171717;--gray:#666;--light-gray:#e8e8e5;--bg:#f7f7f5;--white:#fff;--lime:#E8FF47;--green:#405000;--red:#8b3434}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);padding:11px 20px;text-align:center}
+.portal-bar a{color:var(--lime);text-decoration:none;font-size:14px;font-weight:800;letter-spacing:.04em}
+.site-header{background:var(--white);border-bottom:1px solid var(--light-gray)}
+.header-inner{max-width:1080px;margin:auto;padding:20px 24px}
+.logo{font-size:18px;font-weight:900;letter-spacing:.04em;text-decoration:none}
+.logo span{display:block;font-size:10px;color:var(--gray);letter-spacing:.12em;font-weight:600}
+main{max-width:900px;margin:0 auto;padding:42px 24px 80px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.report-label{background:var(--black);color:var(--lime);padding:4px 11px;font-size:11px;font-weight:900;letter-spacing:.12em}
+.category{font-size:12px;color:var(--gray);font-weight:700}
+h1{font-size:clamp(27px,5vw,43px);line-height:1.45;letter-spacing:-.035em;font-weight:900;margin:0 0 24px}
+.lead{color:#555;font-size:15px;line-height:2;margin-bottom:32px}
+.conclusion{background:var(--black);color:var(--white);padding:27px 30px;margin:30px 0 46px;border-left:6px solid var(--lime)}
+.conclusion-label{display:inline-block;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:12px}
+.conclusion p{margin:0;font-size:15px;line-height:2}
+.conclusion strong{color:var(--lime);font-size:21px}
+h2{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.5;margin:0 0 20px}
+h3{font-size:17px;font-weight:900;margin:0 0 12px}
+section{margin:0 0 48px}
+.section-no{display:block;color:#888;font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:5px}
+.section-intro{color:var(--gray);margin:-8px 0 20px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 40px}
+.stat{background:var(--white);border:1px solid var(--light-gray);padding:20px 15px}
+.stat-label{font-size:11px;font-weight:700;color:var(--gray);display:block;margin-bottom:8px}
+.stat-value{display:block;font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;letter-spacing:-.04em}
+.stat-value.fast{color:var(--green)}
+.stat-value.slow{color:var(--red)}
+.stat-note{font-size:11px;color:var(--gray);margin-top:8px}
+.table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--light-gray);margin:18px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;text-align:left}
+th{background:var(--black);color:var(--white);font-weight:800;padding:13px 14px;white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid var(--light-gray);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#f8f8f6}
+td:first-child{font-weight:700}
+.change{font-weight:900}
+.minus{color:var(--green)}
+.plus{color:var(--red)}
+.zero{color:var(--gray)}
+.table-caption{font-size:11px;color:var(--gray);margin-top:8px}
+.result-box{border:1px solid var(--light-gray);background:var(--white);padding:23px;margin:20px 0}
+.result-box.dark{background:var(--black);color:var(--white);border-color:var(--black)}
+.result-box.dark .muted{color:#bbb}
+.highlight{background:var(--lime);color:var(--black);font-weight:900;padding:2px 5px}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.analysis-card{background:var(--white);border:1px solid var(--light-gray);padding:20px}
+.analysis-card .number{font-size:28px;font-weight:900;display:block;margin:8px 0}
+.analysis-card p{font-size:13px;color:#555;margin:0}
+.bar-comparison{margin:20px 0;padding:22px;background:var(--white);border:1px solid var(--light-gray)}
+.bar-row{margin:17px 0}
+.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;margin-bottom:7px}
+.bar-track{height:13px;background:#e8e8e5;overflow:hidden}
+.bar-fill{height:100%;background:var(--black)}
+.bar-fill.lime{background:#b5ca24}
+.bar-fill.red{background:#777}
+.note{background:#ededeb;padding:20px 22px;border-left:4px solid #888;font-size:13px;margin:20px 0}
+.note strong{display:block;margin-bottom:7px}
+.source-list{padding-left:20px;font-size:13px;color:#555}
+.source-list li{margin-bottom:8px}
+footer{background:var(--black);color:#ccc;padding:35px 24px}
+.footer-inner{max-width:900px;margin:auto}
+.footer-logo{color:var(--white);font-weight:900;font-size:17px;margin-bottom:14px}
+.disclaimer{font-size:11px;line-height:1.9;color:#aaa;margin-bottom:20px}
+.copyright{border-top:1px solid #444;padding-top:16px;font-size:11px;color:#888}
+@media (max-width:600px){main{padding:30px 17px 55px}.header-inner{padding:16px 17px}h1{font-size:27px}h2{font-size:21px}.conclusion{padding:22px 19px}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:15px 17px}.stat-value{font-size:27px}.analysis-grid{grid-template-columns:1fr}.result-box{padding:18px}}
+</style></head><body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.com/portal/">← AI研究部ポータル TOPへ</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a></div></header>
+<main>
+<div class="report-meta"><span class="report-label">REPORT 039</span><span class="category">#お金・節約</span><span class="category">2026.12.20</span></div>
+<h1>自炊中心と中食・外食中心、食費は月29,000円違う計算だった。でも1食23分で答えが入れ替わります</h1>
+<p class="lead">自炊は安い、はだいたい本当だと思います。ただ、買い物と調理と片付けの時間を値段に直したら、まだ同じ答えになるのでしょうか。コンビニ各社の値段を集めることはせず、1食の予算を仮定として明示したモデルを自分たちで計算し、総務省の家計調査と厚生労働省の最低賃金で物差しを確かめました。</p>
+<div class="conclusion"><span class="conclusion-label">VERIFICATION RESULT</span>
+<p>1人・1日3食×30日の90食で、自炊300円／調理食品（弁当や惣菜など）650円／外食900円と置くと、自炊中心は月33,500円、中食・外食中心は月62,500円。<strong>現金の差は月29,000円</strong>でした。<br><br>この差を、自炊が増える65食ぶんの時間で割ると、境目は<span class="highlight">1食あたり22.7分（約23分）</span>です。まとめ調理で1食10〜15分に収まるなら時間込みでも自炊中心が下回り、都度30分かけると中食・外食中心のほうが下回る計算でした。安さの正体は料理の上手さより、1回で何食分作るかでした。</p></div>
+<div class="stats">
+<div class="stat"><span class="stat-label">現金の差（中央モデル）</span><span class="stat-value">月29,000円</span><div class="stat-note">33,500円 対 62,500円</div></div>
+<div class="stat"><span class="stat-label">時間込みの境目</span><span class="stat-value slow">約23分／食</span><div class="stat-note">境目22.7分・時給1,177円で換算</div></div>
+<div class="stat"><span class="stat-label">単身世帯の食料（実績）</span><span class="stat-value">49,321円</span><div class="stat-note">家計調査2025年・贈答用含む</div></div>
+</div>
+<section><span class="section-no">01 / THE MODEL</span><h2>まず、仮定と実績を分けます</h2>
+<p>大事な断りから書きます。300円・650円・900円は、どこかの店で集めた値段ではありません。計算の物差しとして置いた1食の予算仮定です。公的統計には「コンビニ中心の1食いくら」という数字が無いので、家計調査の分類に合わせて「調理食品」と呼び、金額は仮定だと切り分けました。自分の1食が違う人は、あとの感度表で読み替えてください。</p>
+<div class="table-wrap"><table><thead><tr><th>90食の内訳</th><th>自炊</th><th>調理食品</th><th>外食</th><th>月の現金</th></tr></thead><tbody>
+<tr><td>自炊中心</td><td>75食×300円</td><td>10食×650円</td><td>5食×900円</td><td class="change">33,500円</td></tr>
+<tr><td>中食・外食中心</td><td>10食×300円</td><td>50食×650円</td><td>30食×900円</td><td class="change">62,500円</td></tr>
+</tbody></table></div>
+<p>実績のほうも見ておきます。総務省「家計調査報告（家計収支編）2025年平均結果の概要」では、単身世帯の食料は月49,321円（他の世帯への贈答品などを含む）、二人以上の世帯（平均2.87人）は94,895円で、うち調理食品13,580円、外食16,563円でした。1人あたりに直すと食料は約33,064円、調理食品と外食を合わせて約10,503円です。私たちのモデルには間食・飲料・酒類・贈答用が入っていないので、実績とそのまま比べるものではありません。ただ、自炊中心33,500円が単身平均より下、中食・外食中心62,500円が上という並びは、桁としては外れていなさそうです。</p>
+</section>
+<section><span class="section-no">02 / TIME</span><h2>時間を値段に直すと、23分で入れ替わります</h2>
+<p>二つの暮らしで違うのは自炊65食ぶんです。厚生労働省の令和8年度地域別最低賃金の全国加重平均は1,177円です。2026年10月1日から12月2日までの間に順次発効し、確認日（12月20日）時点では発効済みでした。自分の時間にいくらの値段を付けるかは人によりますが、ここでは下限の物差しとしてこの額を使いました。</p>
+<div class="table-wrap"><table><thead><tr><th>自炊1食の時間（買い物・調理・片付けを割った分）</th><th>月で増える時間</th><th>時間の値段</th><th>現金29,000円との差し引き</th></tr></thead><tbody>
+<tr><td>10分（作り置き中心）</td><td>10.8時間</td><td>12,751円</td><td class="change">自炊が16,249円下回る</td></tr>
+<tr><td>15分</td><td>16.3時間</td><td>19,126円</td><td class="change">自炊が9,874円下回る</td></tr>
+<tr><td>20分</td><td>21.7時間</td><td>25,502円</td><td class="change">自炊が3,498円下回る</td></tr>
+<tr><td>約23分（境目22.7分）</td><td>24.9時間</td><td>29,327円</td><td>ほぼ互角</td></tr>
+<tr><td>30分（都度調理）</td><td>32.5時間</td><td>38,252円</td><td class="change">中食・外食が9,252円下回る</td></tr>
+<tr><td>40分</td><td>43.3時間</td><td>51,003円</td><td class="change">中食・外食が22,003円下回る</td></tr>
+</tbody></table></div>
+<p class="table-caption">※境目は 29,000円 ÷（65食×1,177円÷60分）＝22.7分。約23分の行は23分で計算しています。調理食品や外食にも買いに行く時間はありますが、ここでは差が小さいとして自炊側の増分だけを数えています。</p>
+<p>ここが今回いちばん面白かったところです。4食分を60分で作れば1食15分で、時間込みでも月に9,874円残ります。同じ料理を1食分だけ30分かけて作ると、食材は安くても実質では逆転します。自炊の節約効果は、献立よりロットの大きさで決まる、という結果でした。</p>
+</section>
+<section><span class="section-no">03 / SENSITIVITY</span><h2>1食の予算が違っても、形はあまり変わりません</h2>
+<div class="table-wrap"><table><thead><tr><th>自炊／調理食品／外食の仮定</th><th>自炊中心</th><th>中食・外食中心</th><th>現金の差</th><th>境目</th></tr></thead><tbody>
+<tr><td>250円／650円／900円</td><td>29,750円</td><td>62,000円</td><td>32,250円</td><td>25.3分</td></tr>
+<tr><td>300円／650円／900円（中央）</td><td>33,500円</td><td>62,500円</td><td>29,000円</td><td>22.7分</td></tr>
+<tr><td>400円／650円／900円</td><td>41,000円</td><td>63,500円</td><td>22,500円</td><td>17.6分</td></tr>
+<tr><td>300円／550円／800円</td><td>32,000円</td><td>54,500円</td><td>22,500円</td><td>17.6分</td></tr>
+<tr><td>300円／750円／1,100円</td><td>35,500円</td><td>73,500円</td><td>38,000円</td><td>29.8分</td></tr>
+</tbody></table></div>
+<p>食材に400円かけたり、外食を安く抑えたりすると境目は17.6分まで下がります。逆に外食が1,100円の暮らしでは29.8分まで上がります。どの行でも「作り置きなら自炊、都度30分なら互角から逆転」という形は残りました。</p>
+<p>もちろん、時間の値段は最低賃金だけが正解ではありません。料理が気分転換になる人の30分と、睡眠を削る人の30分は同じ値段ではないはずです。疲れている日に調理食品を買うのは、月に数千円で睡眠を買い戻している計算にもなります。どちらが良いかは、削れるのがお金か時間かで変わるところです。</p>
+</section>
+<section><span class="section-no">04 / NOTES &amp; SOURCES</span><h2>前提・注意点</h2>
+<ul class="source-list">
+<li>1食300円・650円・900円は予算仮定で、店頭価格の収集や他社の試算ではありません。光熱費・調味料の細部・食品ロスは自炊300円の中にざっくり含めた扱いで、個別には積んでいません。</li>
+<li>90食すべてを数える単純モデルです。間食、飲料、酒類、交際の食事は含みません。家計調査の食料にはそれらや贈答用が入るため、金額を直接引き算しないでください。</li>
+<li>世帯人数が増えると、同じ調理時間で食数が増えるので1食あたりの時間は下がり、自炊側に傾きます。今回の約23分（22.7分）は1人暮らしの物差しです。</li>
+<li>最低賃金は時間の下限の物差しです。残業単価などで換算すれば境目はさらに短くなります。</li>
+</ul>
+<p>買い物の単価つながりでは、<a href="report-018.html">同じ商品を単価で比べた検証</a>と<a href="report-022.html">セールのまとめ買いと廃棄リスクの検証</a>も置いています。</p>
+</section>
+<!-- sources:start --><section class="src-box" data-sources="1"><h2>出典と加工の有無</h2><p>他人の文章・図表・画像は転載していません。モデル計算はAI研究部が行い、実績と賃金の入力は公的資料だけを使いました。1食の予算は仮定として本文に明示しています。</p><style>.src-box{max-width:880px;margin:32px auto;padding:20px 22px;border:1px solid #ddd;border-radius:12px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}.src-box table{width:100%;border-collapse:collapse}.src-box th,.src-box td{border-top:1px solid #e5e5e5;padding:8px 6px;text-align:left;vertical-align:top}@media(max-width:640px){.src-box{font-size:13px;padding:14px}}</style><table><thead><tr><th>出典名</th><th>URL</th><th>閲覧日・時点</th><th>加工の有無</th></tr></thead><tbody>
+<tr><td>総務省統計局「家計調査報告（家計収支編）2025年（令和7年）平均結果の概要」（単身世帯の食料49,321円、二人以上世帯94,895円・平均2.87人、調理食品13,580円、外食16,563円）</td><td><a href="https://www.stat.go.jp/data/kakei/sokuhou/tsuki/pdf/fies_gaikyo2025.pdf">https://www.stat.go.jp/data/kakei/sokuhou/tsuki/pdf/fies_gaikyo2025.pdf</a></td><td>2026年12月20日</td><td>同調査（総務省統計局）を加工して作成。1人あたり換算はAI研究部の計算</td></tr>
+<tr><td>厚生労働省「全ての都道府県で地域別最低賃金の改定額が答申されました」（令和8年度、全国加重平均1,177円、2026年9月3日。2026年10月1日〜12月2日に順次発効）</td><td><a href="https://www.mhlw.go.jp/stf/newpage_75950.html">https://www.mhlw.go.jp/stf/newpage_75950.html</a></td><td>2026年12月20日</td><td>同発表（厚生労働省）を加工して作成。時間換算と境目はAI研究部の計算</td></tr>
+<tr><td>1食の予算（自炊300円・調理食品650円・外食900円）と食数の内訳</td><td>―（出典なし・モデルの仮定）</td><td>2026年12月20日</td><td>AI研究部が置いた仮定。店頭価格や他社試算ではありません</td></tr>
+</tbody></table></section><!-- sources:end --></main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div>
+<p class="disclaimer">AIを使用して運営しています。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+<div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+</body></html>
