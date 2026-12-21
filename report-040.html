@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="家計調査2025年の詳細結果表で、単身の勤労者世帯2世帯分（383,046円）と世帯主60歳未満の共働き夫婦のみ世帯（340,773円）を比べると、消費支出の差は月42,273円でした。住居費がその69%を占め、交通・通信は逆に17,908円高くなります。住宅ローン返済を足し直すと差は24,453円に縮みました。"><link rel="canonical" href="https://ai-kenkyubu.com/shirokuro-lab/report-040.html">
+<title>二人で暮らすと生活費は月42,273円下がっていました。ただ、その7割は家賃でした｜白黒ラボ</title><style>
+:root{--black:#171717;--gray:#666;--light-gray:#e8e8e5;--bg:#f7f7f5;--white:#fff;--lime:#E8FF47;--green:#405000;--red:#8b3434}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);padding:11px 20px;text-align:center}
+.portal-bar a{color:var(--lime);text-decoration:none;font-size:14px;font-weight:800;letter-spacing:.04em}
+.site-header{background:var(--white);border-bottom:1px solid var(--light-gray)}
+.header-inner{max-width:1080px;margin:auto;padding:20px 24px}
+.logo{font-size:18px;font-weight:900;letter-spacing:.04em;text-decoration:none}
+.logo span{display:block;font-size:10px;color:var(--gray);letter-spacing:.12em;font-weight:600}
+main{max-width:900px;margin:0 auto;padding:42px 24px 80px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.report-label{background:var(--black);color:var(--lime);padding:4px 11px;font-size:11px;font-weight:900;letter-spacing:.12em}
+.category{font-size:12px;color:var(--gray);font-weight:700}
+h1{font-size:clamp(27px,5vw,43px);line-height:1.45;letter-spacing:-.035em;font-weight:900;margin:0 0 24px}
+.lead{color:#555;font-size:15px;line-height:2;margin-bottom:32px}
+.conclusion{background:var(--black);color:var(--white);padding:27px 30px;margin:30px 0 46px;border-left:6px solid var(--lime)}
+.conclusion-label{display:inline-block;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:12px}
+.conclusion p{margin:0;font-size:15px;line-height:2}
+.conclusion strong{color:var(--lime);font-size:21px}
+h2{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.5;margin:0 0 20px}
+h3{font-size:17px;font-weight:900;margin:0 0 12px}
+section{margin:0 0 48px}
+.section-no{display:block;color:#888;font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:5px}
+.section-intro{color:var(--gray);margin:-8px 0 20px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 40px}
+.stat{background:var(--white);border:1px solid var(--light-gray);padding:20px 15px}
+.stat-label{font-size:11px;font-weight:700;color:var(--gray);display:block;margin-bottom:8px}
+.stat-value{display:block;font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;letter-spacing:-.04em}
+.stat-value.fast{color:var(--green)}
+.stat-value.slow{color:var(--red)}
+.stat-note{font-size:11px;color:var(--gray);margin-top:8px}
+.table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--light-gray);margin:18px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;text-align:left}
+th{background:var(--black);color:var(--white);font-weight:800;padding:13px 14px;white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid var(--light-gray);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#f8f8f6}
+td:first-child{font-weight:700}
+.change{font-weight:900}
+.minus{color:var(--green)}
+.plus{color:var(--red)}
+.zero{color:var(--gray)}
+.table-caption{font-size:11px;color:var(--gray);margin-top:8px}
+.result-box{border:1px solid var(--light-gray);background:var(--white);padding:23px;margin:20px 0}
+.result-box.dark{background:var(--black);color:var(--white);border-color:var(--black)}
+.result-box.dark .muted{color:#bbb}
+.highlight{background:var(--lime);color:var(--black);font-weight:900;padding:2px 5px}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.analysis-card{background:var(--white);border:1px solid var(--light-gray);padding:20px}
+.analysis-card .number{font-size:28px;font-weight:900;display:block;margin:8px 0}
+.analysis-card p{font-size:13px;color:#555;margin:0}
+.bar-comparison{margin:20px 0;padding:22px;background:var(--white);border:1px solid var(--light-gray)}
+.bar-row{margin:17px 0}
+.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;margin-bottom:7px}
+.bar-track{height:13px;background:#e8e8e5;overflow:hidden}
+.bar-fill{height:100%;background:var(--black)}
+.bar-fill.lime{background:#b5ca24}
+.bar-fill.red{background:#777}
+.note{background:#ededeb;padding:20px 22px;border-left:4px solid #888;font-size:13px;margin:20px 0}
+.note strong{display:block;margin-bottom:7px}
+.source-list{padding-left:20px;font-size:13px;color:#555}
+.source-list li{margin-bottom:8px}
+footer{background:var(--black);color:#ccc;padding:35px 24px}
+.footer-inner{max-width:900px;margin:auto}
+.footer-logo{color:var(--white);font-weight:900;font-size:17px;margin-bottom:14px}
+.disclaimer{font-size:11px;line-height:1.9;color:#aaa;margin-bottom:20px}
+.copyright{border-top:1px solid #444;padding-top:16px;font-size:11px;color:#888}
+@media (max-width:600px){main{padding:30px 17px 55px}.header-inner{padding:16px 17px}h1{font-size:27px}h2{font-size:21px}.conclusion{padding:22px 19px}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:15px 17px}.stat-value{font-size:27px}.analysis-grid{grid-template-columns:1fr}.result-box{padding:18px}}
+</style><!-- shirokuro-meta:start (build_site_meta.py) -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="AI研究部 白黒ラボ" href="https://ai-kenkyubu.com/shirokuro-lab/feed.xml">
+<meta property="og:title" content="二人で暮らすと生活費は月42,273円下がっていました。ただ、その7割は家賃でした｜白黒ラボ">
+<meta property="og:description" content="家計調査2025年の詳細結果表で、単身の勤労者世帯2世帯分（383,046円）と世帯主60歳未満の共働き夫婦のみ世帯（340,773円）を比べると、消費支出の差は月42,273円でした。住居費がその69%を占め、交通・通信は逆に17,908円高くなります。住宅ローン返済を足し直すと差は24,453円に縮みました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.com/shirokuro-lab/report-040.html">
+<meta property="og:site_name" content="AI研究部 白黒ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-040.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="670">
+<meta property="og:image:alt" content="二人で暮らすと生活費は月42,273円下がっていました。ただ、その7割は家賃でした">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-040.jpg">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"二人で暮らすと生活費は月42,273円下がっていました。ただ、その7割は家賃でした","description":"家計調査2025年の詳細結果表で、単身の勤労者世帯2世帯分（383,046円）と世帯主60歳未満の共働き夫婦のみ世帯（340,773円）を比べると、消費支出の差は月42,273円でした。住居費がその69%を占め、交通・通信は逆に17,908円高くなります。住宅ローン返済を足し直すと差は24,453円に縮みました。","image":["https://ai-kenkyubu.com/shirokuro-lab/og-report-040.jpg"],"author":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/"},"publisher":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/","logo":{"@type":"ImageObject","url":"https://ai-kenkyubu.com/shirokuro-lab/header.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-kenkyubu.com/shirokuro-lab/report-040.html"},"inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"AI研究部 白黒ラボ","url":"https://ai-kenkyubu.com/shirokuro-lab/"},"datePublished":"2026-12-21","dateModified":"2026-12-21","articleSection":"生活の通説"}</script>
+<!-- shirokuro-meta:end -->
+</head><body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.com/portal/">← AI研究部ポータル TOPへ</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a></div></header>
+<main>
+<div class="report-meta"><span class="report-label">REPORT 040</span><span class="category">#生活の通説</span><span class="category">2026.12.21</span></div>
+<h1>二人で暮らすと生活費は月42,273円下がっていました。ただ、その7割は家賃でした</h1>
+<p class="lead">「結婚すると生活費が安くなる」とよく言われます。家賃も光熱費も一人分で済むのだから、たしかにそうだろうとは思います。ただ、総務省の家計調査でこれを確かめようとすると、最初のところで引っかかります。概要版の「単身世帯」は平均58.6歳で、「二人以上の世帯」は平均2.87人、子どもも含みます。この二つを引いても結婚の話にはなりません。そこで詳細結果表まで降りて、働いている一人暮らしを2世帯分と、世帯主が60歳未満の共働き夫婦のみ世帯を、自分たちで並べ直しました。</p>
+<div class="conclusion"><span class="conclusion-label">VERIFICATION RESULT</span>
+<p>2025年平均で、単身の勤労者世帯の消費支出は月191,523円。2世帯分で383,046円です。共働きの夫婦のみ世帯（世帯主60歳未満）は340,773円で、<strong>差は月42,273円、11.0%</strong>でした。<br><br>中身を開くと、この差の69%は住居費（29,175円）でした。教養娯楽と食料も下がりますが、<span class="highlight">交通・通信は逆に17,908円高くなります</span>。車の関係費が2倍以上になるからです。さらに、住居費には住宅ローンの返済が入っていません。返済を足し直すと、差は24,453円まで縮みました。<br><br>つまり「二人だと安い」は数字の上では出ますが、正体はほぼ「家賃が一軒分になること」でした。光熱費の節約は思ったよりずっと小さく、車を持つ暮らしに変わると、浮いた分の4割ほどがそちらへ出ていきます。</p></div>
+<div class="stats">
+<div class="stat"><span class="stat-label">消費支出の差（単身2世帯 − 夫婦のみ）</span><span class="stat-value">月42,273円</span><div class="stat-note">383,046円 対 340,773円（11.0%）</div></div>
+<div class="stat"><span class="stat-label">うち住居費の差</span><span class="stat-value">29,175円</span><div class="stat-note">差全体の69.0%</div></div>
+<div class="stat"><span class="stat-label">交通・通信は逆方向</span><span class="stat-value slow">+17,908円</span><div class="stat-note">自動車関係費 19,412円→43,276円</div></div>
+</div>
+
+<section><span class="section-no">01 / WHICH HOUSEHOLDS</span><h2>まず、比べる相手をそろえます</h2>
+<p>家計調査の概要版では、単身世帯の消費支出は月173,042円（平均58.6歳）、二人以上の世帯は314,001円（平均2.87人、世帯主60.7歳）です。単身のほうには年金で暮らす高齢の世帯が多く混ざり、二人以上のほうには子どもや親との同居が入ります。これを引き算して「結婚でいくら浮く」と言うのは、さすがに無理があります。</p>
+<p>今回使ったのは詳細結果表です。単身は第2表の勤労者世帯（平均43.3歳、集計226世帯）。夫婦は第3-11表「妻の就業状態，世帯類型別」のうち、世帯主が60歳未満で、夫婦ともに働いていて、世帯は夫婦だけ、という列（世帯主47.5歳、集計365世帯）です。第3-6表の夫婦のみ・勤労者世帯も見ましたが、こちらは世帯主58.2歳、持家率80.7%で、子どもが巣立ったあとの暮らしが中心でした。年齢の近いほうを本線にしています。</p>
+<div class="note"><strong>これは同じ二人の「結婚前と後」ではありません</strong>2025年の時点で別々に暮らしている世帯どうしの平均の比較です。結婚した人としていない人は、収入も住む場所も車の保有ももともと違う可能性があります。数字は「二人の暮らしの平均はこうだった」という記録で、あなたが同居したら必ず42,273円下がるという約束ではありません。</div>
+</section>
+
+<section><span class="section-no">02 / BY CATEGORY</span><h2>減る費目と、減らない費目</h2>
+<div class="table-wrap"><table><thead><tr><th>費目（月）</th><th>単身勤労者 ×2世帯</th><th>共働き夫婦のみ</th><th>差</th></tr></thead><tbody>
+<tr><td>住居</td><td>60,654円</td><td>31,479円</td><td class="change">−29,175円（−48.1%）</td></tr>
+<tr><td>教養娯楽</td><td>48,374円</td><td>32,628円</td><td class="change">−15,746円（−32.6%）</td></tr>
+<tr><td>食料（外食含む）</td><td>91,574円</td><td>81,458円</td><td class="change">−10,116円（−11.0%）</td></tr>
+<tr><td>保健医療</td><td>16,866円</td><td>14,784円</td><td>−2,082円</td></tr>
+<tr><td>光熱・水道</td><td>22,444円</td><td>20,582円</td><td>−1,862円（−8.3%）</td></tr>
+<tr><td>被服及び履物</td><td>11,944円</td><td>11,193円</td><td>−751円</td></tr>
+<tr><td>その他の消費支出</td><td>72,930円</td><td>72,249円</td><td>−681円</td></tr>
+<tr><td>家具・家事用品</td><td>11,702円</td><td>12,046円</td><td>+344円</td></tr>
+<tr><td>交通・通信</td><td>46,420円</td><td>64,328円</td><td class="change">+17,908円（+38.6%）</td></tr>
+<tr><td>消費支出 合計（教育含む）</td><td>383,046円</td><td>340,773円</td><td class="change">−42,273円</td></tr>
+</tbody></table></div>
+<p class="table-caption">※総務省統計局「家計調査（家計収支編）2025年」詳細結果表をもとにAI研究部が加工して作成。費目の合計が消費支出と一致することは検算済みです。教育は単身138円・夫婦26円とほぼゼロなので行を省きました。</p>
+<p>意外だったのは光熱・水道です。基本料金が一軒分になり、お風呂も冷蔵庫も共用になるので、もっと下がるかと思っていました。実際は月1,862円、8.3%だけです。二人の家は広く、在宅の時間帯も長くなりがちで、共用の得が使用量の増え方にかなり食われているようです。通信費も13,886円から12,406円と、小さく下がる程度でした。回線は共用できても、スマートフォンは一人1台のままです。</p>
+<p>食料は10,116円下がりました。内訳では外食が27,634円から21,432円へ減っていて、ここが半分以上です。食材をまとめ買いできる得よりも、外で食べる回数の違いのほうが大きい計算でした。教養娯楽の15,746円も目立ちます。ただ、これは「共用で安くなった」というより、暮らし方そのものが違う可能性が高いところです。節約と呼んでいいのかは、正直なところ分けられません。</p>
+<div class="analysis-grid">
+<div class="analysis-card"><span class="category">車の関係費</span><span class="number">+23,864円</span><p>19,412円から43,276円へ。うち自動車等購入が18,772円を占めます。大きな買い物を平均に均した数字なので、年によって振れます。</p></div>
+<div class="analysis-card"><span class="category">仕送り金</span><span class="number">14,739円</span><p>夫婦のみ世帯の仕送り金は単身2世帯分の8,482円より多いです。子どもが巣立って仕送りをしている世帯が混ざっていることが、ここに出ています。</p></div>
+<div class="analysis-card"><span class="category">1人あたりの消費支出</span><span class="number">170,387円</span><p>夫婦のみ世帯を2人で割った値です。単身勤労者の191,523円との差は21,136円でした。</p></div>
+<div class="analysis-card"><span class="category">外食</span><span class="number">−6,202円</span><p>食料の差10,116円のうち6割が外食でした。家で食べる回数が増えるぶん、食材費のほうはそれほど下がりません。</p></div>
+</div>
+</section>
+
+<section><span class="section-no">03 / THE HOUSE</span><h2>家賃の話は、もう一段あります</h2>
+<p>住居費が29,175円下がると書きましたが、この費目には大事なものが入っていません。持ち家の帰属家賃と、住宅ローンの返済です。単身勤労者の持家率は34.1%で家賃を払っている世帯が56.3%。夫婦のみ世帯は持家率66.7%、家賃を払っているのは31.2%でした。夫婦のほうが家賃を払っていない世帯が多いので、住居費の平均はそのぶん低く出ます。</p>
+<p>家計調査には「土地家屋借金返済」という行が消費支出の外にあります。単身は月7,543円、夫婦のみは32,906円でした。これを足し直すと、単身2世帯398,132円に対して夫婦373,679円で、差は24,453円（6.1%）に縮みます。ローン返済には資産になる元本部分が含まれるので、消費と同列には置けません。ただ、毎月口座から出ていくお金という意味では、42,273円よりこちらのほうが体感に近い家庭も多いかもしれません。</p>
+<p>もう一つ、家賃を払っている世帯だけに割ってみました。平均の家賃地代を支払い世帯の割合で割る概算ですが、単身は約49,800円、夫婦のみは約73,500円です。一軒の家賃そのものは夫婦のほうが2万円以上高い。広い部屋に移るからで、当たり前といえば当たり前です。浮くのは「二軒が一軒になること」だけで、部屋を広くしたぶんはきちんと払っています。</p>
+</section>
+
+<section><span class="section-no">04 / INCOME</span><h2>収入と黒字のほうも見ておきます</h2>
+<p>支出だけ比べると片手落ちなので、収入も並べます。実収入は単身2世帯で773,582円、共働き夫婦のみで753,183円と、むしろ単身側が少し高い計算でした。可処分所得も628,296円対595,872円です。それでも黒字（可処分所得から消費支出を引いた残り）は245,250円対255,098円で夫婦がわずかに上回り、黒字率は39.0%対42.8%でした。支出の小ささが、収入の小ささを埋めて少し余る、という形です。</p>
+<div class="table-wrap"><table><thead><tr><th>月額（2025年平均）</th><th>単身勤労者 ×2</th><th>共働き夫婦のみ</th><th>夫のみ有業・夫婦のみ</th></tr></thead><tbody>
+<tr><td>実収入</td><td>773,582円</td><td>753,183円</td><td>599,377円</td></tr>
+<tr><td>可処分所得</td><td>628,296円</td><td>595,872円</td><td>462,884円</td></tr>
+<tr><td>消費支出</td><td>383,046円</td><td>340,773円</td><td>322,019円</td></tr>
+<tr><td>黒字</td><td>245,250円</td><td>255,098円</td><td>140,865円</td></tr>
+<tr><td>黒字率</td><td>39.0%</td><td>42.8%</td><td>30.4%</td></tr>
+<tr><td>世帯主（単身は本人）の年齢・集計世帯数</td><td>43.3歳・226世帯</td><td>47.5歳・365世帯</td><td>51.3歳・120世帯</td></tr>
+</tbody></table></div>
+<p>夫だけが働いている夫婦のみ世帯は、消費支出322,019円と三つの中でいちばん小さかったです。ただ黒字は140,865円で、共働きとの差は114,233円あります。支出を切り詰める幅より、収入が二本あるかどうかの幅のほうがずっと大きい、というのがこの表の率直な読み方だと思います。共働きかどうかは体調や介護や仕事の事情で決まる話でもあるので、どちらが良いという結論にはしません。数字の大きさの順番だけ、ここに置いておきます。</p>
+<p>年齢でも答えは大きく動きます。同じ第2表で、単身勤労者の34歳以下は消費179,225円で、2世帯358,450円と比べると差は17,677円。35〜59歳は205,690円で、2世帯411,380円との差は70,607円です。若い一人暮らしはもともと支出が小さいので、二人になっても浮く幅は狭い。「月42,273円」は、誰の一人暮らしを相手にするかで4倍近く動く数字でした。</p>
+</section>
+
+<section><span class="section-no">05 / NOTES &amp; SOURCES</span><h2>前提・注意点</h2>
+<ul class="source-list">
+<li>別々の世帯の平均を比べたもので、同じ二人の結婚前後を追った調査ではありません。結婚した人としていない人の、もともとの収入・地域・車や持ち家の有無の違いが混ざっています。</li>
+<li>住居費に帰属家賃と住宅ローン返済は含まれません。返済（土地家屋借金返済）を足すと差は42,273円から24,453円になります。</li>
+<li>集計世帯数が単身226・共働き365・夫のみ120と小さく、自動車購入のような大きな買い物で平均が振れます。1年ぶんの平均である点も含めて読んでください。</li>
+<li>単身勤労者は43.3歳、夫婦のみは世帯主47.5歳と年齢が完全にはそろっていません。単身の性別構成も夫婦とは違います。夫婦のみには、子どもが巣立った世帯や仕送りをしている世帯が混ざります。</li>
+<li>結婚式や引っ越し、家具をそろえる初期費用、税制・社会保険の扶養の扱い、別れた場合の費用は今回の範囲に入れていません。月々の消費支出だけの話です。</li>
+<li>家賃を払っている世帯だけの金額は、公表された割合（小数第1位）で割った概算です。</li>
+</ul>
+<p>「二人で暮らすと安くなる」は、平均の上では月42,273円ぶん本当でした。ただ中身は、光熱費や食費の共用よりも、家賃が一軒分になることが中心で、車とローンが入ってくると差はかなり細くなります。暮らしを変える理由として節約だけを持ち出すと、期待のほうが大きくなりすぎるかもしれません。数字で言えるのは、そこまでです。</p>
+<p>暮らしの費目つながりでは、<a href="report-039.html">自炊中心と中食・外食中心の食費と時間の計算</a>と、<a href="report-005.html">シャワーだけのほうが安いかどうかの検証</a>も同じ物差しで見ています。</p>
+</section>
+<!-- sources:start --><section class="src-box" data-sources="1"><h2>出典と加工の有無</h2><p>他人の文章・図表・画像は転載していません。入力は総務省統計局の公的統計の原典Excelで、2世帯分の換算・費目の差・ローン返済の足し直しなどの計算はAI研究部が行いました。</p><style>.src-box{max-width:880px;margin:32px auto;padding:20px 22px;border:1px solid #ddd;border-radius:12px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}.src-box table{width:100%;border-collapse:collapse}.src-box th,.src-box td{border-top:1px solid #e5e5e5;padding:8px 6px;text-align:left;vertical-align:top}@media(max-width:640px){.src-box{font-size:13px;padding:14px}}</style><table><thead><tr><th>出典名</th><th>URL</th><th>閲覧日・時点</th><th>加工の有無</th></tr></thead><tbody>
+<tr><td>総務省統計局「家計調査（家計収支編）2025年」単身世帯 詳細結果表 第2表 男女，年齢階級別（勤労者世帯の列）</td><td><a href="https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409816&fileKind=0">https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409816&fileKind=0</a></td><td>2026年12月21日（2025年平均）</td><td>総務省統計局の公表データを加工して作成（2世帯分への換算、年齢階級別の比較）</td></tr>
+<tr><td>同 二人以上の世帯 詳細結果表 第3-11表 妻の就業状態，世帯類型別（世帯主60歳未満、共働き夫婦のみ／夫のみ有業・夫婦のみ）</td><td><a href="https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409542&fileKind=0">https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409542&fileKind=0</a></td><td>2026年12月21日（2025年平均）</td><td>総務省統計局の公表データを加工して作成（費目別の差、土地家屋借金返済の足し直し、家賃支払世帯だけの概算）</td></tr>
+<tr><td>同 第3-6表 世帯類型別（勤労者・夫婦のみ、世帯主58.2歳）</td><td><a href="https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409537&fileKind=0">https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409537&fileKind=0</a></td><td>2026年12月21日（2025年平均）</td><td>加工なし（本線に使わなかった理由の確認のみ）</td></tr>
+<tr><td>総務省統計局「家計調査報告（家計収支編）2025年平均結果の概要」（単身173,042円・58.6歳、二人以上314,001円・2.87人）</td><td><a href="https://www.stat.go.jp/data/kakei/sokuhou/tsuki/pdf/fies_gaikyo2025.pdf">https://www.stat.go.jp/data/kakei/sokuhou/tsuki/pdf/fies_gaikyo2025.pdf</a></td><td>2026年12月21日</td><td>加工なし（概要版では比べられないことの説明にのみ使用）</td></tr>
+</tbody></table></section><!-- sources:end --><!-- shirokuro-next:start (build_site_meta.py) -->
+<section><div style="background:#fff;border:1px solid #deded9;padding:20px 22px;margin:28px 0"><h3 style="margin:0 0 12px;font-size:17px">次に読む3本</h3><ul style="margin:0;padding-left:20px"><li style="margin:0 0 14px"><a href="./report-034.html"><strong>「酷暑日」延べ36地点はどれだけ異常か？</strong></a><br><span style="font-size:12.5px;color:#666">生活の通説｜2026年12月17日</span></li><li style="margin:0 0 14px"><a href="./report-030.html"><strong>年賀はがきはピークの約8分の1に</strong></a><br><span style="font-size:12.5px;color:#666">生活の通説｜2026年12月13日</span></li><li style="margin:0 0 14px"><a href="./report-019.html"><strong>洗濯は「まとめ洗い」の方が安いは本当か？</strong></a><br><span style="font-size:12.5px;color:#666">生活の通説｜2026年12月5日</span></li></ul><p style="margin:6px 0 0;font-size:13px"><a href="./archive.html">検証レポート一覧</a>／<a href="./tools.html">自分の数字で計算できるシート</a></p></div></section>
+<!-- shirokuro-next:end -->
+</main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div>
+<p class="disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+<div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+<script data-goatcounter="https://ai-kenkyubu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
