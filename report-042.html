@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="三井住友信託銀行の2026年12月21日の公式発表に「最大約377万件」という言葉はありません。DC加入者等約360万件と積立貯蓄申込者約17万件を別々に挙げ、そのうちの一部が漏えいした可能性がある（詳細は調査中）と書いています。377万件は報道が約数を足した数字です。法定報告の処理件数12,120件→19,056件→17,139件、増加の39.6%を占めた委託元報告2,745件、2026年秋の不正アクセス速報830件まで、単位の違う数字を一次資料で分けました。"><link rel="canonical" href="https://ai-kenkyubu.com/shirokuro-lab/report-042.html">
+<title>「最大377万件」は公式の言葉ではありませんでした。約360万件と約17万件、その「一部」が漏れた可能性です｜白黒ラボ</title><style>
+:root{--black:#171717;--gray:#666;--light-gray:#e8e8e5;--bg:#f7f7f5;--white:#fff;--lime:#E8FF47;--green:#405000;--red:#8b3434}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);padding:11px 20px;text-align:center}
+.portal-bar a{color:var(--lime);text-decoration:none;font-size:14px;font-weight:800;letter-spacing:.04em}
+.site-header{background:var(--white);border-bottom:1px solid var(--light-gray)}
+.header-inner{max-width:1080px;margin:auto;padding:20px 24px}
+.logo{font-size:18px;font-weight:900;letter-spacing:.04em;text-decoration:none}
+.logo span{display:block;font-size:10px;color:var(--gray);letter-spacing:.12em;font-weight:600}
+main{max-width:900px;margin:0 auto;padding:42px 24px 80px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.report-label{background:var(--black);color:var(--lime);padding:4px 11px;font-size:11px;font-weight:900;letter-spacing:.12em}
+.category{font-size:12px;color:var(--gray);font-weight:700}
+h1{font-size:clamp(27px,5vw,43px);line-height:1.45;letter-spacing:-.035em;font-weight:900;margin:0 0 24px}
+.lead{color:#555;font-size:15px;line-height:2;margin-bottom:32px}
+.conclusion{background:var(--black);color:var(--white);padding:27px 30px;margin:30px 0 46px;border-left:6px solid var(--lime)}
+.conclusion-label{display:inline-block;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:12px}
+.conclusion p{margin:0;font-size:15px;line-height:2}
+.conclusion strong{color:var(--lime);font-size:21px}
+h2{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.5;margin:0 0 20px}
+h3{font-size:17px;font-weight:900;margin:0 0 12px}
+section{margin:0 0 48px}
+.section-no{display:block;color:#888;font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:5px}
+.section-intro{color:var(--gray);margin:-8px 0 20px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 40px}
+.stat{background:var(--white);border:1px solid var(--light-gray);padding:20px 15px}
+.stat-label{font-size:11px;font-weight:700;color:var(--gray);display:block;margin-bottom:8px}
+.stat-value{display:block;font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;letter-spacing:-.04em}
+.stat-value.fast{color:var(--green)}
+.stat-value.slow{color:var(--red)}
+.stat-note{font-size:11px;color:var(--gray);margin-top:8px}
+.table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--light-gray);margin:18px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;text-align:left}
+th{background:var(--black);color:var(--white);font-weight:800;padding:13px 14px;white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid var(--light-gray);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#f8f8f6}
+td:first-child{font-weight:700}
+.change{font-weight:900}
+.minus{color:var(--green)}
+.plus{color:var(--red)}
+.zero{color:var(--gray)}
+.table-caption{font-size:11px;color:var(--gray);margin-top:8px}
+.result-box{border:1px solid var(--light-gray);background:var(--white);padding:23px;margin:20px 0}
+.result-box.dark{background:var(--black);color:var(--white);border-color:var(--black)}
+.result-box.dark .muted{color:#bbb}
+.highlight{background:var(--lime);color:var(--black);font-weight:900;padding:2px 5px}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.analysis-card{background:var(--white);border:1px solid var(--light-gray);padding:20px}
+.analysis-card .number{font-size:28px;font-weight:900;display:block;margin:8px 0}
+.analysis-card p{font-size:13px;color:#555;margin:0}
+.bar-comparison{margin:20px 0;padding:22px;background:var(--white);border:1px solid var(--light-gray)}
+.bar-row{margin:17px 0}
+.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;margin-bottom:7px}
+.bar-track{height:13px;background:#e8e8e5;overflow:hidden}
+.bar-fill{height:100%;background:var(--black)}
+.bar-fill.lime{background:#b5ca24}
+.bar-fill.red{background:#777}
+.note{background:#ededeb;padding:20px 22px;border-left:4px solid #888;font-size:13px;margin:20px 0}
+.note strong{display:block;margin-bottom:7px}
+.source-list{padding-left:20px;font-size:13px;color:#555}
+.source-list li{margin-bottom:8px}
+footer{background:var(--black);color:#ccc;padding:35px 24px}
+.footer-inner{max-width:900px;margin:auto}
+.footer-logo{color:var(--white);font-weight:900;font-size:17px;margin-bottom:14px}
+.disclaimer{font-size:11px;line-height:1.9;color:#aaa;margin-bottom:20px}
+.copyright{border-top:1px solid #444;padding-top:16px;font-size:11px;color:#888}
+@media (max-width:600px){main{padding:30px 17px 55px}.header-inner{padding:16px 17px}h1{font-size:27px}h2{font-size:21px}.conclusion{padding:22px 19px}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:15px 17px}.stat-value{font-size:27px}.analysis-grid{grid-template-columns:1fr}.result-box{padding:18px}}
+</style><!-- shirokuro-meta:start (build_site_meta.py) -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="AI研究部 白黒ラボ" href="https://ai-kenkyubu.com/shirokuro-lab/feed.xml">
+<meta property="og:title" content="「最大377万件」は公式の言葉ではありませんでした。約360万件と約17万件、その「一部」が漏れた可能性です｜白黒ラボ">
+<meta property="og:description" content="三井住友信託銀行の2026年12月21日の公式発表に「最大約377万件」という言葉はありません。DC加入者等約360万件と積立貯蓄申込者約17万件を別々に挙げ、そのうちの一部が漏えいした可能性がある（詳細は調査中）と書いています。377万件は報道が約数を足した数字です。法定報告の処理件数12,120件→19,056件→17,139件、増加の39.6%を占めた委託元報告2,745件、2026年秋の不正アクセス速報830件まで、単位の違う数字を一次資料で分けました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.com/shirokuro-lab/report-042.html">
+<meta property="og:site_name" content="AI研究部 白黒ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-042.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="670">
+<meta property="og:image:alt" content="「最大377万件」は公式の言葉ではありませんでした。約360万件と約17万件、その「一部」が漏れた可能性です">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-042.jpg">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-22">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"「最大377万件」は公式の言葉ではありませんでした。約360万件と約17万件、その「一部」が漏れた可能性です","description":"三井住友信託銀行の2026年12月21日の公式発表に「最大約377万件」という言葉はありません。DC加入者等約360万件と積立貯蓄申込者約17万件を別々に挙げ、そのうちの一部が漏えいした可能性がある（詳細は調査中）と書いています。377万件は報道が約数を足した数字です。法定報告の処理件数12,120件→19,056件→17,139件、増加の39.6%を占めた委託元報告2,745件、2026年秋の不正アクセス速報830件まで、単位の違う数字を一次資料で分けました。","image":["https://ai-kenkyubu.com/shirokuro-lab/og-report-042.jpg"],"author":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/"},"publisher":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/","logo":{"@type":"ImageObject","url":"https://ai-kenkyubu.com/shirokuro-lab/header.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-kenkyubu.com/shirokuro-lab/report-042.html"},"inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"AI研究部 白黒ラボ","url":"https://ai-kenkyubu.com/shirokuro-lab/"},"datePublished":"2026-12-22","dateModified":"2026-12-22","articleSection":"生活の通説"}</script>
+<!-- shirokuro-meta:end -->
+</head><body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.com/portal/">← AI研究部ポータル TOPへ</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a></div></header>
+<main>
+<div class="report-meta"><span class="report-label">REPORT 042</span><span class="category">#生活の通説</span><span class="category">2026.12.22</span></div>
+<h1>「最大377万件」は公式の言葉ではありませんでした。約360万件と約17万件、その「一部」が漏れた可能性です</h1>
+<p class="lead">「最大377万件が漏えいした可能性」という見出しを見て、正直、377万人分の情報が外へ出たのだと思いました。ところが三井住友信託銀行の2026年12月21日の公式発表を開いたら、その言葉自体がどこにもありませんでした。情報漏洩は本当に増えているのか、それとも見えるようになっただけなのか。答えの前に、まず並んでいる数字の単位が全部違う、というところから分けていきます。</p>
+<div class="conclusion"><span class="conclusion-label">VERIFICATION RESULT</span>
+<p>公式発表は、確定拠出年金（DC）の加入者等の情報<strong>約360万件</strong>と、積立貯蓄の申込者情報<strong>約17万件</strong>を別々に挙げ、「このうちの一部の情報が漏えいした可能性があります（詳細は調査中）」と書いています。377万件は報道が2つの約数を足した数字で、同じ人が両方に入る重なりも公式では分かりません。閲覧の形跡は確認されていますが、外部への流出有無は調査中です。<br><br>国の統計も単位が違います。個人情報保護委員会が処理した法定報告は12,120件→19,056件→17,139件と動きましたが、これは事故の発生件数ではありません。令和6年度の増加6,936件のうち<span class="highlight">39.6%（2,745件）は委託先1事案に対する委託元からの報告</span>でした。除いても16,311件で前年度比+34.6%は残ります。ただ、2022年の報告義務化で見えるようになった分と実際の増加分は、この統計だけでは切り分けられません。<br><br>そして直近は別の動きです。不正アクセスの速報（委員会への直接報告のみ）は2026年4月の166件から、10月16日までの半月で830件になりました。「見え方の変化だけ」とも「単純な急増」とも言い切れない、というのが一次資料に忠実な答えだと思います。</p></div>
+<div class="stats">
+<div class="stat"><span class="stat-label">公式発表の書き方</span><span class="stat-value">約360万＋約17万</span><div class="stat-note">管理している主な情報のうち「一部」が漏れた可能性（調査中）</div></div>
+<div class="stat"><span class="stat-label">法定報告の増加に占めた1事案</span><span class="stat-value">39.6%</span><div class="stat-note">令和6年度の増加6,936件のうち委託元報告2,745件</div></div>
+<div class="stat"><span class="stat-label">2026年10月の不正アクセス速報</span><span class="stat-value slow">830件</span><div class="stat-note">16日までの半月・直接報告のみ。4月は1か月で166件</div></div>
+</div>
+
+<section><span class="section-no">01 / WHAT THE OFFICIAL TEXT SAYS</span><h2>まず公式文を読むと、377万件はありませんでした</h2>
+<p>公式発表の題名は「三井住友信託ライフガイド等への不正アクセスに伴う情報漏えいの可能性について」です。件数の見出しは「漏えいした可能性のある情報」で、前置きは「ライフガイド及び関連システムで管理している主な情報は以下の通りですが、このうちの一部の情報が漏えいした可能性があります（詳細は調査中）」となっています。</p>
+<div class="table-wrap"><table><thead><tr><th>公式が挙げている区分</th><th>対象件数</th><th>項目</th></tr></thead><tbody>
+<tr><td>DCの加入者等の情報</td><td class="change">約360万件</td><td>氏名、生年月日、基礎年金番号等</td></tr>
+<tr><td>うちDC給付金の受給者情報</td><td>約21万件</td><td>上記に加え、給付金額、振込先口座番号等</td></tr>
+<tr><td>ライフガイド経由の積立貯蓄の申込者情報</td><td class="change">約17万件</td><td>氏名、生年月日、積立貯蓄の積立額等</td></tr>
+<tr><td>うちキャッシュカード暗証番号も漏えいした可能性がある件数</td><td>850件</td><td>—</td></tr>
+</tbody></table></div>
+<p class="table-caption">※三井住友信託銀行 2026年12月21日公式発表から、区分と件数と項目だけを写しています。約21万件は約360万件の内数、850件は約17万件の内数です。850件は積立貯蓄約17万件の中で約0.5%に当たりますが、17万件自体が約数なので概数です。</p>
+<p>構造はこうです。約360万件と約17万件は「システムで管理している主な情報」の対象件数で、そのうち一部が漏えいした可能性がある。報道の「最大約377万件」は、この2つを足して最大と読んだものです。足し算として間違いとは言いませんが、公式の言葉ではありません。同じ人がDC加入者と積立貯蓄申込者の両方に入る重なりも、件数が人数と一致するかも、公式では分かりません。「377万人分」という人数への言い換えは、公式からは支えられませんでした。</p>
+<p>段階の違いも大事なところです。公式によれば、12月18日に不正アクセスを検知して外部ネットワークと遮断し、外部の専門家と調査を始め、12月19日に情報を閲覧した形跡を確認しました。外部への流出有無は継続調査で、詳細な原因も調査中です。「閲覧の形跡がある」と「外部へ流出した」は別の段階で、今公表されているのは前者までです。</p>
+<div class="note"><strong>被害について公式が書いている範囲</strong>現時点で、不正アクセスを起因とした顧客のDC等資産への被害や、情報の不正利用等は確認されていません。ライフガイドはDC給付金の支払いや積立貯蓄の払い出し等、資金の払い出しを管理するシステムではない、とも明記されています。サービスは停止中で再開時期は未定、DC資産残高の確認や運用商品の変更等は記録関連運営管理機関2社のサービスで手続きできます。対象となる顧客の口座には不正利用対策を講じ、個別に案内するとのことで、同行が電話やメール、SMSでIDや暗証番号、パスワードを尋ねたりキャッシュカードの提出を求めたりすることはない、という注意も呼びかけられています。原因や経路が公表されていない以上、ここから先を推測で埋めることはしません。</div>
+<p>見出しの「最大」を公式の内訳へ戻す作業は、<a href="report-035.html">イオン年末値下げ「最大31%」を買い物かごで計算した検証</a>とよく似ています。最大は嘘ではなくても、自分の場合の数字ではありません。</p>
+</section>
+
+<section><span class="section-no">02 / WHAT ONE REPORT MEANS</span><h2>法定報告の「1件」は、事故1件ではありません</h2>
+<p>次に国全体の数字です。個人情報保護委員会の年次報告にある12,120件・19,056件・17,139件は、民間事業者等からの法定報告を、その年度に委員会が処理した件数です。事故が起きた件数でも、速報を受けた件数でもありません。任意の報告等や行政機関等、マイナンバー法関係は別の表で、この数字には入りません。「漏えい等」には滅失・毀損と、それらのおそれも含まれます。</p>
+<div class="bar-comparison">
+<div class="bar-row"><div class="bar-label"><span>令和5年度（処理件数）</span><span>12,120件</span></div><div class="bar-track"><div class="bar-fill" style="width:63.6%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>令和6年度（処理件数）</span><span>19,056件</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>令和6年度から2,745件を単純に除いた参考値</span><span>16,311件</span></div><div class="bar-track"><div class="bar-fill red" style="width:85.6%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>令和7年度（処理件数）</span><span>17,139件</span></div><div class="bar-track"><div class="bar-fill lime" style="width:89.9%"></div></div></div>
+</div>
+<p class="table-caption">※個人情報保護委員会 年次報告（令和5〜7年度）の民間事業者等・法定報告の処理件数を加工して作成。16,311件は公式の公表値ではなく、19,056件から2,745件を単純に引いたAI研究部の参考値です。</p>
+<p>令和6年度が19,056件へ6,936件増えたうち、2,745件はエムケイシステムの事案に係る委託元からの報告でした。社会保険／人事労務業務支援システムが不正アクセスを受けた事案で、多くの社会保険労務士事務所や企業等がシステム利用を通じて個人データの取扱いを委託していたため、委託元から多数の報告が寄せられた、と委員会は説明しています。2,745 ÷ 6,936 ＝ 39.6%。増加の約4割を、この1事案の委託元報告で説明できる計算です。</p>
+<p>しかも事案が起きたのは2023年6月です。委託元への調査が終わり、令和6年12月25日の委員会で注意喚起が行われたことから、処理は令和6年度分に入りました。事故の年度と処理の年度がずれること、委託先1事案が委託元の数だけ「件数」になること。この2つが、処理件数を事故数と読めない理由そのものだと思います。</p>
+<p>ただ、ここで話を終わらせると都合のよい読みになります。2,745件を除いても令和6年度は16,311件で、令和5年度12,120件より34.6%多いままでした。令和7年度17,139件は、除いた令和6年度と比べても+5.1%です。義務化初年度の令和4年度7,685件から令和5年度へも57.7%増えています。16,311件は「独立した事故数」でも「平常値」でもなく、令和5年度側にも委託先1事案が何件かに数えられた分が含まれているはずですが、委員会はその内訳を公表していません。</p>
+</section>
+
+<section><span class="section-no">03 / INSIDE THE REPORTS</span><h2>中身は、1,000人以下が93.6%でした</h2>
+<p>令和7年度の17,139件を人数別に見ると、1,000人以下が16,043件で93.6%、50,001人以上は121件で0.7%でした。人数は確定できない場合、可能性のある本人を含む最大人数として報告を受けています。ここでも「最大」が混ざっています。</p>
+<div class="analysis-grid">
+<div class="analysis-card"><span class="category">人数別（母数17,139件）</span><span class="number">1,000人以下 93.6%</span><p>16,043件です。50,001人以上は121件（0.7%）、不明は233件（1.4%）。ニュースになる規模の事案は、件数ではごく一部でした。</p></div>
+<div class="analysis-card"><span class="category">形態別（母数は直接報告13,345件）</span><span class="number">紙媒体のみ 76.9%</span><p>10,263件です。委任先省庁を経由した3,794件は形態別表に入っていないので、17,139件を母数にすると間違えます。電子媒体のみは1,995件（15.0%）でした。</p></div>
+<div class="analysis-card"><span class="category">報告義務の該当事由（複数該当あり）</span><span class="number">要配慮 61.9%</span><p>要配慮個人情報を含むものが10,603件です。不正の目的のおそれは22.3%、財産的被害のおそれ20.6%、本人数1,000人超は5.2%。合計は100%を超えます。</p></div>
+<div class="analysis-card"><span class="category">原因別（直接13,345件・自前集計）</span><span class="number">不正アクセス 9.4%</span><p>報告者533件＋委託先328件＋不明395件＝1,256件です。本文は病院や薬局での書類等の誤交付、クレジットカード等の誤送付のほか、不正アクセス等によるものが多かったと書いています。</p></div>
+</div>
+<p>この姿は制度設計からほぼ説明がつきます。2022年4月1日から、個人データの漏えい等で個人の権利利益を害するおそれがあるときは、委員会への報告と本人への通知が義務になりました。対象は、要配慮個人情報を含む事態、財産的被害のおそれがある事態、不正の目的をもって行われた事態、1,000人を超える事態の4類型です。1,000人超でなくても、要配慮個人情報を含めば1人分でも報告義務が生じます。「おそれ」の段階でも報告と本人通知が必要です。</p>
+<p>つまり件数の中心が書類の誤交付や誤送付になるのは、事故がそちらに偏っているというより、数えられる条件がそちらを広く拾うためでもあります。義務化前の数字と今の数字は、同じ物差しでは比べられません。延べと実数の取り違えは<a href="report-034.html">「酷暑日」延べ36地点の検証</a>でも出てきた話で、単位を落とすと数字は合っていても読みがずれます。</p>
+<p>補助線として、IPAの情報セキュリティ10大脅威2026では、組織向けの1位が「ランサム攻撃による被害」、2位が「サプライチェーンや委託先を狙った攻撃」でした。ただしこれは研究者や実務担当者など約250名の選考会が審議・投票して決めた順位で、件数の統計ではありません。専門家が重く見ている、という読み方までに留めます。</p>
+</section>
+
+<section><span class="section-no">04 / THE OTHER SIDE</span><h2>攻撃の側は高止まりで、2026年秋の速報は別の動きでした</h2>
+<p>報告制度の見え方とは別に、警察庁のランサムウェア被害報告を見ます。企業・団体等における被害として都道府県警察から警察庁に報告のあった件数で、暦年です。警察に報告されなかった被害は入りませんし、委員会の年度・処理件数とは期間も単位も違います。</p>
+<div class="table-wrap"><table><thead><tr><th>年</th><th>被害報告</th><th>前年比</th><th>手口を確認した件数</th><th>二重恐喝</th></tr></thead><tbody>
+<tr><td>2022年</td><td>230件</td><td>—</td><td>未確認</td><td>未確認</td></tr>
+<tr><td>2023年</td><td>197件</td><td>−14.3%</td><td>175件</td><td>130件（74.3%）</td></tr>
+<tr><td>2024年</td><td>222件</td><td>+12.7%</td><td>134件</td><td>111件（82.8%）</td></tr>
+<tr><td>2025年</td><td class="change">226件</td><td>+1.8%</td><td>153件</td><td>136件（88.9%）</td></tr>
+</tbody></table></div>
+<p class="table-caption">※警察白書（令和6〜8年版）と警察庁の情勢資料を加工して作成。二重恐喝の母数は被害報告全体ではなく、対価を要求する手口を警察が確認した件数です。「被害の88.9%が二重恐喝」と書くと母数がずれます。</p>
+<p>197件→222件→226件だけを並べると増加に見えますが、2022年の230件を入れると「高止まり」が正確だと思います。2025年の226件は2022年をまだ下回っています。二重恐喝の比率は74.3%→82.8%→88.9%と上がっていますが、母数自体が175→134→153件と動いているので、精密な時系列としては扱いません。</p>
+<p>そして、年次報告だけでは2026年12月時点の答えになりません。個人情報保護委員会は2026年10月28日の参考資料で、不正アクセスによる報告の速報が、4月166件、5月163件、6月185件、7月212件、8月235件、9月303件、10月は16日までの半月で830件になったと公表しています。合計2,094件で、4月1日から10月16日までに漏えい等した延べ本人数は約2億6,000万人です。10月の830件には100万人超が22件、不明197件が含まれます。</p>
+<div class="note"><strong>速報は処理件数と比べられません</strong>この2,094件は、委員会へ直接報告された不正アクセスの速報だけです。委任先省庁経由（金融業、電気通信業等）と行政機関等は含まず、確報で件数も人数も変わり得ます。同一の事象について委託先と委託元の双方が報告している場合もある、と注記されています。年次報告の17,139件（処理・全原因・委任先込み）とは直接比べられません。それでも、2026年秋に不正アクセスの速報が急に増えたこと自体は一次資料で言えます。確定値はまだ出ていません。</div>
+</section>
+
+<section><span class="section-no">05 / WHAT WE CANNOT SAY</span><h2>弱いところを正直に書きます</h2>
+<ul class="source-list">
+<li>法定報告は実数ではありません。義務の対象でないもの、気づかれていないもの、警察や委員会へ報告されなかったものは入りません。逆に、委託先1事案が委託元の数だけ件数になることもあります。件数は事故数でも人数でもありません。</li>
+<li>一番弱いのはここです。2022年の義務化で報告が集まるようになった分と、実際の事故の増加分は、この統計だけでは切り分けられません。「増えたのは見えるようになったから」とも「全部が実増加」とも、資料からは言えませんでした。</li>
+<li>三井住友信託については、外部流出の有無、閲覧された範囲、原因、約360万件と約17万件の重なり、人数への換算は公式で調査中・未公表です。特定の会社を責める材料にも、安心を約束する材料にもしません。公式の続報で数字は変わり得ます。</li>
+<li>令和6年度の形態別で電子媒体のみが30.8%へ跳ねた分について、2,745件がどれだけを占めるかは、委員会が事案単位で公表していないため未確認です。マイナンバー法関係の表に出る同じ事案の1,726件も、報告義務が生じる事態には当たらなかったと書かれているので、2,745件には足していません。</li>
+<li>警察庁の2025年226件に、暗号化をせずデータを窃取して対価を要求するノーウェアランサム17件が含まれるかどうかは、図表の注記をテキストで確認できませんでした。本文では包含関係を断定していません。</li>
+<li>2026年秋の速報830件が確報でどう変わるか、委託元と委託先の二重報告がどれだけ含まれるかも公表されていません。民間の集計（東京商工リサーチの上場企業集計など）は今回原典を確認していないため、核にも補助にも使っていません。</li>
+<li>攻撃の手順は書いていません。扱ったのは公式が公表した防御と制度の構造、件数の数え方だけです。セキュリティ商品やサービスの推奨でもありません。</li>
+</ul>
+<p>結局、見出しの「最大377万件」は報道の足し算、公式の約360万件と約17万件は管理している主な情報の対象件数で漏れた可能性があるのはその一部、法定報告の1件は処理された報告1件、速報の830件は直接報告だけの途中経過でした。同じ「件」でも意味が全部違います。2025年度までは見え方の変化が大きく、2026年秋の速報は別の動きを示していて確定値はまだ出ていない。今言えるのはそこまでで、続報と確報が出たら読み直す価値のある数字だと思います。</p>
+</section>
+<!-- sources:start --><section class="src-box" data-sources="1"><h2>出典と加工の有無</h2><p>他人の文章・図表・画像は転載していません。数字はすべて下の一次資料から取り直し、先行記事の文章や表や集計は使っていません。入力は企業の公式発表と公的機関の年次報告・参考資料・白書で、民間の漏えい集計は使っていません。39.6%、16,311件、93.6%などの比率と単純に除いた参考値、原因別の不正アクセス1,256件はAI研究部が計算しました。商標・会社名は対象を指すための記述的な使用で、各社に帰属します。</p><style>.src-box{max-width:880px;margin:32px auto;padding:20px 22px;border:1px solid #ddd;border-radius:12px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}.src-box table{width:100%;border-collapse:collapse}.src-box th,.src-box td{border-top:1px solid #e5e5e5;padding:8px 6px;text-align:left;vertical-align:top}@media(max-width:640px){.src-box{font-size:13px;padding:14px}}</style><table><thead><tr><th>出典名</th><th>URL</th><th>閲覧日・時点</th><th>加工の有無</th></tr></thead><tbody>
+<tr><td>三井住友信託銀行「三井住友信託ライフガイド等への不正アクセスに伴う情報漏えいの可能性について」</td><td><a href="https://www.smtb.jp/-/media/tb/about/corporate/release/pdf/261221.pdf">https://www.smtb.jp/-/media/tb/about/corporate/release/pdf/261221.pdf</a></td><td>2026年12月22日（発表は2026年12月21日）</td><td>加工なし（区分・件数・調査中等の範囲のみ。850件の約0.5%はAI研究部の概算）</td></tr>
+<tr><td>個人情報保護委員会 年次報告 令和5年度（12,120件）</td><td><a href="https://www.ppc.go.jp/aboutus/report/annual_report_2023/">https://www.ppc.go.jp/aboutus/report/annual_report_2023/</a></td><td>2026年12月22日</td><td>公表データを加工して作成（比率・差の計算）</td></tr>
+<tr><td>個人情報保護委員会 年次報告 令和6年度（19,056件、エムケイシステム事案に係る報告2,745件）</td><td><a href="https://www.ppc.go.jp/aboutus/report/annual_report_2024/">https://www.ppc.go.jp/aboutus/report/annual_report_2024/</a></td><td>2026年12月22日</td><td>公表データを加工して作成（39.6%、16,311件は単純に除いた参考値）</td></tr>
+<tr><td>個人情報保護委員会 第311回資料5（事案の時期が令和5年6月であること）</td><td><a href="https://www.ppc.go.jp/files/pdf/241225_shiryou-5.pdf">https://www.ppc.go.jp/files/pdf/241225_shiryou-5.pdf</a></td><td>2026年12月22日</td><td>加工なし</td></tr>
+<tr><td>個人情報保護委員会 年次報告 令和7年度（17,139件、人数別・形態別・原因別）</td><td><a href="https://www.ppc.go.jp/aboutus/report/annual_report_2025/">https://www.ppc.go.jp/aboutus/report/annual_report_2025/</a></td><td>2026年12月22日（令和8年7月公表）</td><td>公表データを加工して作成（比率。原因別の不正アクセス1,256件は付表からの自前集計）</td></tr>
+<tr><td>個人情報保護委員会 第374回参考資料2「最近の不正アクセスによる個人データの漏えい等の傾向」（速報・直接報告のみ）</td><td><a href="https://www.ppc.go.jp/files/pdf/261028_sankoushiryou-2.pdf">https://www.ppc.go.jp/files/pdf/261028_sankoushiryou-2.pdf</a></td><td>2026年12月22日（資料は2026年10月28日、対象は4月1日〜10月16日）</td><td>加工なし（月別件数と延べ本人数。処理件数とは比べていません）</td></tr>
+<tr><td>個人情報保護委員会「漏えい等報告・本人への通知の義務化について」および対談記事</td><td><a href="https://www.ppc.go.jp/news/kaiseihou_feature/roueitouhoukoku_gimuka/">https://www.ppc.go.jp/news/kaiseihou_feature/roueitouhoukoku_gimuka/</a> ／ <a href="https://www.ppc.go.jp/news/conversation/kaiseihou_2203/">https://www.ppc.go.jp/news/conversation/kaiseihou_2203/</a></td><td>2026年12月22日（義務化は2022年4月1日）</td><td>加工なし（4類型と速報・確報の説明）</td></tr>
+<tr><td>警察庁 警察白書 令和8年版（2025年226件、二重恐喝136／153件）</td><td><a href="https://www.npa.go.jp/hakusyo/r08/honbun/html/cc3314000.html">https://www.npa.go.jp/hakusyo/r08/honbun/html/cc3314000.html</a></td><td>2026年12月22日</td><td>公表データを加工して作成（比率・前年比）</td></tr>
+<tr><td>警察庁 警察白書 令和7年版（2024年222件）／令和6年版および令和5年の情勢資料（2023年197件、2022年230件）</td><td><a href="https://www.npa.go.jp/hakusyo/r07/honbun/html/bb3313000.html">https://www.npa.go.jp/hakusyo/r07/honbun/html/bb3313000.html</a> ／ <a href="https://www.npa.go.jp/hakusyo/r06/pdf/06_dai3sho.pdf">https://www.npa.go.jp/hakusyo/r06/pdf/06_dai3sho.pdf</a> ／ <a href="https://www.npa.go.jp/publications/statistics/cybersecurity/data/R5/R05_cyber_jousei.pdf">https://www.npa.go.jp/publications/statistics/cybersecurity/data/R5/R05_cyber_jousei.pdf</a></td><td>2026年12月22日</td><td>公表データを加工して作成（比率・前年比。ノーウェアランサムの包含関係は未確認）</td></tr>
+<tr><td>IPA「情報セキュリティ10大脅威2026」（約250名の選考会の審議・投票による順位）</td><td><a href="https://www.ipa.go.jp/security/10threats/10threats2026.html">https://www.ipa.go.jp/security/10threats/10threats2026.html</a></td><td>2026年12月22日（公開2026年1月29日）</td><td>加工なし（件数の統計ではないことを明記）</td></tr>
+<tr><td>東京商工リサーチの上場企業集計</td><td>—</td><td>2026年12月22日</td><td>未確認（原典を当たっていないため、本文で使っていません）</td></tr>
+</tbody></table></section><!-- sources:end --><!-- shirokuro-next:start (build_site_meta.py) -->
+<section><div style="background:#fff;border:1px solid #deded9;padding:20px 22px;margin:28px 0"><h3 style="margin:0 0 12px;font-size:17px">次に読む3本</h3><ul style="margin:0;padding-left:20px"><li style="margin:0 0 14px"><a href="./report-040.html"><strong>二人で暮らすと生活費は月42,273円下がっていました。ただ、その7割は家賃でした</strong></a><br><span style="font-size:12.5px;color:#666">生活の通説｜2026年12月21日</span></li><li style="margin:0 0 14px"><a href="./report-030.html"><strong>年賀はがきはピークの約8分の1に</strong></a><br><span style="font-size:12.5px;color:#666">生活の通説｜2026年12月13日</span></li><li style="margin:0 0 14px"><a href="./report-019.html"><strong>洗濯は「まとめ洗い」の方が安いは本当か？</strong></a><br><span style="font-size:12.5px;color:#666">生活の通説｜2026年12月5日</span></li></ul><p style="margin:6px 0 0;font-size:13px"><a href="./archive.html">検証レポート一覧</a>／<a href="./tools.html">自分の数字で計算できるシート</a></p></div></section>
+<!-- shirokuro-next:end -->
+</main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div>
+<p class="disclaimer">AIを使用して運営しています。数字は調査時点の公式発表と公的統計によるもので、調査中の事案や速報は続報・確報で変わり得ます。特定の会社への評価や、セキュリティ商品・サービスの推奨ではありません。</p>
+<div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+<script data-goatcounter="https://ai-kenkyubu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

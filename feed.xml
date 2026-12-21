@@ -6,7 +6,16 @@
 <atom:link href="https://ai-kenkyubu.com/shirokuro-lab/feed.xml" rel="self" type="application/rss+xml"/>
 <description>日常の「なんとなく損している気がする問題」を、一次データとリアルな試算で検証する白黒ラボの更新フィード。お金・買い物・時間・生活の通説を、損益分岐の数字まで出して公開しています。</description>
 <language>ja</language>
-<lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0900</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0900</lastBuildDate>
+<item>
+<title>「最大377万件」は公式の言葉ではありませんでした。約360万件と約17万件、その「一部」が漏れた可能性です｜白黒ラボ</title>
+<link>https://ai-kenkyubu.com/shirokuro-lab/report-042.html</link>
+<guid isPermaLink="true">https://ai-kenkyubu.com/shirokuro-lab/report-042.html</guid>
+<pubDate>Tue, 22 Dec 2026 00:00:00 +0900</pubDate>
+<category>生活の通説</category>
+<enclosure url="https://ai-kenkyubu.com/shirokuro-lab/og-report-042.jpg" length="121235" type="image/jpeg"/>
+<description>三井住友信託銀行の2026年12月21日の公式発表に「最大約377万件」という言葉はありません。DC加入者等約360万件と積立貯蓄申込者約17万件を別々に挙げ、そのうちの一部が漏えいした可能性がある（詳細は調査中）と書いています。377万件は報道が約数を足した数字です。法定報告の処理件数12,120件→19,056件→17,139件、増加の39.6%を占めた委託元報告2,745件、2026年秋の不正アクセス速報830件まで、単位の違う数字を一次資料で分けました。</description>
+</item>
 <item>
 <title>走る分は互角でした。ガソリン11.6円/km、定期も12.1円/km。差は全部「持つ分」です｜白黒ラボ</title>
 <link>https://ai-kenkyubu.com/shirokuro-lab/report-041.html</link>
