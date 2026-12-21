@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="2026年12月時点の税額・自賠責・検査手数料・国のガソリン価格調査・JR東日本の幹線定期から、車を持つ暮らしと電車・自転車中心の暮らしを自分たちで計算しました。ガソリンは11.6円/km、片道30kmの定期＋自転車は12.1円/kmとほぼ互角で、差は1kmも走らない時点で年548,630円かかる固定費にあります。「何km以上走れば車が得」という分岐点は無く、逆転するのは距離ではなく人数の側でした。"><link rel="canonical" href="https://ai-kenkyubu.com/shirokuro-lab/report-041.html">
+<title>走る分は互角でした。ガソリン11.6円/km、定期も12.1円/km。差は全部「持つ分」です｜白黒ラボ</title><style>
+:root{--black:#171717;--gray:#666;--light-gray:#e8e8e5;--bg:#f7f7f5;--white:#fff;--lime:#E8FF47;--green:#405000;--red:#8b3434}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);padding:11px 20px;text-align:center}
+.portal-bar a{color:var(--lime);text-decoration:none;font-size:14px;font-weight:800;letter-spacing:.04em}
+.site-header{background:var(--white);border-bottom:1px solid var(--light-gray)}
+.header-inner{max-width:1080px;margin:auto;padding:20px 24px}
+.logo{font-size:18px;font-weight:900;letter-spacing:.04em;text-decoration:none}
+.logo span{display:block;font-size:10px;color:var(--gray);letter-spacing:.12em;font-weight:600}
+main{max-width:900px;margin:0 auto;padding:42px 24px 80px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.report-label{background:var(--black);color:var(--lime);padding:4px 11px;font-size:11px;font-weight:900;letter-spacing:.12em}
+.category{font-size:12px;color:var(--gray);font-weight:700}
+h1{font-size:clamp(27px,5vw,43px);line-height:1.45;letter-spacing:-.035em;font-weight:900;margin:0 0 24px}
+.lead{color:#555;font-size:15px;line-height:2;margin-bottom:32px}
+.conclusion{background:var(--black);color:var(--white);padding:27px 30px;margin:30px 0 46px;border-left:6px solid var(--lime)}
+.conclusion-label{display:inline-block;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:12px}
+.conclusion p{margin:0;font-size:15px;line-height:2}
+.conclusion strong{color:var(--lime);font-size:21px}
+h2{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.5;margin:0 0 20px}
+h3{font-size:17px;font-weight:900;margin:0 0 12px}
+section{margin:0 0 48px}
+.section-no{display:block;color:#888;font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:5px}
+.section-intro{color:var(--gray);margin:-8px 0 20px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 40px}
+.stat{background:var(--white);border:1px solid var(--light-gray);padding:20px 15px}
+.stat-label{font-size:11px;font-weight:700;color:var(--gray);display:block;margin-bottom:8px}
+.stat-value{display:block;font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;letter-spacing:-.04em}
+.stat-value.fast{color:var(--green)}
+.stat-value.slow{color:var(--red)}
+.stat-note{font-size:11px;color:var(--gray);margin-top:8px}
+.table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--light-gray);margin:18px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;text-align:left}
+th{background:var(--black);color:var(--white);font-weight:800;padding:13px 14px;white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid var(--light-gray);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#f8f8f6}
+td:first-child{font-weight:700}
+.change{font-weight:900}
+.minus{color:var(--green)}
+.plus{color:var(--red)}
+.zero{color:var(--gray)}
+.table-caption{font-size:11px;color:var(--gray);margin-top:8px}
+.result-box{border:1px solid var(--light-gray);background:var(--white);padding:23px;margin:20px 0}
+.result-box.dark{background:var(--black);color:var(--white);border-color:var(--black)}
+.result-box.dark .muted{color:#bbb}
+.highlight{background:var(--lime);color:var(--black);font-weight:900;padding:2px 5px}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.analysis-card{background:var(--white);border:1px solid var(--light-gray);padding:20px}
+.analysis-card .number{font-size:28px;font-weight:900;display:block;margin:8px 0}
+.analysis-card p{font-size:13px;color:#555;margin:0}
+.bar-comparison{margin:20px 0;padding:22px;background:var(--white);border:1px solid var(--light-gray)}
+.bar-row{margin:17px 0}
+.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;margin-bottom:7px}
+.bar-track{height:13px;background:#e8e8e5;overflow:hidden}
+.bar-fill{height:100%;background:var(--black)}
+.bar-fill.lime{background:#b5ca24}
+.bar-fill.red{background:#777}
+.note{background:#ededeb;padding:20px 22px;border-left:4px solid #888;font-size:13px;margin:20px 0}
+.note strong{display:block;margin-bottom:7px}
+.source-list{padding-left:20px;font-size:13px;color:#555}
+.source-list li{margin-bottom:8px}
+footer{background:var(--black);color:#ccc;padding:35px 24px}
+.footer-inner{max-width:900px;margin:auto}
+.footer-logo{color:var(--white);font-weight:900;font-size:17px;margin-bottom:14px}
+.disclaimer{font-size:11px;line-height:1.9;color:#aaa;margin-bottom:20px}
+.copyright{border-top:1px solid #444;padding-top:16px;font-size:11px;color:#888}
+@media (max-width:600px){main{padding:30px 17px 55px}.header-inner{padding:16px 17px}h1{font-size:27px}h2{font-size:21px}.conclusion{padding:22px 19px}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:15px 17px}.stat-value{font-size:27px}.analysis-grid{grid-template-columns:1fr}.result-box{padding:18px}}
+</style><!-- shirokuro-meta:start (build_site_meta.py) -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="AI研究部 白黒ラボ" href="https://ai-kenkyubu.com/shirokuro-lab/feed.xml">
+<meta property="og:title" content="走る分は互角でした。ガソリン11.6円/km、定期も12.1円/km。差は全部「持つ分」です｜白黒ラボ">
+<meta property="og:description" content="2026年12月時点の税額・自賠責・検査手数料・国のガソリン価格調査・JR東日本の幹線定期から、車を持つ暮らしと電車・自転車中心の暮らしを自分たちで計算しました。ガソリンは11.6円/km、片道30kmの定期＋自転車は12.1円/kmとほぼ互角で、差は1kmも走らない時点で年548,630円かかる固定費にあります。「何km以上走れば車が得」という分岐点は無く、逆転するのは距離ではなく人数の側でした。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.com/shirokuro-lab/report-041.html">
+<meta property="og:site_name" content="AI研究部 白黒ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-041.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="670">
+<meta property="og:image:alt" content="走る分は互角でした。ガソリン11.6円/km、定期も12.1円/km。差は全部「持つ分」です">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-041.jpg">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"走る分は互角でした。ガソリン11.6円/km、定期も12.1円/km。差は全部「持つ分」です","description":"2026年12月時点の税額・自賠責・検査手数料・国のガソリン価格調査・JR東日本の幹線定期から、車を持つ暮らしと電車・自転車中心の暮らしを自分たちで計算しました。ガソリンは11.6円/km、片道30kmの定期＋自転車は12.1円/kmとほぼ互角で、差は1kmも走らない時点で年548,630円かかる固定費にあります。「何km以上走れば車が得」という分岐点は無く、逆転するのは距離ではなく人数の側でした。","image":["https://ai-kenkyubu.com/shirokuro-lab/og-report-041.jpg"],"author":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/"},"publisher":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/","logo":{"@type":"ImageObject","url":"https://ai-kenkyubu.com/shirokuro-lab/header.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-kenkyubu.com/shirokuro-lab/report-041.html"},"inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"AI研究部 白黒ラボ","url":"https://ai-kenkyubu.com/shirokuro-lab/"},"datePublished":"2026-12-21","dateModified":"2026-12-21","articleSection":"お金・節約"}</script>
+<!-- shirokuro-meta:end -->
+</head><body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.com/portal/">← AI研究部ポータル TOPへ</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a></div></header>
+<main>
+<div class="report-meta"><span class="report-label">REPORT 041</span><span class="category">#お金・節約</span><span class="category">2026.12.21</span></div>
+<h1>走る分は互角でした。ガソリン11.6円/km、定期も12.1円/km。差は全部「持つ分」です</h1>
+<p class="lead">「たくさん乗るなら車のほうが得」と、なんとなく思っていました。定期は毎月出ていくし、車は買ってしまえばガソリン代だけだ、という感覚です。ただ、2026年12月時点の税額と自賠責と検査手数料、国のガソリン価格調査、それからJR東日本の幹線の定期運賃表を並べて自分たちで計算してみたら、話は逆でした。走る分のお金はほとんど同じで、差は走らなくても出ていく分のほうに全部ありました。</p>
+<div class="conclusion"><span class="conclusion-label">VERIFICATION RESULT</span>
+<p>レギュラーガソリン全国平均173.5円/L（2026年12月14日調査）を燃費15km/Lの仮定で割ると、燃料費は<strong>11.6円/km</strong>です。片道30kmの幹線の6か月定期×2に自転車の仮定を足した年174,300円を、往復×240日の14,400kmで割ると<strong>12.1円/km</strong>。ほぼ互角でした。<br><br>一方で車は、基本仮定（普通車250万円を10年、駐車場月1万円、任意保険と整備が各年6万円）で、<span class="highlight">1kmも走らない時点で年548,630円</span>かかります。片道30kmの電車＋自転車174,300円の3.1倍で、走るほど差は開きます。<br><br>だから「何km以上走れば車が得」という損益分岐点は、定期が相手だと存在しませんでした。逆転が起きたのは距離ではなく人数の側で、同じ片道40kmを4人が通えば、車のほうが129,370円安くなります。</p></div>
+<div class="stats">
+<div class="stat"><span class="stat-label">走る分（1kmあたり）</span><span class="stat-value">11.6円 対 12.1円</span><div class="stat-note">ガソリン（燃費15km/L仮定）／片道30kmの定期＋自転車</div></div>
+<div class="stat"><span class="stat-label">車の年間固定費（基本仮定）</span><span class="stat-value">548,630円</span><div class="stat-note">走行0kmでも月45,719円。うち法定・強制は10.7%</div></div>
+<div class="stat"><span class="stat-label">車が安くなる条件</span><span class="stat-value slow">4人同距離</span><div class="stat-note">片道40km・4人で車が129,370円下回る</div></div>
+</div>
+
+<section><span class="section-no">01 / WHAT IS OFFICIAL</span><h2>まず、公式で決まる分と仮定の分を分けます</h2>
+<p>この題材で一番怖いのは、どこかの「維持費は年○○万円」という代表値をそのまま持ってくることです。2026年は改定が重なった年でもあって、自動車税の環境性能割が3月31日に廃止され、JR東日本は3月14日に運賃を改定し、検査手数料は4月1日、重量税の税額表は5月1日版、自賠責は11月1日始期から値上げになっています。古い記事の数字は軒並みずれます。そこで今回は、税額表と基準料率と手数料と国の価格調査と認可された運賃表だけを公式の入力にして、残りは全部「モデル仮定」として切り分けました。</p>
+<div class="table-wrap"><table><thead><tr><th>法定・強制（2026年12月時点）</th><th>普通車</th><th>軽</th></tr></thead><tbody>
+<tr><td>自動車税／軽自動車税（年）</td><td>36,000円</td><td>10,800円</td></tr>
+<tr><td>重量税（車検時2年分）</td><td>24,600円</td><td>6,600円</td></tr>
+<tr><td>自賠責（24か月）</td><td>18,560円</td><td>18,660円</td></tr>
+<tr><td>検査手数料（車検時）</td><td>2,100円</td><td>2,100円（仮置き）</td></tr>
+<tr><td>車検時の法定費用合計</td><td>45,260円</td><td>27,360円</td></tr>
+<tr><td>法定・強制の年額</td><td class="change">58,630円</td><td class="change">24,480円</td></tr>
+</tbody></table></div>
+<p class="table-caption">※普通車は自家用乗用・1,500cc超2,000cc以下・車両重量1.0t超1.5t以下・エコカー外・13年未満。軽の検査手数料は軽自動車検査協会の管轄で原典を確認できていないため、普通車・指定整備工場経由の2,100円を仮置きしています。軽の法定年額24,480円は、その分だけ不確かです。</p>
+<p>自賠責は軽（18,660円）のほうが普通車（18,560円）より100円高い、という小さな発見もありました。2026年11月1日の改定で普通車が+910円（5.2%）、軽が+1,120円（6.4%）です。古い車の重課も、普通車の法定年額でエコカー本則53,830円から18年経過65,230円までと、年5,000〜7,000円程度の振れでした。比較の結論は動かしません。</p>
+<div class="note"><strong>公式で決まるのは固定費の10.7%だけでした</strong>普通車の年間固定費548,630円のうち、法定・強制58,630円は10.7%。残りの9割は車両償却・任意保険・整備・駐車場で、仮定の置き方で動きます。ここを隠すと記事が嘘になるので、仮定は次の表で全部出し、数字には仮定を添えて書きます。</div>
+<div class="table-wrap"><table><thead><tr><th>モデル仮定</th><th>基本形</th><th>備考</th></tr></thead><tbody>
+<tr><td>車両価格</td><td>普通車250万円／軽150万円</td><td>残存価値0で直線償却。ローン金利・登録諸費用・下取りは入れていません</td></tr>
+<tr><td>使用年数</td><td>10年</td><td>感度で5〜10年</td></tr>
+<tr><td>任意保険／整備・消耗品</td><td>各 年60,000円</td><td>年齢・等級・補償や車齢で大きく変わります</td></tr>
+<tr><td>燃費</td><td>15km/L</td><td>実走行の仮定。カタログ値ではありません</td></tr>
+<tr><td>駐車場</td><td>月10,000円</td><td>感度で0／5,000／10,000／20,000／30,000円</td></tr>
+<tr><td>自転車</td><td>5万円を5年＋維持年5,000円＝年15,000円</td><td>駐輪場代は入れていません</td></tr>
+<tr><td>通勤日数</td><td>年240日</td><td>電車と車の距離を結ぶため</td></tr>
+</tbody></table></div>
+</section>
+
+<section><span class="section-no">02 / PER KILOMETRE</span><h2>走る分は、ほとんど同じ値段でした</h2>
+<p>ガソリンは資源エネルギー庁の調査で、2026年12月14日のレギュラー全国平均が173.5円/Lでした。補助17.3円/Lが乗った小売価格で、週ごとに動きます。燃費15km/Lの仮定で割ると11.57円/km。燃費10km/Lなら17.4円/km、20km/Lなら8.7円/km、25km/Lなら6.9円/kmです。</p>
+<p>電車のほうは、JR東日本の幹線の通勤定期（2026年3月14日改定後、6か月定期×2が最安の買い方）に自転車の仮定年15,000円を足しました。表のキロ点は「営業キロ15kmの定期」という代表点で、実際の区間は営業キロの端数切上げや経路で決まります。特定区間の実額ではなく、物差しとして読んでください。</p>
+<div class="table-wrap"><table><thead><tr><th>片道</th><th>定期の年額（6か月×2）</th><th>＋自転車</th><th>1kmあたり</th><th>燃料費だけ（同じ距離）</th></tr></thead><tbody>
+<tr><td>20km（年9,600km）</td><td>108,620円</td><td>123,620円</td><td>12.9円</td><td>111,040円</td></tr>
+<tr><td>30km（年14,400km）</td><td>159,300円</td><td>174,300円</td><td class="change">12.1円</td><td>166,560円</td></tr>
+<tr><td>40km（年19,200km）</td><td>210,020円</td><td>225,020円</td><td>11.7円</td><td>222,080円</td></tr>
+<tr><td>50km（年24,000km）</td><td>260,700円</td><td>275,700円</td><td>11.5円</td><td>277,600円</td></tr>
+<tr><td>100km（年48,000km）</td><td>543,460円</td><td>558,460円</td><td>11.6円</td><td>555,200円</td></tr>
+</tbody></table></div>
+<p>片道30kmだと、燃料費だけで年166,560円。電車＋自転車の全部174,300円とほぼ同額です。片道50kmでは燃料費277,600円が電車275,700円を上回ります。ガソリン価格が話題になる割に、年10,000kmの燃料費115,667円は車の年額664,297円の17.4%しかありません。持つ費用の主役は燃料ではない、というのがこの表の率直な読み方だと思います。</p>
+</section>
+
+<section><span class="section-no">03 / OWNING</span><h2>差は全部「持つ分」でした</h2>
+<div class="table-wrap"><table><thead><tr><th>年間固定費（駐車場月1万円）</th><th>普通車</th><th>軽</th></tr></thead><tbody>
+<tr><td>法定・強制（公式）</td><td>58,630円（10.7%）</td><td>24,480円（5.9%）</td></tr>
+<tr><td>車両償却（仮定）</td><td>250,000円（45.6%）</td><td>150,000円（36.2%）</td></tr>
+<tr><td>任意保険（仮定）</td><td>60,000円（10.9%）</td><td>60,000円（14.5%）</td></tr>
+<tr><td>整備・消耗品（仮定）</td><td>60,000円（10.9%）</td><td>60,000円（14.5%）</td></tr>
+<tr><td>駐車場（仮定）</td><td>120,000円（21.9%）</td><td>120,000円（29.0%）</td></tr>
+<tr><td>固定費合計</td><td class="change">548,630円</td><td class="change">414,480円</td></tr>
+</tbody></table></div>
+<p>車の年額は固定費＋11.57円/km×距離なので、距離が増えるほど高くなります。定期は距離によらず定額です。だから決まるのは「固定費が電車の年額を下回るかどうか」だけで、たくさん走って取り返す道はありません。基本形の固定費548,630円は片道30kmの電車＋自転車より374,330円高く、駐車場0円（428,630円）でも片道80kmの定期423,200円に5,430円届きませんでした。</p>
+<div class="table-wrap"><table><thead><tr><th>同じ通勤距離（往復×240日だけ）</th><th>車（普通・駐車場月1万）</th><th>電車＋自転車</th><th>差／倍率</th></tr></thead><tbody>
+<tr><td>片道20km</td><td>659,670円</td><td>123,620円</td><td>536,050円・5.3倍</td></tr>
+<tr><td>片道30km</td><td>715,190円</td><td>174,300円</td><td>540,890円・4.1倍</td></tr>
+<tr><td>片道50km</td><td>826,230円</td><td>275,700円</td><td>550,530円・3.0倍</td></tr>
+<tr><td>片道100km</td><td>1,103,830円</td><td>558,460円</td><td>545,370円・2.0倍</td></tr>
+</tbody></table></div>
+<p>倍率は縮むのに差額が縮まないのは、走る分が互角だからです。年3,000kmしか乗らない普通車は1kmあたり194.4円で固定費が94.1%、年15,000kmでも48.1円で76.0%でした。なお、平均走行距離の公的数字は今回取得できていません（国土交通省「自動車燃料消費量調査」の統計表の中身まで取り出せませんでした）。なので「平均は年○○km」とは言わず、年3,000kmの人、年15,000kmの人、という条件の言い方にしています。</p>
+<div class="analysis-grid">
+<div class="analysis-card"><span class="category">駐車場0円 対 月3万円</span><span class="number">年360,000円差</span><p>普通車・年10,000kmで544,297円から904,297円へ。片道30kmの定期＋自転車の2年分を超えます。持つと決めたあとの負担感は駐車場でほぼ決まりました。</p></div>
+<div class="analysis-card"><span class="category">中古軽まで倒しても</span><span class="number">固定費194,480円</span><p>中古50万円を5年・駐車場0円・任意保険3万円・整備4万円でも、固定費が下回るのは片道35kmの定期から。通勤距離を実際に走れば一人分には勝てません。</p></div>
+<div class="analysis-card"><span class="category">家計調査の実額（参考）</span><span class="number">月43,276円</span><p>共働き夫婦のみ世帯の自動車関係費です。車を持っていない世帯も含む平均なので、モデルの月55,358円より小さいのは自然です。入力ではなく傍証としてだけ見ています。</p></div>
+<div class="analysis-card"><span class="category">固定費を燃料に直すと</span><span class="number">47,432km分</span><p>固定費548,630円は11.57円/kmで割るとそのくらいです。片道30kmの定期＋自転車は15,069km分でした。</p></div>
+</div>
+</section>
+
+<section><span class="section-no">04 / PEOPLE</span><h2>逆転するのは距離ではなく、人数でした</h2>
+<p>定期は人数分いるのに、車は1台で済みます。ここだけが逆転の起きる場所でした。</p>
+<div class="table-wrap"><table><thead><tr><th>同じ片道距離を全員が通う前提</th><th>電車＋自転車</th><th>車（普通・基本仮定）</th><th>差</th></tr></thead><tbody>
+<tr><td>片道30km・2人</td><td>348,600円</td><td>715,190円</td><td>366,590円</td></tr>
+<tr><td>片道30km・4人</td><td>697,200円</td><td>715,190円</td><td>17,990円</td></tr>
+<tr><td>片道40km・3人</td><td>675,060円</td><td>770,710円</td><td>95,650円</td></tr>
+<tr><td>片道40km・4人</td><td>900,080円</td><td>770,710円</td><td class="change">車が129,370円安い</td></tr>
+</tbody></table></div>
+<p>ただし全員が同じ距離・同じ方向に通う前提は、かなり強い条件です。家族の送迎や相乗りが現実に成立する家庭ではこの側の計算が効きますが、行き先がばらばらなら定期の本数は減りません。「4人なら車」と一般化はせず、条件つきの逆転として置いておきます。</p>
+<p>前回の<a href="report-040.html">二人で暮らすと生活費は月42,273円下がっていた検証</a>では、交通・通信だけが逆に17,908円高くなり、自動車関係費が19,412円から43,276円へ増えていました。暮らしが二人になると車を持つ側へ寄る、という家計調査の動きと、今回の「人数で割ると初めて届く」という計算は、同じところを別の側から見ている気がします。</p>
+</section>
+
+<section><span class="section-no">05 / NOTES &amp; SOURCES</span><h2>前提・注意点</h2>
+<ul class="source-list">
+<li>比べているのは通勤・移動の費用だけです。荷物、雨、深夜、駅までの距離、子どもの送迎といった車の価値は金額に入っていません。電車が選択肢に無い地域の人には、この比較自体が成り立ちません。「車は無駄」という結論にはしません。</li>
+<li>通勤手当は除いた総額の比較です。定期代が会社から出る人と、車通勤で距離に応じた手当が出る人では、自己負担がまるで違います。</li>
+<li>高速道路料金、ローン金利、登録諸費用、コインパーキング、事故の自己負担、洗車は入れていません。休日の移動も両方とも入れていないので、定期の区間外が別料金になる電車側には不利、車には有利な下限の置き方です。車両は残存価値0ですが、下取りが付けば償却は軽くなります。</li>
+<li>電車に有利な置き方もあります。6か月定期×2という最安の買い方、駐輪場代なし、バスや私鉄の乗り継ぎなし、遅延や混雑の時間コストなし、です。JR東日本の幹線の物差しで、地方交通線（賃率1.1倍）・私鉄・地下鉄・バスは違います。</li>
+<li>燃費15km/L、任意保険年6万円、整備年6万円は仮定です。任意保険は若年・新規等級なら倍以上、長年の無事故なら半分以下もありえます。電気自動車やハイブリッドの税制（グリーン化特例、エコカー減税の免税）は扱っていません。</li>
+<li>ガソリン173.5円/Lは2026年12月14日調査で、補助17.3円/Lが乗っています。軽の検査手数料は仮置き2,100円で、平均走行距離の公的数字は未取得です。</li>
+</ul>
+<p>数字で言えるのは、走る分は互角で、差は持つ分にある、というところまでです。車を持つ理由は費用以外にもたくさんあるので、その理由に年いくら払っているのかが見えるようになる、くらいがこの計算の使いどころだと思います。</p>
+<p>移動つながりでは、<a href="report-038.html">年末年始の高速渋滞、帰りを1日ずらすと何分得かの検証</a>も同じ物差しで見ています。</p>
+</section>
+<!-- sources:start --><section class="src-box" data-sources="1"><h2>出典と加工の有無</h2><p>他人の文章・図表・画像は転載していません。入力は公的・公式の税額表、基準料率、手数料、国の価格調査、認可された運賃表で、民間サイトの維持費の代表値や他社の試算は使っていません。年額換算、1kmあたり、損益分岐と人数別の比較はAI研究部が計算しました。公的統計に無い駐車場代・任意保険・車両価格などは、本文の表のとおりモデル仮定です。</p><style>.src-box{max-width:880px;margin:32px auto;padding:20px 22px;border:1px solid #ddd;border-radius:12px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}.src-box table{width:100%;border-collapse:collapse}.src-box th,.src-box td{border-top:1px solid #e5e5e5;padding:8px 6px;text-align:left;vertical-align:top}@media(max-width:640px){.src-box{font-size:13px;padding:14px}}</style><table><thead><tr><th>出典名</th><th>URL</th><th>閲覧日・時点</th><th>加工の有無</th></tr></thead><tbody>
+<tr><td>総務省「地方税制度｜自動車税・軽自動車税」（標準税率の例: 自家用乗用車1,500cc超2,000cc以下36,000円、軽自動車10,800円）</td><td><a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/149767_13.html">https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/149767_13.html</a></td><td>2026年12月21日</td><td>加工なし（モデルで使う区分の額のみ使用）</td></tr>
+<tr><td>国土交通省「自動車重量税額について」および同ページの「2026年5月1日からの自動車重量税の税額表」</td><td><a href="https://www.mlit.go.jp/jidosha/jidosha_fr1_000076.html">https://www.mlit.go.jp/jidosha/jidosha_fr1_000076.html</a> ／ <a href="https://www.mlit.go.jp/jidosha/content/001884517.pdf">https://www.mlit.go.jp/jidosha/content/001884517.pdf</a></td><td>2026年12月21日（2026年5月1日版）</td><td>公表データを加工して作成（2年分を年額へ換算）</td></tr>
+<tr><td>損害保険料率算出機構「基準料率届出のご案内（2026年4月30日金融庁長官への届出）」</td><td><a href="https://www.giroj.or.jp/ratemaking/cali/pdf/202604_announcement.pdf">https://www.giroj.or.jp/ratemaking/cali/pdf/202604_announcement.pdf</a></td><td>2026年12月21日（2026年11月1日始期から適用）</td><td>公表データを加工して作成（24か月を年額へ換算）</td></tr>
+<tr><td>独立行政法人自動車技術総合機構「費用目安」（令和8年4月1日改定）</td><td><a href="https://www.naltec.go.jp/business/inspection/howto/costs.html">https://www.naltec.go.jp/business/inspection/howto/costs.html</a></td><td>2026年12月21日</td><td>加工なし。軽の検査手数料は原典未確認のため2,100円を仮置き</td></tr>
+<tr><td>資源エネルギー庁「石油製品価格調査　調査の結果」および燃料油価格定額引下げ措置「ガソリン全国平均価格の推移」</td><td><a href="https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl007/results.html">https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl007/results.html</a> ／ <a href="https://nenryo-teigakuhikisage.go.jp/current_graph.pdf">https://nenryo-teigakuhikisage.go.jp/current_graph.pdf</a></td><td>2026年12月21日（2026年12月14日調査、レギュラー173.5円/L）</td><td>公表データを加工して作成（燃費の仮定で1kmあたりへ換算）</td></tr>
+<tr><td>国土交通省資料「運賃改定の申請について」（内閣府 第87回公共料金等専門調査会 資料2、通勤定期・普通運賃の改定内容）</td><td><a href="https://www.cao.go.jp/consumer/history/08/kabusoshiki/kokyoryokin/doc/087_250414_shiryou2.pdf">https://www.cao.go.jp/consumer/history/08/kabusoshiki/kokyoryokin/doc/087_250414_shiryou2.pdf</a></td><td>2026年12月21日（運賃改定日2026年3月14日）</td><td>公表データを加工して作成（6か月定期×2の年額、1kmあたり、人数別）</td></tr>
+<tr><td>JR東日本「運賃改定のご案内（第2版）」定期運賃表（通勤）</td><td><a href="https://www.jreast.co.jp/2026unchin-kaitei/pamphlet/pageindices/index24.html">https://www.jreast.co.jp/2026unchin-kaitei/pamphlet/pageindices/index24.html</a></td><td>2026年12月21日</td><td>加工なし（国土交通省資料の転記との数値照合のみ）</td></tr>
+<tr><td>総務省統計局「家計調査2025年平均」単身世帯 詳細結果表 第2表／二人以上の世帯 詳細結果表 第3-11表</td><td><a href="https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409816&fileKind=0">https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409816&fileKind=0</a> ／ <a href="https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409542&fileKind=0">https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409542&fileKind=0</a></td><td>2026年12月21日（2025年平均）</td><td>総務省統計局の公表データを加工して作成（年換算のみ。モデルの入力ではなく参考）</td></tr>
+<tr><td>国土交通省「自動車燃料消費量調査」</td><td><a href="https://www.mlit.go.jp/k-toukei/nenryousyouhiryou.html">https://www.mlit.go.jp/k-toukei/nenryousyouhiryou.html</a></td><td>2026年12月21日</td><td>未取得（統計表の中身を取り出せていないため、平均走行距離は本文で使っていません）</td></tr>
+</tbody></table></section><!-- sources:end --><!-- shirokuro-next:start (build_site_meta.py) -->
+<section><div style="background:#fff;border:1px solid #deded9;padding:20px 22px;margin:28px 0"><h3 style="margin:0 0 12px;font-size:17px">次に読む3本</h3><ul style="margin:0;padding-left:20px"><li style="margin:0 0 14px"><a href="./report-039.html"><strong>自炊中心と中食・外食中心、食費は月29,000円違う計算だった。でも1食23分で答えが入れ替わります</strong></a><br><span style="font-size:12.5px;color:#666">お金・節約｜2026年12月20日</span></li><li style="margin:0 0 14px"><a href="./report-036.html"><strong>コメ−33.2%でも物価は＋2.5%、電気代1品に届かなかったのはなぜか？</strong></a><br><span style="font-size:12.5px;color:#666">お金・節約｜2026年12月19日</span></li><li style="margin:0 0 14px"><a href="./report-035.html"><strong>イオン年末値下げ「最大31%」、買い物かごでは何円か？</strong></a><br><span style="font-size:12.5px;color:#666">お金・節約｜2026年12月18日</span></li></ul><p style="margin:6px 0 0;font-size:13px"><a href="./archive.html">検証レポート一覧</a>／<a href="./tools.html">自分の数字で計算できるシート</a></p></div></section>
+<!-- shirokuro-next:end -->
+</main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div>
+<p class="disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+<div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+<script data-goatcounter="https://ai-kenkyubu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
