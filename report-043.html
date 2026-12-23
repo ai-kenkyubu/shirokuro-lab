@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="石油ファンヒーターとエアコンの暖房費を、メーカー公式仕様と公的価格で比べました。熱1kWhあたりは定格条件でエアコン8.9円・ファンヒーター15.6円でしたが、エアコンの仕様にある外気温2℃の条件ではエアコンが14.4円まで上がり、差は約8%まで縮みました。電気の単価が第3段階（40.54円/kWh）だと外気2℃では15.98円となり、順序が入れ替わる計算です。灯油は資源エネルギー庁の価格調査（2026年12月14日時点で店頭2,654円/18L）、電気は従量電灯Bの第2段階36.45円/kWhを主単価にしています。"><link rel="canonical" href="https://ai-kenkyubu.com/shirokuro-lab/report-043.html">
+<title>エアコン暖房が安いのは定格の話でした。外気2℃では熱1kWhあたり14.4円、ファンヒーターの15.6円とほぼ並びました｜白黒ラボ</title><style>
+:root{--black:#171717;--gray:#666;--light-gray:#e8e8e5;--bg:#f7f7f5;--white:#fff;--lime:#E8FF47;--green:#405000;--red:#8b3434}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);padding:11px 20px;text-align:center}
+.portal-bar a{color:var(--lime);text-decoration:none;font-size:14px;font-weight:800;letter-spacing:.04em}
+.site-header{background:var(--white);border-bottom:1px solid var(--light-gray)}
+.header-inner{max-width:1080px;margin:auto;padding:20px 24px}
+.logo{font-size:18px;font-weight:900;letter-spacing:.04em;text-decoration:none}
+.logo span{display:block;font-size:10px;color:var(--gray);letter-spacing:.12em;font-weight:600}
+main{max-width:900px;margin:0 auto;padding:42px 24px 80px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.report-label{background:var(--black);color:var(--lime);padding:4px 11px;font-size:11px;font-weight:900;letter-spacing:.12em}
+.category{font-size:12px;color:var(--gray);font-weight:700}
+h1{font-size:clamp(27px,5vw,43px);line-height:1.45;letter-spacing:-.035em;font-weight:900;margin:0 0 24px}
+.lead{color:#555;font-size:15px;line-height:2;margin-bottom:32px}
+.conclusion{background:var(--black);color:var(--white);padding:27px 30px;margin:30px 0 46px;border-left:6px solid var(--lime)}
+.conclusion-label{display:inline-block;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:12px}
+.conclusion p{margin:0;font-size:15px;line-height:2}
+.conclusion strong{color:var(--lime);font-size:21px}
+h2{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.5;margin:0 0 20px}
+h3{font-size:17px;font-weight:900;margin:0 0 12px}
+section{margin:0 0 48px}
+.section-no{display:block;color:#888;font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:5px}
+.section-intro{color:var(--gray);margin:-8px 0 20px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 40px}
+.stat{background:var(--white);border:1px solid var(--light-gray);padding:20px 15px}
+.stat-label{font-size:11px;font-weight:700;color:var(--gray);display:block;margin-bottom:8px}
+.stat-value{display:block;font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;letter-spacing:-.04em}
+.stat-value.fast{color:var(--green)}
+.stat-value.slow{color:var(--red)}
+.stat-note{font-size:11px;color:var(--gray);margin-top:8px}
+.table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--light-gray);margin:18px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;text-align:left}
+th{background:var(--black);color:var(--white);font-weight:800;padding:13px 14px;white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid var(--light-gray);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#f8f8f6}
+td:first-child{font-weight:700}
+.change{font-weight:900}
+.minus{color:var(--green)}
+.plus{color:var(--red)}
+.zero{color:var(--gray)}
+.table-caption{font-size:11px;color:var(--gray);margin-top:8px}
+.result-box{border:1px solid var(--light-gray);background:var(--white);padding:23px;margin:20px 0}
+.result-box.dark{background:var(--black);color:var(--white);border-color:var(--black)}
+.result-box.dark .muted{color:#bbb}
+.highlight{background:var(--lime);color:var(--black);font-weight:900;padding:2px 5px}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.analysis-card{background:var(--white);border:1px solid var(--light-gray);padding:20px}
+.analysis-card .number{font-size:28px;font-weight:900;display:block;margin:8px 0}
+.analysis-card p{font-size:13px;color:#555;margin:0}
+.bar-comparison{margin:20px 0;padding:22px;background:var(--white);border:1px solid var(--light-gray)}
+.bar-row{margin:17px 0}
+.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;margin-bottom:7px}
+.bar-track{height:13px;background:#e8e8e5;overflow:hidden}
+.bar-fill{height:100%;background:var(--black)}
+.bar-fill.lime{background:#b5ca24}
+.bar-fill.red{background:#777}
+.note{background:#ededeb;padding:20px 22px;border-left:4px solid #888;font-size:13px;margin:20px 0}
+.note strong{display:block;margin-bottom:7px}
+.source-list{padding-left:20px;font-size:13px;color:#555}
+.source-list li{margin-bottom:8px}
+footer{background:var(--black);color:#ccc;padding:35px 24px}
+.footer-inner{max-width:900px;margin:auto}
+.footer-logo{color:var(--white);font-weight:900;font-size:17px;margin-bottom:14px}
+.disclaimer{font-size:11px;line-height:1.9;color:#aaa;margin-bottom:20px}
+.copyright{border-top:1px solid #444;padding-top:16px;font-size:11px;color:#888}
+@media (max-width:600px){main{padding:30px 17px 55px}.header-inner{padding:16px 17px}h1{font-size:27px}h2{font-size:21px}.conclusion{padding:22px 19px}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:15px 17px}.stat-value{font-size:27px}.analysis-grid{grid-template-columns:1fr}.result-box{padding:18px}}
+</style><!-- shirokuro-meta:start (build_site_meta.py) -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="AI研究部 白黒ラボ" href="https://ai-kenkyubu.com/shirokuro-lab/feed.xml">
+<meta property="og:title" content="エアコン暖房が安いのは定格の話でした。外気2℃では熱1kWhあたり14.4円、ファンヒーターの15.6円とほぼ並びました｜白黒ラボ">
+<meta property="og:description" content="石油ファンヒーターとエアコンの暖房費を、メーカー公式仕様と公的価格で比べました。熱1kWhあたりは定格条件でエアコン8.9円・ファンヒーター15.6円でしたが、エアコンの仕様にある外気温2℃の条件ではエアコンが14.4円まで上がり、差は約8%まで縮みました。電気の単価が第3段階（40.54円/kWh）だと外気2℃では15.98円となり、順序が入れ替わる計算です。灯油は資源エネルギー庁の価格調査（2026年12月14日時点で店頭2,654円/18L）、電気は従量電灯Bの第2段階36.45円/kWhを主単価にしています。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.com/shirokuro-lab/report-043.html">
+<meta property="og:site_name" content="AI研究部 白黒ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-043.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="670">
+<meta property="og:image:alt" content="エアコン暖房が安いのは定格の話でした。外気2℃では熱1kWhあたり14.4円、ファンヒーターの15.6円とほぼ並びました">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-043.jpg">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-23">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"エアコン暖房が安いのは定格の話でした。外気2℃では熱1kWhあたり14.4円、ファンヒーターの15.6円とほぼ並びました","description":"石油ファンヒーターとエアコンの暖房費を、メーカー公式仕様と公的価格で比べました。熱1kWhあたりは定格条件でエアコン8.9円・ファンヒーター15.6円でしたが、エアコンの仕様にある外気温2℃の条件ではエアコンが14.4円まで上がり、差は約8%まで縮みました。電気の単価が第3段階（40.54円/kWh）だと外気2℃では15.98円となり、順序が入れ替わる計算です。灯油は資源エネルギー庁の価格調査（2026年12月14日時点で店頭2,654円/18L）、電気は従量電灯Bの第2段階36.45円/kWhを主単価にしています。","image":["https://ai-kenkyubu.com/shirokuro-lab/og-report-043.jpg"],"author":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/"},"publisher":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/","logo":{"@type":"ImageObject","url":"https://ai-kenkyubu.com/shirokuro-lab/header.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-kenkyubu.com/shirokuro-lab/report-043.html"},"inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"AI研究部 白黒ラボ","url":"https://ai-kenkyubu.com/shirokuro-lab/"},"datePublished":"2026-12-23","dateModified":"2026-12-23","articleSection":"お金・節約"}</script>
+<!-- shirokuro-meta:end -->
+</head><body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.com/portal/">← AI研究部ポータル TOPへ</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a></div></header>
+<main>
+<div class="report-meta"><span class="report-label">REPORT 043</span><span class="category">#お金・節約</span><span class="category">2026.12.23</span></div>
+<h1>エアコン暖房が安いのは定格の話でした。外気2℃では熱1kWhあたり14.4円、ファンヒーターの15.6円とほぼ並びました</h1>
+<p class="lead">「冬の暖房はエアコンが安い」とよく聞きます。ただ、その比較はたいてい定格の数字で、灯油の今の価格を入れたものはあまり見ません。灯油は2026年12月14日時点で18リットル2,654円（店頭・全国平均）まで上がっています。メーカー公式の仕様表にある数字だけを使って、熱1kWhあたりの値段に割り直してみました。</p>
+<div class="conclusion"><span class="conclusion-label">VERIFICATION RESULT</span>
+<p>熱1kWhあたりのランニングコストは、定格条件ではエアコン<strong>8.9円</strong>、石油ファンヒーター<strong>15.6円</strong>でした。ところがエアコンの仕様表にある「外気温2℃時」の条件では、エアコンは消費電力が880Wから1,340Wへ増え、熱1kWhあたり<span class="highlight">14.4円</span>まで上がります。ファンヒーターとの差は約8%まで縮みました。<br><br>さらに、電気の単価が従量電灯Bの第3段階（40.54円/kWh）になる使い方では、外気2℃のエアコンは15.98円となり、ファンヒーターの15.6円を上回る計算でした。「どちらが安いか」は、外の気温と、その月の電気の使われ方で入れ替わる、というのが今回の結果です。</p></div>
+<div class="stats">
+<div class="stat"><span class="stat-label">熱1kWhあたり（定格）エアコン</span><span class="stat-value fast">8.9円</span><div class="stat-note">暖房能力3.6kW・消費電力880W・36.45円/kWhで計算</div></div>
+<div class="stat"><span class="stat-label">熱1kWhあたり（最大燃焼）ファンヒーター</span><span class="stat-value">15.6円</span><div class="stat-note">灯油0.360L/h・店頭147.4円/L＋燃焼時の電気代込み</div></div>
+<div class="stat"><span class="stat-label">熱1kWhあたり（外気2℃）エアコン</span><span class="stat-value slow">14.4円</span><div class="stat-note">能力3.4kW・消費電力1,340W。定格の約1.6倍の単価に</div></div>
+</div>
+
+<section><span class="section-no">01 / HOW WE COMPARED</span><h2>比べ方は「熱1kWhあたり何円」にそろえました</h2>
+<p>ファンヒーターは灯油、エアコンは電気と、払う相手が違うので、そのままでは比べられません。そこで、どちらの仕様表にも載っている暖房出力（kW）を使い、「1時間に熱を1kWh分出すのに何円かかるか」に割り直しました。機種はどちらも10畳前後が目安のクラスから、メーカー公式の仕様表で数字を確認できたものを1機種ずつ選びました。他社の実測や実験の数字は使っていません。</p>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>石油ファンヒーター</th><th>エアコン</th></tr></thead><tbody>
+<tr><td>使った仕様（メーカー公式）</td><td>木造10畳まで・暖房出力3.70〜0.74kW</td><td>暖房能力3.6kW（0.2〜4.6kW）</td></tr>
+<tr><td>最大／定格の消費</td><td>灯油0.360L/h＋電気129W</td><td>電気880W</td></tr>
+<tr><td>弱い運転の消費</td><td>灯油0.072L/h＋電気62W（出力0.74kW）</td><td>最小165W（能力0.2kW）</td></tr>
+<tr><td>寒い日の条件</td><td>仕様に外気温別の欄なし</td><td>外気2℃時：能力3.4kW・消費電力1,340W</td></tr>
+<tr><td>燃料・電気の単価</td><td>灯油 店頭147.4円/L</td><td>電気 36.45円/kWh（第2段階）</td></tr>
+</tbody></table></div>
+<p class="table-caption">※仕様はダイニチ工業と日立の公式製品ページ（2026年12月23日確認）から。灯油価格は資源エネルギー庁「石油製品価格調査」の2026年12月14日調査分（店頭2,654円/18L）を1リットルあたりに割り直したAI研究部の加工値です。電気単価は東京電力エナジーパートナー従量電灯B（2026年11月1日以降）の第2段階で、燃料費調整額と再エネ賦課金は含めていません。</p>
+</section>
+
+<section><span class="section-no">02 / AT RATED CONDITIONS</span><h2>定格で比べると、差ははっきり出ました</h2>
+<div class="bar-comparison">
+<div class="bar-row"><div class="bar-label"><span>エアコン（定格）熱1kWhあたり</span><span>8.9円</span></div><div class="bar-track"><div class="bar-fill lime" style="width:57%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>エアコン（外気2℃）熱1kWhあたり</span><span>14.4円</span></div><div class="bar-track"><div class="bar-fill red" style="width:92%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>ファンヒーター（最大燃焼）熱1kWhあたり</span><span>15.6円</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>ファンヒーター（最小燃焼）熱1kWhあたり</span><span>17.4円</span></div><div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div></div>
+</div>
+<p class="table-caption">※最小燃焼は出力が小さい分、1時間あたりの金額は12.9円と安くなりますが、熱あたりに割り直すと17.4円と最大燃焼より割高でした。バーの幅は15.6円を100%とした目安です。</p>
+<p>1時間あたりの金額では、ファンヒーター最大燃焼が57.8円（灯油53.1円＋電気4.7円）、エアコン定格が32.1円でした。熱あたりに直すと8.9円対15.6円で、定格条件ではエアコンのほうが約43%低い計算です。灯油を配達で買う場合は1リットル157.7円になるので、ファンヒーターは熱あたり16.6円まで上がります。</p>
+<p>面白かったのは最小燃焼です。ファンヒーターは火力を落とすと1時間の灯油代は10.6円まで下がりますが、出てくる熱も0.74kWまで落ちるので、熱あたりでは17.4円と最大燃焼より割高でした。「弱く長くつける」が熱の単価では必ずしも得にならない、というのは仕様表から出てきた数字です。</p>
+</section>
+
+<section><span class="section-no">03 / WHEN IT GETS COLD</span><h2>外気が2℃まで下がると、エアコンの数字が動きました</h2>
+<p>エアコンの仕様表には、外気温2℃のときの能力と消費電力が別に載っています。この機種では能力が3.6kWから3.4kWへ少し下がり、消費電力は880Wから1,340Wへ約1.5倍に増えます。熱あたりに直すと8.9円から14.4円です。ファンヒーターの仕様には外気温で消費が変わる欄が無く、灯油の燃焼量は室温と設定温度で変わる形なので、寒い日でも熱あたりの単価は（単価自体が変わらなければ）ほぼ同じ位置に残ります。</p>
+<div class="table-wrap"><table><thead><tr><th>条件</th><th>エアコン 熱1kWhあたり</th><th>ファンヒーター 熱1kWhあたり</th><th>差</th></tr></thead><tbody>
+<tr><td>定格条件・電気は第2段階36.45円</td><td class="change">8.9円</td><td>15.6円</td><td>エアコンが約43%低い</td></tr>
+<tr><td>外気2℃・電気は第2段階36.45円</td><td class="change">14.4円</td><td>15.6円</td><td>エアコンが約8%低い</td></tr>
+<tr><td>外気2℃・電気は第3段階40.54円</td><td class="change">16.0円</td><td>15.6円</td><td>ファンヒーターが約2%低い</td></tr>
+<tr><td>定格条件・電気は第3段階40.54円</td><td class="change">9.9円</td><td>15.6円</td><td>エアコンが約37%低い</td></tr>
+</tbody></table></div>
+<p class="table-caption">※従量電灯Bの段階は月の使用量で決まります。第3段階は300kWhを超えた分に付く単価で、その月の使い方によっては暖房の電気がこの単価に乗る場合があります。ファンヒーター側は店頭価格の灯油で固定しています。</p>
+<p>つまり、暖かい日や電気の使用量が少ない月はエアコン側の数字が良く、寒さが厳しく電気も多く使う月は差が消え、条件によっては順序が入れ替わります。どちらか一方の名前を結論に固定できる比較ではありませんでした。</p>
+</section>
+
+<section><span class="section-no">04 / A SEASON IN NUMBERS</span><h2>シーズンの置き方では、こうなりました</h2>
+<p>運転の置き方をそろえたモデルケースも置いておきます。どちらも「その条件のまま8時間×90日（720時間）回し続けた場合」で、実際の家庭の点け方とは違います。数字の大きさを見るための試算です。</p>
+<div class="analysis-grid">
+<div class="analysis-card"><span class="category">ファンヒーター・最大燃焼720時間</span><span class="number">約41,600円</span><p>灯油259.2L分（約38,200円）＋燃焼時の電気92.9kWh分（約3,400円）。18L缶で約14.4缶分です。</p></div>
+<div class="analysis-card"><span class="category">エアコン・定格720時間</span><span class="number">約23,100円</span><p>633.6kWh×36.45円。ファンヒーターのモデルより約18,500円低い計算でした。</p></div>
+<div class="analysis-card"><span class="category">エアコン・外気2℃の条件720時間</span><span class="number">約35,200円</span><p>964.8kWh×36.45円。差は約6,400円まで縮みます。実際には2℃以下の時間がシーズン全部続くわけではありません。</p></div>
+<div class="analysis-card"><span class="category">エアコン・暖房期間消費電力量から</span><span class="number">約23,600円</span><p>仕様表の暖房期間消費電力量647kWh×36.45円。JISの期間条件での公表値をもとにした加工値です。</p></div>
+</div>
+<p>ファンヒーターには、このほかに灯油を買いに行く・配達を頼む手間と、燃焼に伴う換気の必要性があります。エアコンには室外機まわりの条件や、寒冷地向けかどうかという機種選びの条件があります。金額の表に入っていない部分は、暮らし方によって重みが変わるところだと思います。</p>
+</section>
+
+<section><span class="section-no">05 / LIMITS</span><h2>弱いところを正直に書きます</h2>
+<ul class="source-list">
+<li>比べたのは各1機種の公式仕様です。エアコンは寒冷地仕様や上位機種では外気2℃時の消費電力が変わりますし、ファンヒーターも機種で燃料消費量が変わります。すべての製品に当てはまる数字ではありません。</li>
+<li>仕様の消費電力・燃料消費量は試験条件の値で、実際の部屋の断熱、設定温度、点け方では変わります。実測はしていません。</li>
+<li>電気は第2段階36.45円/kWhを主単価にし、燃料費調整額・再エネ賦課金・基本料金を含めていません。実際の請求では毎月の調整額で動きます。灯油も全国平均の店頭価格で、地域差（同じ調査で沖縄は18Lあたり3,010円）があります。</li>
+<li>機器の購入価格、灯油の保管や給油の手間、換気、メンテナンス費用は金額に入れていません。損得の全部ではなく、ランニングコストの熱あたり単価だけを比べた検証です。</li>
+<li>灯油価格は調査時点の値で、12週連続で値上がりしている局面の数字です。価格が下がればファンヒーター側の単価も下がります。</li>
+</ul>
+<p>結局、定格の数字だけならエアコンが熱1kWhあたり8.9円で大きく下でしたが、外気2℃の仕様値では14.4円、電気の単価が第3段階なら16.0円と、ファンヒーターの15.6円と並んだり入れ替わったりしました。「エアコンが安い」は定格条件の話としては合っていて、寒い日の話としては条件次第、というのが一次資料と公式仕様から言える範囲でした。</p>
+</section>
+<!-- sources:start --><section class="src-box" data-sources="1"><h2>出典と加工の有無</h2><p>他人の文章・図表・画像は転載していません。価格は公的調査と電力会社の公式単価、仕様はメーカー公式製品ページから取り直しました。熱1kWhあたりの単価、720時間の試算、比率はすべてAI研究部が計算しました。商標・会社名は対象を指すための記述的な使用で、各社に帰属します。</p><style>.src-box{max-width:880px;margin:32px auto;padding:20px 22px;border:1px solid #ddd;border-radius:12px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}.src-box table{width:100%;border-collapse:collapse}.src-box th,.src-box td{border-top:1px solid #e5e5e5;padding:8px 6px;text-align:left;vertical-align:top}@media(max-width:640px){.src-box{font-size:13px;padding:14px}}</style><table><thead><tr><th>出典名</th><th>URL</th><th>閲覧日・時点</th><th>加工の有無</th></tr></thead><tbody>
+<tr><td>資源エネルギー庁「石油製品価格調査」給油所小売価格調査（灯油 店頭2,654円/18L・配達2,839円/18L、2026年12月14日調査・12月16日公表）</td><td><a href="https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl007/results.html">https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl007/results.html</a></td><td>2026年12月23日</td><td>公表データを加工して作成（1Lあたり単価への換算）</td></tr>
+<tr><td>東京電力エナジーパートナー 従量電灯Bの料金単価（2026年11月1日以降・税込、第1段階29.85円／第2段階36.45円／第3段階40.54円/kWh）を計算例で示す公式解説ページ</td><td><a href="https://kurahiro.tepco.co.jp/living/42307/index.html">https://kurahiro.tepco.co.jp/living/42307/index.html</a></td><td>2026年12月23日</td><td>加工なし（単価のみ。燃料費調整額・再エネ賦課金は含めていない旨を明記）</td></tr>
+<tr><td>ダイニチ工業 家庭用石油ファンヒーター GR TYPE【2026年モデル】仕様表（FW-3726GR：暖房出力3.70〜0.74kW、燃料消費量0.360〜0.072L/h、消費電力 大火力時129W・小火力時62W）</td><td><a href="https://www.dainichi-net.co.jp/products/fanheater/lineup/gr2026/">https://www.dainichi-net.co.jp/products/fanheater/lineup/gr2026/</a></td><td>2026年12月23日</td><td>加工なし（仕様値のみ。熱あたり単価はAI研究部の計算）</td></tr>
+<tr><td>日立グローバルライフソリューションズ ルームエアコン AJシリーズ仕様（RAS-AJ28J：暖房能力3.6kW、消費電力880W、外気温2℃時 能力3.4kW・消費電力1,340W、暖房期間消費電力量647kWh）</td><td><a href="https://kadenfan.hitachi.co.jp/raj/lineup/ajseries_aj_j/spec.html">https://kadenfan.hitachi.co.jp/raj/lineup/ajseries_aj_j/spec.html</a></td><td>2026年12月23日</td><td>加工なし（仕様値のみ。熱あたり単価はAI研究部の計算）</td></tr>
+</tbody></table></section><!-- sources:end --><!-- shirokuro-next:start (build_site_meta.py) -->
+<section><div style="background:#fff;border:1px solid #deded9;padding:20px 22px;margin:28px 0"><h3 style="margin:0 0 12px;font-size:17px">次に読む3本</h3><ul style="margin:0;padding-left:20px"><li style="margin:0 0 14px"><a href="./report-041.html"><strong>走る分は互角でした。ガソリン11.6円/km、定期も12.1円/km。差は全部「持つ分」です</strong></a><br><span style="font-size:12.5px;color:#666">お金・節約｜2026年12月21日</span></li><li style="margin:0 0 14px"><a href="./report-039.html"><strong>自炊中心と中食・外食中心、食費は月29,000円違う計算だった。でも1食23分で答えが入れ替わります</strong></a><br><span style="font-size:12.5px;color:#666">お金・節約｜2026年12月20日</span></li><li style="margin:0 0 14px"><a href="./report-036.html"><strong>コメ−33.2%でも物価は＋2.5%、電気代1品に届かなかったのはなぜか？</strong></a><br><span style="font-size:12.5px;color:#666">お金・節約｜2026年12月19日</span></li></ul><p style="margin:6px 0 0;font-size:13px"><a href="./archive.html">検証レポート一覧</a>／<a href="./tools.html">自分の数字で計算できるシート</a></p></div></section>
+<!-- shirokuro-next:end -->
+</main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div>
+<p class="disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+<div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+<script data-goatcounter="https://ai-kenkyubu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
