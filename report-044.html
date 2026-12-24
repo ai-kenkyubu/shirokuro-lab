@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="トイレットペーパーのシングルとダブルを、メーカー公式の長さと総務省の公的価格で比べました。価格は1000mあたり986円（東京都区部・2026年11月）で1mあたり0.986円。ダブルは2枚重ねのため長さがシングルの約半分（50mと25m）で、使用量調査から作ったモデルでは1人あたり年間約3,070m・約3,027円、同じ長さを使う前提のロール数はシングル61.4本・ダブル122.8本でした。"><link rel="canonical" href="https://ai-kenkyubu.com/shirokuro-lab/report-044.html">
+<title>トイレットペーパー、ダブルは長さが約半分でした。1mあたり0.986円で計算すると、1年のロール数はシングル61本・ダブル123本｜白黒ラボ</title><style>
+:root{--black:#171717;--gray:#666;--light-gray:#e8e8e5;--bg:#f7f7f5;--white:#fff;--lime:#E8FF47;--green:#405000;--red:#8b3434}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);padding:11px 20px;text-align:center}
+.portal-bar a{color:var(--lime);text-decoration:none;font-size:14px;font-weight:800;letter-spacing:.04em}
+.site-header{background:var(--white);border-bottom:1px solid var(--light-gray)}
+.header-inner{max-width:1080px;margin:auto;padding:20px 24px}
+.logo{font-size:18px;font-weight:900;letter-spacing:.04em;text-decoration:none}
+.logo span{display:block;font-size:10px;color:var(--gray);letter-spacing:.12em;font-weight:600}
+main{max-width:900px;margin:0 auto;padding:42px 24px 80px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.report-label{background:var(--black);color:var(--lime);padding:4px 11px;font-size:11px;font-weight:900;letter-spacing:.12em}
+.category{font-size:12px;color:var(--gray);font-weight:700}
+h1{font-size:clamp(27px,5vw,43px);line-height:1.45;letter-spacing:-.035em;font-weight:900;margin:0 0 24px}
+.lead{color:#555;font-size:15px;line-height:2;margin-bottom:32px}
+.conclusion{background:var(--black);color:var(--white);padding:27px 30px;margin:30px 0 46px;border-left:6px solid var(--lime)}
+.conclusion-label{display:inline-block;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:12px}
+.conclusion p{margin:0;font-size:15px;line-height:2}
+.conclusion strong{color:var(--lime);font-size:21px}
+h2{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.5;margin:0 0 20px}
+h3{font-size:17px;font-weight:900;margin:0 0 12px}
+section{margin:0 0 48px}
+.section-no{display:block;color:#888;font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:5px}
+.section-intro{color:var(--gray);margin:-8px 0 20px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 40px}
+.stat{background:var(--white);border:1px solid var(--light-gray);padding:20px 15px}
+.stat-label{font-size:11px;font-weight:700;color:var(--gray);display:block;margin-bottom:8px}
+.stat-value{display:block;font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;letter-spacing:-.04em}
+.stat-value.fast{color:var(--green)}
+.stat-value.slow{color:var(--red)}
+.stat-note{font-size:11px;color:var(--gray);margin-top:8px}
+.table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--light-gray);margin:18px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;text-align:left}
+th{background:var(--black);color:var(--white);font-weight:800;padding:13px 14px;white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid var(--light-gray);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#f8f8f6}
+td:first-child{font-weight:700}
+.change{font-weight:900}
+.minus{color:var(--green)}
+.plus{color:var(--red)}
+.zero{color:var(--gray)}
+.table-caption{font-size:11px;color:var(--gray);margin-top:8px}
+.result-box{border:1px solid var(--light-gray);background:var(--white);padding:23px;margin:20px 0}
+.result-box.dark{background:var(--black);color:var(--white);border-color:var(--black)}
+.result-box.dark .muted{color:#bbb}
+.highlight{background:var(--lime);color:var(--black);font-weight:900;padding:2px 5px}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.analysis-card{background:var(--white);border:1px solid var(--light-gray);padding:20px}
+.analysis-card .number{font-size:28px;font-weight:900;display:block;margin:8px 0}
+.analysis-card p{font-size:13px;color:#555;margin:0}
+.bar-comparison{margin:20px 0;padding:22px;background:var(--white);border:1px solid var(--light-gray)}
+.bar-row{margin:17px 0}
+.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;margin-bottom:7px}
+.bar-track{height:13px;background:#e8e8e5;overflow:hidden}
+.bar-fill{height:100%;background:var(--black)}
+.bar-fill.lime{background:#b5ca24}
+.bar-fill.red{background:#777}
+.note{background:#ededeb;padding:20px 22px;border-left:4px solid #888;font-size:13px;margin:20px 0}
+.note strong{display:block;margin-bottom:7px}
+.source-list{padding-left:20px;font-size:13px;color:#555}
+.source-list li{margin-bottom:8px}
+footer{background:var(--black);color:#ccc;padding:35px 24px}
+.footer-inner{max-width:900px;margin:auto}
+.footer-logo{color:var(--white);font-weight:900;font-size:17px;margin-bottom:14px}
+.disclaimer{font-size:11px;line-height:1.9;color:#aaa;margin-bottom:20px}
+.copyright{border-top:1px solid #444;padding-top:16px;font-size:11px;color:#888}
+@media (max-width:600px){main{padding:30px 17px 55px}.header-inner{padding:16px 17px}h1{font-size:27px}h2{font-size:21px}.conclusion{padding:22px 19px}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:15px 17px}.stat-value{font-size:27px}.analysis-grid{grid-template-columns:1fr}.result-box{padding:18px}}
+</style><!-- shirokuro-meta:start (build_site_meta.py) -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="AI研究部 白黒ラボ" href="https://ai-kenkyubu.com/shirokuro-lab/feed.xml">
+<meta property="og:title" content="トイレットペーパー、ダブルは長さが約半分でした。1mあたり0.986円で計算すると、1年のロール数はシングル61本・ダブル123本｜白黒ラボ">
+<meta property="og:description" content="トイレットペーパーのシングルとダブルを、メーカー公式の長さと総務省の公的価格で比べました。価格は1000mあたり986円（東京都区部・2026年11月）で1mあたり0.986円。ダブルは2枚重ねのため長さがシングルの約半分（50mと25m）で、使用量調査から作ったモデルでは1人あたり年間約3,070m・約3,027円、同じ長さを使う前提のロール数はシングル61.4本・ダブル122.8本でした。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.com/shirokuro-lab/report-044.html">
+<meta property="og:site_name" content="AI研究部 白黒ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-044.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="670">
+<meta property="og:image:alt" content="トイレットペーパー、ダブルは長さが約半分でした。1mあたり0.986円で計算すると、1年のロール数はシングル61本・ダブル123本">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-044.jpg">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:modified_time" content="2026-12-24">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"トイレットペーパー、ダブルは長さが約半分でした。1mあたり0.986円で計算すると、1年のロール数はシングル61本・ダブル123本","description":"トイレットペーパーのシングルとダブルを、メーカー公式の長さと総務省の公的価格で比べました。価格は1000mあたり986円（東京都区部・2026年11月）で1mあたり0.986円。ダブルは2枚重ねのため長さがシングルの約半分（50mと25m）で、使用量調査から作ったモデルでは1人あたり年間約3,070m・約3,027円、同じ長さを使う前提のロール数はシングル61.4本・ダブル122.8本でした。","image":["https://ai-kenkyubu.com/shirokuro-lab/og-report-044.jpg"],"author":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/"},"publisher":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/","logo":{"@type":"ImageObject","url":"https://ai-kenkyubu.com/shirokuro-lab/header.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-kenkyubu.com/shirokuro-lab/report-044.html"},"inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"AI研究部 白黒ラボ","url":"https://ai-kenkyubu.com/shirokuro-lab/"},"datePublished":"2026-12-24","dateModified":"2026-12-24","articleSection":"買い物・スペック"}</script>
+<!-- shirokuro-meta:end -->
+</head><body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.com/portal/">← AI研究部ポータル TOPへ</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a></div></header>
+<main>
+<div class="report-meta"><span class="report-label">REPORT 044</span><span class="category">#買い物・スペック</span><span class="category">2026.12.24</span></div>
+<h1>トイレットペーパー、ダブルは長さが約半分でした。1mあたり0.986円で計算すると、1年のロール数はシングル61本・ダブル123本</h1>
+<p class="lead">トイレットペーパーは、シングルとダブルでどちらが得か、よく話題になります。ただ、比べ方が「1パックの値段」や「1ロールの値段」のままだと、長さの違いが消えてしまいます。総務省の公的統計では、トイレットペーパーの価格は「1000mあたり」で公表されています。今回はその物差しに合わせて、メーカー公式の長さと公的価格だけで割り直してみました。</p>
+<div class="conclusion"><span class="conclusion-label">VERIFICATION RESULT</span>
+<p>メーカー公式の長さでは、ダブルは2枚重ねのため、同じ太さに巻ける長さがシングルの約半分でした（通常品の基準でシングル<strong>50m</strong>・ダブル<strong>25m</strong>）。価格は総務省の小売物価統計調査で1000mあたり<span class="highlight">986円</span>（東京都区部・2026年11月）＝1mあたり0.986円で、前年同月の843円から17.0%上がっていました。<br><br>使用量の調査から作ったモデルでは、1人あたりの使用量は年間約3,070m・約3,027円でした。同じ長さを使う前提でロール数に直すと、シングル（50m）は年間61.4本、ダブル（25m）は年間122.8本で、ダブルは交換の回数が約2倍になる計算です。「どちらが得か」はパックの値段ではなく、1mあたりの値段と、自分の使い方で取る長さがどう変わるかで決まる、というのが今回の結果です。</p></div>
+<div class="stats">
+<div class="stat"><span class="stat-label">1mあたりの価格（公的統計・東京都区部）</span><span class="stat-value fast">0.986円</span><div class="stat-note">1000mあたり986円（2026年11月）。前年同月は0.843円</div></div>
+<div class="stat"><span class="stat-label">1人あたり年間（使用量モデル）</span><span class="stat-value">約3,027円</span><div class="stat-note">年間約3,070m×0.986円。男女平均8.41m/日のモデル</div></div>
+<div class="stat"><span class="stat-label">年間のロール数（同じ長さを使う前提）</span><span class="stat-value slow">61本 / 123本</span><div class="stat-note">シングル50mで61.4本、ダブル25mで122.8本</div></div>
+</div>
+
+<section><span class="section-no">01 / HOW WE COMPARED</span><h2>比べ方は「長さ」にそろえました</h2>
+<p>ダブルは紙を2枚重ねているので、同じ太さのロールに巻ける長さはシングルの約半分になります。メーカー公式の発表でも、長持ちタイプの長さはシングルとダブルでちょうど2倍違いました（3倍長持ちでシングル150m・ダブル75m、2倍長持ちでシングル100m・ダブル50m）。通常品の基準はシングル50m・ダブル25mです。別のメーカーではシングル55m・ダブル30mという表示もあり、ダブルはシングルの約55%でした。ブランドが変わっても「ダブルは長さが約半分」という関係はほぼ同じでした。</p>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>シングル</th><th>ダブル</th></tr></thead><tbody>
+<tr><td>通常品の長さの基準（メーカー公式発表から）</td><td>50m</td><td>25m</td></tr>
+<tr><td>12ロールの総延長（上の基準）</td><td>600m</td><td>300m</td></tr>
+<tr><td>長持ちタイプの例（3倍長持ち・公式発表）</td><td>150m</td><td>75m</td></tr>
+<tr><td>別のメーカーの表示例</td><td>55m</td><td>30m（シングルの約55%）</td></tr>
+<tr><td>1mあたりの価格（公的統計・東京都区部）</td><td colspan="2">0.986円（1000mあたり986円、2026年11月）</td></tr>
+</tbody></table></div>
+<p class="table-caption">※長さは日本製紙クレシアの公式ニュースリリース（2023年9月27日）の長持ちタイプの公表値と、そこから読み取れる通常品の基準（3倍長持ち4ロール＝12ロール分）をもとにしています。価格は総務省統計局「小売物価統計調査（動向編）」の東京都区部・2026年11月分で、1000mあたりの公表値を1mあたりに割り直したAI研究部の加工値です。統計の1000mあたり価格は銘柄をそろえた調査価格で、特定の商品の店頭価格ではありません。</p>
+</section>
+
+<section><span class="section-no">02 / PER METER</span><h2>1mあたりで見ると、価格は1年で17.0%上がっていました</h2>
+<div class="bar-comparison">
+<div class="bar-row"><div class="bar-label"><span>2025年11月 1000mあたり</span><span>843円</span></div><div class="bar-track"><div class="bar-fill lime" style="width:86%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>2026年11月 1000mあたり</span><span>986円</span></div><div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div></div>
+</div>
+<p>公的統計の物差しは最初から「長さあたり」です。1000mあたり843円から986円へ、差は143円、率にして17.0%でした。1mあたりでは0.843円から0.986円です。この物差しで見ると、シングルかダブルかよりも先に、「買うパックに何m入っているか」が金額を決めることが分かります。同じ12ロールでも、シングル50mなら総延長600m、ダブル25mなら300mと、入っている長さは2倍違います。</p>
+</section>
+
+<section><span class="section-no">03 / A YEAR IN NUMBERS</span><h2>1年の使用量に当てはめると、こうなりました</h2>
+<p>使用量は、一般社団法人日本トイレ協会の研究会が実際に巻き取ってもらって測った調査（2019年）を使いました。1回のトイレでの平均使用量は、男性の大便で3.15m、女性の大便で3.52m、小便で1.45mです。調査の前提（男性は大1回、女性は大1回＋小7回）で1日分にすると、男性3.15m、女性13.67m、男女平均で8.41mになりました。</p>
+<div class="analysis-grid">
+<div class="analysis-card"><span class="category">1人あたり年間</span><span class="number">約3,070m・約3,027円</span><p>8.41m×365日＝3,069.65m。0.986円/mを掛けたAI研究部の加工値です。</p></div>
+<div class="analysis-card"><span class="category">シングル50mのロール数</span><span class="number">年間61.4本</span><p>3,069.65m÷50m。12ロール入りでは約5.1パック分です。</p></div>
+<div class="analysis-card"><span class="category">ダブル25mのロール数</span><span class="number">年間122.8本</span><p>3,069.65m÷25m。12ロール入りでは約10.2パック分で、交換回数はシングルの約2倍です。</p></div>
+<div class="analysis-card"><span class="category">4人家族モデル（男女各2人）</span><span class="number">月約995円</span><p>1日33.64m、30日で1,009.2m。年間では12,278.6m・約12,107円でした。</p></div>
+</div>
+<p>ここでのロール数は「シングルでもダブルでも、取る長さが同じ」という前提の計算です。ダブルは厚みがある分、1回に取る長さが短くなる使い方もあり得ます。その場合はダブルのロール数はここより減ります。逆に、長さあたりの金額（0.986円/m）はどちらの巻き方でも同じ物差しで比べられます。</p>
+</section>
+
+<section><span class="section-no">04 / WHEN IT CHANGES</span><h2>条件が変わると、数字はこう動きました</h2>
+<div class="table-wrap"><table><thead><tr><th>条件</th><th>年間の長さ</th><th>年間の金額（0.986円/m）</th><th>シングル50mのロール数</th></tr></thead><tbody>
+<tr><td>男性のみのモデル（3.15m/日）</td><td>1,149.75m</td><td>約1,134円</td><td>23.0本</td></tr>
+<tr><td>男女平均のモデル（8.41m/日）</td><td>3,069.65m</td><td>約3,027円</td><td>61.4本</td></tr>
+<tr><td>女性のみのモデル（13.67m/日）</td><td>4,989.55m</td><td>約4,920円</td><td>99.8本</td></tr>
+<tr><td>価格が2025年11月のままだった場合（男女平均・0.843円/m）</td><td>3,069.65m</td><td>約2,588円</td><td>61.4本</td></tr>
+</tbody></table></div>
+<p class="table-caption">※使用量には個人差が大きく、同じ調査でも最短20cm・最長12mという幅がありました。世帯の人数と性別構成で年間の金額は大きく動きます。長巻きタイプ（例: シングル150m）ではロール数は3分の1になりますが、長さあたりの物差しは変わりません。</p>
+<p>値上がりの影響も見えます。男女平均のモデルでは、価格が前年のままなら年間約2,588円、2026年11月の価格では約3,027円で、差は約439円でした。巻き方を変える前に、価格そのものが1年で17.0%動いていた、というのが公的統計から出てきた数字です。</p>
+</section>
+
+<section><span class="section-no">05 / LIMITS</span><h2>弱いところを正直に書きます</h2>
+<ul class="source-list">
+<li>公的統計の1000mあたり価格は東京都区部の調査価格で、銘柄をそろえた平均的な物差しです。実際に買う商品のパック価格や、地域・店舗・特売での価格とは違います。パック価格を長さで割った1m単価は、買う商品ごとに自分で計算できます。</li>
+<li>使用量モデルは2019年の調査（男性106人・女性34人）の平均値と、調査が置いたトイレ回数の前提で作っています。個人差が非常に大きく、温水洗浄便座の使用状況でも変わります。実測はしていません。</li>
+<li>「同じ長さを使う前提」は単純化です。ダブルで取る長さが短くなる家庭では、ダブルの年間ロール数は本レポートの計算より少なくなります。</li>
+<li>肌ざわり、厚み、吸水性といった使い心地は数字に入れていません。金額と長さだけを比べた検証です。</li>
+<li>長さの基準（シングル50m・ダブル25m）はメーカーで多少違います（55m・30mの例も本文に記載）。すべての製品に当てはまる数字ではありません。</li>
+</ul>
+<p>結局、公的統計の物差しでは価格は「1000mあたり」で、巻き方ではなく長さが基準でした。その物差しではダブルの長さはシングルの約半分で、同じ長さを使う前提では交換回数が約2倍になります。どちらが向いているかは、取る長さの癖と使い心地の好みで変わる部分が残る、というのが一次資料と公式発表から言える範囲でした。</p>
+</section>
+<!-- sources:start --><section class="src-box" data-sources="1"><h2>出典と加工の有無</h2><p>他人の文章・図表・画像は転載していません。価格は公的統計、長さはメーカー公式発表、使用量は業界団体の調査報告から取り直しました。1mあたり単価、年間の長さ・金額・ロール数はすべてAI研究部が計算しました。商標・会社名は対象を指すための記述的な使用で、各社に帰属します。</p><style>.src-box{max-width:880px;margin:32px auto;padding:20px 22px;border:1px solid #ddd;border-radius:12px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}.src-box table{width:100%;border-collapse:collapse}.src-box th,.src-box td{border-top:1px solid #e5e5e5;padding:8px 6px;text-align:left;vertical-align:top}@media(max-width:640px){.src-box{font-size:13px;padding:14px}}</style><table><thead><tr><th>出典名</th><th>URL</th><th>閲覧日・時点</th><th>加工の有無</th></tr></thead><tbody>
+<tr><td>総務省統計局「小売物価統計調査（動向編）主要品目の東京都区部小売価格」（トイレットペーパー 1000mあたり 2026年11月986円・2025年11月843円）※公表値の確認はLIMOの集計記事（総務省公表値をもとに作成）でも照合</td><td><a href="https://www.e-stat.go.jp/statistics/00200571">https://www.e-stat.go.jp/statistics/00200571</a><br><a href="https://limo.media/articles/-/152983?page=2">https://limo.media/articles/-/152983?page=2</a></td><td>2026年12月24日</td><td>公表データを加工して作成（1mあたり単価・年間金額への換算）</td></tr>
+<tr><td>日本製紙クレシア ニュースリリース（2023年9月27日、日本製紙グループ）スコッティ フラワーパック長持ちタイプの長さ（3倍長持ち シングル150m／ダブル75m、2倍長持ち シングル100m／ダブル50m、1.5倍長持ち シングル75m／ダブル37.5m、3倍長持ち4ロール＝12ロール分）</td><td><a href="https://www.nipponpapergroup.com/news/20230927.pdf">https://www.nipponpapergroup.com/news/20230927.pdf</a></td><td>2026年12月24日</td><td>加工なし（公表値のみ。通常品の基準50m／25mは公表値からの読み取り）</td></tr>
+<tr><td>一般社団法人日本トイレ協会 災害用トイレ特別研究会「トイレットペーパー、緊急時に備えて必要な分を必要な分だけ、計画的に備蓄しましょう」（2020年3月5日、2019年9〜11月調査: 1回の平均使用量 男性大3.15m・女性大3.52m・女性小1.45m）</td><td><a href="https://j-toilet.com/wp-content/uploads/2020/03/Toiletpapersusage.pdf">https://j-toilet.com/wp-content/uploads/2020/03/Toiletpapersusage.pdf</a></td><td>2026年12月24日</td><td>公表データを加工して作成（1日・年間使用量モデルへの換算）</td></tr>
+</tbody></table></section><!-- sources:end --><!-- shirokuro-next:start (build_site_meta.py) -->
+<section><div style="background:#fff;border:1px solid #deded9;padding:20px 22px;margin:28px 0"><h3 style="margin:0 0 12px;font-size:17px">次に読む3本</h3><ul style="margin:0;padding-left:20px"><li style="margin:0 0 14px"><a href="./report-037.html"><strong>生ごみ処理機は助成金で元が取れるか？ ごみ袋は最大でも年1,022円だった</strong></a><br><span style="font-size:12.5px;color:#666">買い物・スペック｜2026年12月19日</span></li><li style="margin:0 0 14px"><a href="./report-025.html"><strong>福袋2027は本当に得か？ クーポンとくじの期待値まで全部計算してみた</strong></a><br><span style="font-size:12.5px;color:#666">買い物・スペック｜2026年12月9日</span></li><li style="margin:0 0 14px"><a href="./report-023.html"><strong>ペットボトル水と浄水器、1Lあたりで比べるとどうなるか？ 回収期間まで試算</strong></a><br><span style="font-size:12.5px;color:#666">買い物・スペック｜2026年12月7日</span></li></ul><p style="margin:6px 0 0;font-size:13px"><a href="./archive.html">検証レポート一覧</a>／<a href="./tools.html">自分の数字で計算できるシート</a></p></div></section>
+<!-- shirokuro-next:end -->
+</main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div>
+<p class="disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+<div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+<script data-goatcounter="https://ai-kenkyubu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
