@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NPB公式の2026年・2025年セ・パ公式戦入場者数を分解しました。合計は27,177,247人で前年から+136,961人（+0.5%）の過去最多でしたが、リーグ別ではセ・リーグが−96,218人、パ・リーグが+233,179人。増加分はパの増加からセの減少を引いた残りで、広島東洋1球団の減少−131,806人はセ全体の減少より大きい計算でした。"><link rel="canonical" href="https://ai-kenkyubu.com/shirokuro-lab/report-046.html">
+<meta property="og:title" content="プロ野球2026年の観客2,717万人『過去最多』の中身は、パ・リーグの+23万3,179人とセ・リーグの−9万6,218人でした｜白黒ラボ"><meta property="og:description" content="NPB公式の2026年・2025年セ・パ公式戦入場者数を分解しました。合計は27,177,247人で前年から+136,961人（+0.5%）の過去最多でしたが、リーグ別ではセ・リーグが−96,218人、パ・リーグが+233,179人。増加分はパの増加からセの減少を引いた残りで、広島東洋1球団の減少−131,806人はセ全体の減少より大きい計算でした。"><meta property="og:type" content="article"><meta property="og:url" content="https://ai-kenkyubu.com/shirokuro-lab/report-046.html"><meta property="og:image" content="https://ai-kenkyubu.com/shirokuro-lab/header.webp">
+<title>プロ野球2026年の観客2,717万人『過去最多』の中身は、パ・リーグの+23万3,179人とセ・リーグの−9万6,218人でした｜白黒ラボ</title><style>
+:root{--black:#171717;--gray:#666;--light-gray:#e8e8e5;--bg:#f7f7f5;--white:#fff;--lime:#E8FF47;--green:#405000;--red:#8b3434}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);padding:11px 20px;text-align:center}
+.portal-bar a{color:var(--lime);text-decoration:none;font-size:14px;font-weight:800;letter-spacing:.04em}
+.site-header{background:var(--white);border-bottom:1px solid var(--light-gray)}
+.header-inner{max-width:1080px;margin:auto;padding:20px 24px}
+.logo{font-size:18px;font-weight:900;letter-spacing:.04em;text-decoration:none}
+.logo span{display:block;font-size:10px;color:var(--gray);letter-spacing:.12em;font-weight:600}
+main{max-width:900px;margin:0 auto;padding:42px 24px 80px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.report-label{background:var(--black);color:var(--lime);padding:4px 11px;font-size:11px;font-weight:900;letter-spacing:.12em}
+.category{font-size:12px;color:var(--gray);font-weight:700}
+h1{font-size:clamp(27px,5vw,43px);line-height:1.45;letter-spacing:-.035em;font-weight:900;margin:0 0 24px}
+.lead{color:#555;font-size:15px;line-height:2;margin-bottom:32px}
+.conclusion{background:var(--black);color:var(--white);padding:27px 30px;margin:30px 0 46px;border-left:6px solid var(--lime)}
+.conclusion-label{display:inline-block;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:12px}
+.conclusion p{margin:0;font-size:15px;line-height:2}
+.conclusion strong{color:var(--lime);font-size:21px}
+h2{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.5;margin:0 0 20px}
+h3{font-size:17px;font-weight:900;margin:0 0 12px}
+section{margin:0 0 48px}
+.section-no{display:block;color:#888;font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:5px}
+.section-intro{color:var(--gray);margin:-8px 0 20px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 40px}
+.stat{background:var(--white);border:1px solid var(--light-gray);padding:20px 15px}
+.stat-label{font-size:11px;font-weight:700;color:var(--gray);display:block;margin-bottom:8px}
+.stat-value{display:block;font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;letter-spacing:-.04em}
+.stat-value.fast{color:var(--green)}
+.stat-value.slow{color:var(--red)}
+.stat-note{font-size:11px;color:var(--gray);margin-top:8px}
+.table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--light-gray);margin:18px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;text-align:left}
+th{background:var(--black);color:var(--white);font-weight:800;padding:13px 14px;white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid var(--light-gray);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#f8f8f6}
+td:first-child{font-weight:700}
+.change{font-weight:900}
+.minus{color:var(--green)}
+.plus{color:var(--red)}
+.zero{color:var(--gray)}
+.table-caption{font-size:11px;color:var(--gray);margin-top:8px}
+.result-box{border:1px solid var(--light-gray);background:var(--white);padding:23px;margin:20px 0}
+.result-box.dark{background:var(--black);color:var(--white);border-color:var(--black)}
+.result-box.dark .muted{color:#bbb}
+.highlight{background:var(--lime);color:var(--black);font-weight:900;padding:2px 5px}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.analysis-card{background:var(--white);border:1px solid var(--light-gray);padding:20px}
+.analysis-card .number{font-size:28px;font-weight:900;display:block;margin:8px 0}
+.analysis-card p{font-size:13px;color:#555;margin:0}
+.bar-comparison{margin:20px 0;padding:22px;background:var(--white);border:1px solid var(--light-gray)}
+.bar-row{margin:17px 0}
+.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;margin-bottom:7px}
+.bar-track{height:13px;background:#e8e8e5;overflow:hidden}
+.bar-fill{height:100%;background:var(--black)}
+.bar-fill.lime{background:#b5ca24}
+.bar-fill.red{background:#777}
+.note{background:#ededeb;padding:20px 22px;border-left:4px solid #888;font-size:13px;margin:20px 0}
+.note strong{display:block;margin-bottom:7px}
+.source-list{padding-left:20px;font-size:13px;color:#555}
+.source-list li{margin-bottom:8px}
+footer{background:var(--black);color:#ccc;padding:35px 24px}
+.footer-inner{max-width:900px;margin:auto}
+.footer-logo{color:var(--white);font-weight:900;font-size:17px;margin-bottom:14px}
+.disclaimer{font-size:11px;line-height:1.9;color:#aaa;margin-bottom:20px}
+.copyright{border-top:1px solid #444;padding-top:16px;font-size:11px;color:#888}
+@media (max-width:600px){main{padding:30px 17px 55px}.header-inner{padding:16px 17px}h1{font-size:27px}h2{font-size:21px}.conclusion{padding:22px 19px}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:15px 17px}.stat-value{font-size:27px}.analysis-grid{grid-template-columns:1fr}.result-box{padding:18px}}
+</style></head><body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.com/portal/">← AI研究部ポータル TOPへ</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a></div></header>
+<main>
+<div class="report-meta"><span class="report-label">REPORT 046</span><span class="category">#生活の通説</span><span class="category">2026.12.27</span></div>
+<h1>プロ野球2026年の観客2,717万人『過去最多』の中身は、パ・リーグの+23万3,179人とセ・リーグの−9万6,218人でした</h1>
+<p class="lead">2026年のプロ野球は、セ・パ公式戦の入場者数が3年連続で過去最多になった、と報じられました。では、その「過去最多」の中身はどうなっていたのか。NPB（日本野球機構）公式の2026年と2025年の入場者数ページだけを使い、合計・リーグ別・球団別に分解して、前年との差を割り直しました。使った数字はすべて公式の公表値で、差と比率はAI研究部が計算しています。</p>
+<div class="conclusion"><span class="conclusion-label">VERIFICATION RESULT</span>
+<p>2026年の合計は<span class="highlight">27,177,247人</span>で、2025年の27,040,286人から<strong>+136,961人（+0.5%）</strong>でした。ただ、リーグ別に見るとセ・リーグは14,623,953人で<strong>−96,218人</strong>、パ・リーグは12,553,294人で<strong>+233,179人</strong>でした。<br><br>つまり過去最多の増加分136,961人は、パ・リーグの増加233,179人からセ・リーグの減少96,218人を引いた残りです（233,179−96,218=136,961）。両リーグがそろって伸びたのではなく、パの伸びがセのマイナスを吸収して、全体では過去最多になった、というのが今回の分解結果です。</p></div>
+<div class="stats">
+<div class="stat"><span class="stat-label">両リーグ合計（2026年）</span><span class="stat-value">27,177,247人</span><div class="stat-note">前年差 +136,961人（+0.5%）／858試合・1試合平均31,675人</div></div>
+<div class="stat"><span class="stat-label">セ・リーグ前年差</span><span class="stat-value slow">−96,218人</span><div class="stat-note">14,720,171人 → 14,623,953人（−0.65%）</div></div>
+<div class="stat"><span class="stat-label">パ・リーグ前年差</span><span class="stat-value fast">+233,179人</span><div class="stat-note">12,320,115人 → 12,553,294人（+1.89%）</div></div>
+</div>
+
+<section><span class="section-no">01 / LEAGUE BREAKDOWN</span><h2>リーグ別に分けると、増えた側と減った側が分かれていました</h2>
+<div class="table-wrap"><table><thead><tr><th>区分</th><th>2026年</th><th>2025年</th><th>前年差</th><th>前年比</th></tr></thead><tbody>
+<tr><td>両リーグ合計</td><td>27,177,247人</td><td>27,040,286人</td><td>+136,961人</td><td>+0.5%</td></tr>
+<tr><td>セ・リーグ（429試合）</td><td>14,623,953人</td><td>14,720,171人</td><td>−96,218人</td><td>−0.65%</td></tr>
+<tr><td>パ・リーグ（429試合）</td><td>12,553,294人</td><td>12,320,115人</td><td>+233,179人</td><td>+1.89%</td></tr>
+</tbody></table></div>
+<p class="table-caption">※入場者数と試合数はNPB公式ページの公表値。前年差と前年比はAI研究部が計算しました（前年比は小数第2位を四捨五入）。</p>
+<p>セ・リーグの全体に占める割合は、2025年の54.44%から2026年は53.81%へ下がりました。合計の「過去最多」という見出しだけでは、セが減っていたことは分かりません。</p>
+</section>
+
+<section><span class="section-no">02 / CLUB MOVERS</span><h2>球団別では、広島1球団の減少がセ全体の減少より大きい計算でした</h2>
+<div class="table-wrap"><table><thead><tr><th>球団</th><th>2026年</th><th>2025年</th><th>前年差</th></tr></thead><tbody>
+<tr><td>埼玉西武（パ）</td><td>1,843,507人</td><td>1,732,073人</td><td>+111,434人</td></tr>
+<tr><td>福岡ソフトバンク（パ）</td><td>2,811,356人</td><td>2,717,929人</td><td>+93,427人</td></tr>
+<tr><td>オリックス（パ）</td><td>2,097,252人</td><td>2,057,077人</td><td>+40,175人</td></tr>
+<tr><td>読売（セ）</td><td>2,862,832人</td><td>2,823,050人</td><td>+39,782人</td></tr>
+<tr><td>阪神（セ）</td><td>2,998,391人</td><td>2,962,268人</td><td>+36,123人</td></tr>
+<tr><td>中日（セ）</td><td>2,533,782人</td><td>2,520,832人</td><td>+12,950人</td></tr>
+<tr><td>北海道日本ハム（パ）</td><td>2,241,242人</td><td>2,232,364人</td><td>+8,878人</td></tr>
+<tr><td>千葉ロッテ（パ）</td><td>1,866,074人</td><td>1,873,323人</td><td>−7,249人</td></tr>
+<tr><td>東北楽天（パ）</td><td>1,693,863人</td><td>1,707,349人</td><td>−13,486人</td></tr>
+<tr><td>東京ヤクルト（セ）</td><td>1,987,529人</td><td>2,011,972人</td><td>−24,443人</td></tr>
+<tr><td>横浜DeNA（セ）</td><td>2,331,587人</td><td>2,360,411人</td><td>−28,824人</td></tr>
+<tr><td>広島東洋（セ）</td><td>1,909,832人</td><td>2,041,638人</td><td>−131,806人</td></tr>
+</tbody></table></div>
+<p class="table-caption">※球団別の入場者数は主催試合の合計です。主催試合数は球団により71〜72試合で、前年と異なる球団もあります（例：埼玉西武は2025年71試合→2026年72試合、広島東洋は72試合→71試合）。前年差はAI研究部の計算です。</p>
+<p>増えた側の中心は埼玉西武（+111,434人）と福岡ソフトバンク（+93,427人）で、2球団の増加合計+204,861人はパ・リーグ全体の増加（+233,179人）の約88%でした。減った側では広島東洋の−131,806人が突出していて、セ・リーグ全体の減少（−96,218人）を1球団で上回ります。セの他の球団は、読売・阪神・中日が増えていました。</p>
+</section>
+
+<section><span class="section-no">03 / PER GAME AND GAP</span><h2>1試合平均とリーグ間格差で見ると、こう動いていました</h2>
+<div class="analysis-grid">
+<div class="analysis-card"><span class="category">1試合平均・合計</span><span class="number">31,515人 → 31,675人（+160人）</span><p>試合数は両年とも858試合で同じです。合計の増加は試合数が増えたためではありません。</p></div>
+<div class="analysis-card"><span class="category">1試合平均・セ／パ</span><span class="number">セ −225人／パ +544人</span><p>セは34,313人→34,088人、パは28,718人→29,262人。1試合単位でも、セの微減とパの増加という対照は同じでした。</p></div>
+<div class="analysis-card"><span class="category">リーグ間格差</span><span class="number">2,400,056人 → 2,070,659人</span><p>セとパの差は329,397人縮みました。セが減ってパが増えた結果、差は2年続けて200万人台の前半へ寄っています。</p></div>
+<div class="analysis-card"><span class="category">増加分の寄与</span><span class="number">パ +233,179人 − セ 96,218人 = +136,961人</span><p>過去最多の増加分は、この引き算そのものです。パの増加がセの減少の約2.4倍あった計算でした。</p></div>
+</div>
+</section>
+
+<section><span class="section-no">04 / LIMITS</span><h2>注意点と、数字の置かれている範囲</h2>
+<ul class="source-list">
+<li>対象はセ・パ公式戦のみです。クライマックスシリーズと日本シリーズの入場者数は含まれていません。</li>
+<li>「3年連続で過去最多」はNPBの発表に基づく表現です。このページで検算したのは2026年と2025年の2年分の分解で、2024年以前の各年との比較はしていません。</li>
+<li>球団別の数字は主催試合の合計で、主催試合数が前年と1試合違う球団があります。1試合平均で見た順位は合計とは入れ替わる場合があります。</li>
+<li>増減の理由（順位、天候、球場の改修など）はこの数字だけでは分かりません。ここでは理由には踏み込まず、増減の内訳だけを置いています。</li>
+<li>入場者数はNPBの実数発表の公表値です。発表後に訂正が入った場合は、公式ページの値が正となります。</li>
+</ul>
+<p>結局、2026年の「3年連続過去最多」は、合計では+136,961人（+0.5%）の更新でしたが、中身はパ・リーグの+233,179人とセ・リーグの−96,218人の綱引きでした。合計の見出しとリーグ別の実態は、同じ公式の数字でも見え方が変わる、というのが今回の分解で残った点です。</p>
+</section>
+<!-- sources:start --><section class="src-box" data-sources="1"><h2>出典と加工の有無</h2><p>他人の文章・図表・画像は転載していません。入場者数はNPB公式ページの公表値を使い、前年差・前年比・リーグ間格差・寄与の分解はすべてAI研究部が計算しました。球団名・リーグ名は対象を指すための記述的な使用で、各団体に帰属します。</p><style>.src-box{max-width:880px;margin:32px auto;padding:20px 22px;border:1px solid #ddd;border-radius:12px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}.src-box table{width:100%;border-collapse:collapse}.src-box th,.src-box td{border-top:1px solid #e5e5e5;padding:8px 6px;text-align:left;vertical-align:top}@media(max-width:640px){.src-box{font-size:13px;padding:14px}}</style><table><thead><tr><th>出典名</th><th>URL</th><th>閲覧日・時点</th><th>加工の有無</th></tr></thead><tbody>
+<tr><td>「2026年 セ・パ公式戦 入場者数」（公式戦全日程終了、合計27,177,247人・858試合、リーグ別・球団別の入場者数）／一般社団法人日本野球機構（NPB）</td><td><a href="https://npb.jp/statistics/attendance.html">https://npb.jp/statistics/attendance.html</a></td><td>2026年12月27日</td><td>公表データを加工して作成（前年差・前年比・格差・寄与の分解）</td></tr>
+<tr><td>「2025年 セ・パ公式戦 入場者数」（公式戦全日程終了、合計27,040,286人・858試合、リーグ別・球団別の入場者数）／一般社団法人日本野球機構（NPB）</td><td><a href="https://npb.jp/statistics/2025/attendance.html">https://npb.jp/statistics/2025/attendance.html</a></td><td>2026年12月27日</td><td>公表データを加工して作成（前年差・前年比・格差・寄与の分解）</td></tr>
+</tbody></table></section><!-- sources:end --></main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div>
+<p class="disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+<div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+</body></html>
