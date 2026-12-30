@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="東海道新幹線の種別差をJR東海ツアーズ公式表で比べました。東京〜新大阪の指定席はのぞみ14,720円・ひかり／こだま14,400円で差額320円、短縮は対ひかり約30分（1分あたり約10.7円）・対こだま約90分（約3.6円）。東京〜名古屋でも約10.5円／約3.5円でした。"><link rel="canonical" href="https://ai-kenkyubu.com/shirokuro-lab/report-049.html">
+<title>東京〜新大阪、のぞみの追加320円は何分の短縮だったか（ひかり比約30分・こだま比約90分）｜白黒ラボ</title><style>
+:root{--black:#171717;--gray:#666;--light-gray:#e8e8e5;--bg:#f7f7f5;--white:#fff;--lime:#E8FF47;--green:#405000;--red:#8b3434}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);padding:11px 20px;text-align:center}
+.portal-bar a{color:var(--lime);text-decoration:none;font-size:14px;font-weight:800;letter-spacing:.04em}
+.site-header{background:var(--white);border-bottom:1px solid var(--light-gray)}
+.header-inner{max-width:1080px;margin:auto;padding:20px 24px}
+.logo{font-size:18px;font-weight:900;letter-spacing:.04em;text-decoration:none}
+.logo span{display:block;font-size:10px;color:var(--gray);letter-spacing:.12em;font-weight:600}
+main{max-width:900px;margin:0 auto;padding:42px 24px 80px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.report-label{background:var(--black);color:var(--lime);padding:4px 11px;font-size:11px;font-weight:900;letter-spacing:.12em}
+.category{font-size:12px;color:var(--gray);font-weight:700}
+h1{font-size:clamp(27px,5vw,43px);line-height:1.45;letter-spacing:-.035em;font-weight:900;margin:0 0 24px}
+.lead{color:#555;font-size:15px;line-height:2;margin-bottom:32px}
+.conclusion{background:var(--black);color:var(--white);padding:27px 30px;margin:30px 0 46px;border-left:6px solid var(--lime)}
+.conclusion-label{display:inline-block;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:12px}
+.conclusion p{margin:0;font-size:15px;line-height:2}
+.conclusion strong{color:var(--lime);font-size:21px}
+h2{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.5;margin:0 0 20px}
+h3{font-size:17px;font-weight:900;margin:0 0 12px}
+section{margin:0 0 48px}
+.section-no{display:block;color:#888;font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:5px}
+.section-intro{color:var(--gray);margin:-8px 0 20px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 40px}
+.stat{background:var(--white);border:1px solid var(--light-gray);padding:20px 15px}
+.stat-label{font-size:11px;font-weight:700;color:var(--gray);display:block;margin-bottom:8px}
+.stat-value{display:block;font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;letter-spacing:-.04em}
+.stat-value.fast{color:var(--green)}
+.stat-value.slow{color:var(--red)}
+.stat-note{font-size:11px;color:var(--gray);margin-top:8px}
+.table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--light-gray);margin:18px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;text-align:left}
+th{background:var(--black);color:var(--white);font-weight:800;padding:13px 14px;white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid var(--light-gray);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#f8f8f6}
+td:first-child{font-weight:700}
+.change{font-weight:900}
+.minus{color:var(--green)}
+.plus{color:var(--red)}
+.zero{color:var(--gray)}
+.table-caption{font-size:11px;color:var(--gray);margin-top:8px}
+.result-box{border:1px solid var(--light-gray);background:var(--white);padding:23px;margin:20px 0}
+.result-box.dark{background:var(--black);color:var(--white);border-color:var(--black)}
+.result-box.dark .muted{color:#bbb}
+.highlight{background:var(--lime);color:var(--black);font-weight:900;padding:2px 5px}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.analysis-card{background:var(--white);border:1px solid var(--light-gray);padding:20px}
+.analysis-card .number{font-size:28px;font-weight:900;display:block;margin:8px 0}
+.analysis-card p{font-size:13px;color:#555;margin:0}
+.bar-comparison{margin:20px 0;padding:22px;background:var(--white);border:1px solid var(--light-gray)}
+.bar-row{margin:17px 0}
+.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;margin-bottom:7px}
+.bar-track{height:13px;background:#e8e8e5;overflow:hidden}
+.bar-fill{height:100%;background:var(--black)}
+.bar-fill.lime{background:#b5ca24}
+.bar-fill.red{background:#777}
+.note{background:#ededeb;padding:20px 22px;border-left:4px solid #888;font-size:13px;margin:20px 0}
+.note strong{display:block;margin-bottom:7px}
+.source-list{padding-left:20px;font-size:13px;color:#555}
+.source-list li{margin-bottom:8px}
+footer{background:var(--black);color:#ccc;padding:35px 24px}
+.footer-inner{max-width:900px;margin:auto}
+.footer-logo{color:var(--white);font-weight:900;font-size:17px;margin-bottom:14px}
+.disclaimer{font-size:11px;line-height:1.9;color:#aaa;margin-bottom:20px}
+.copyright{border-top:1px solid #444;padding-top:16px;font-size:11px;color:#888}
+@media (max-width:600px){main{padding:30px 17px 55px}.header-inner{padding:16px 17px}h1{font-size:27px}h2{font-size:21px}.conclusion{padding:22px 19px}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:15px 17px}.stat-value{font-size:27px}.analysis-grid{grid-template-columns:1fr}.result-box{padding:18px}}
+</style><!-- shirokuro-meta:start (build_site_meta.py) -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="AI研究部 白黒ラボ" href="https://ai-kenkyubu.com/shirokuro-lab/feed.xml">
+<meta property="og:title" content="東京〜新大阪、のぞみの追加320円は何分の短縮だったか（ひかり比約30分・こだま比約90分）｜白黒ラボ">
+<meta property="og:description" content="東海道新幹線の種別差をJR東海ツアーズ公式表で比べました。東京〜新大阪の指定席はのぞみ14,720円・ひかり／こだま14,400円で差額320円、短縮は対ひかり約30分（1分あたり約10.7円）・対こだま約90分（約3.6円）。東京〜名古屋でも約10.5円／約3.5円でした。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.com/shirokuro-lab/report-049.html">
+<meta property="og:site_name" content="AI研究部 白黒ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-049.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="670">
+<meta property="og:image:alt" content="東京〜新大阪、のぞみの追加320円は何分の短縮だったか（ひかり比約30分・こだま比約90分）">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-049.jpg">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-30">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"東京〜新大阪、のぞみの追加320円は何分の短縮だったか（ひかり比約30分・こだま比約90分）","description":"東海道新幹線の種別差をJR東海ツアーズ公式表で比べました。東京〜新大阪の指定席はのぞみ14,720円・ひかり／こだま14,400円で差額320円、短縮は対ひかり約30分（1分あたり約10.7円）・対こだま約90分（約3.6円）。東京〜名古屋でも約10.5円／約3.5円でした。","image":["https://ai-kenkyubu.com/shirokuro-lab/og-report-049.jpg"],"author":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/"},"publisher":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/","logo":{"@type":"ImageObject","url":"https://ai-kenkyubu.com/shirokuro-lab/header.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-kenkyubu.com/shirokuro-lab/report-049.html"},"inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"AI研究部 白黒ラボ","url":"https://ai-kenkyubu.com/shirokuro-lab/"},"datePublished":"2026-12-30","dateModified":"2026-12-30","articleSection":"時間・タイパ"}</script>
+<!-- shirokuro-meta:end -->
+</head><body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.com/portal/">← AI研究部ポータル TOPへ</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a></div></header>
+<main>
+<div class="report-meta"><span class="report-label">REPORT 049</span><span class="category">#時間・タイパ</span><span class="category">2026.12.30</span></div>
+<h1>東京〜新大阪、のぞみの追加320円は何分の短縮だったか（ひかり比約30分・こだま比約90分）</h1>
+<p class="lead">東海道新幹線の「のぞみ」は、「ひかり」「こだま」より指定席料金が少し高い分、所要時間が短くなっています。その差額と時間差を、JR東海ツアーズの公式比較表（普通車指定席・通常期・片道）の数字だけで割り直しました。ページ制作はChatGPTの原稿を土台に、見出し・出典欄・OGPを親元が整えたものです。</p>
+<div class="conclusion"><span class="conclusion-label">VERIFICATION RESULT</span>
+<p>東京〜新大阪では、のぞみ<span class="highlight">14,720円・約2時間30分</span>、ひかり<span class="highlight">14,400円・約3時間</span>、こだま<span class="highlight">14,400円・約4時間</span>でした。差額は<strong>320円</strong>で、短縮は対ひかり<strong>約30分（1分あたり約10.7円）</strong>、対こだま<strong>約90分（約3.6円）</strong>です。<br><br>ひかり・こだまの間は指定席料金が同額で、差は時間だけ（約60分）でした。</p></div>
+<section><span class="section-no">01 / TOKYO - SHIN-OSAKA</span><h2>東京〜新大阪の公式表を、そのまま並べました</h2>
+<div class="table-wrap"><table><thead><tr><th>種別（普通車指定席・通常期・片道）</th><th>所要時間（公式表の「約」表示）</th><th>料金</th></tr></thead><tbody>
+<tr><td>のぞみ</td><td>約2時間30分（150分として計算）</td><td>14,720円</td></tr>
+<tr><td>ひかり</td><td>約3時間（180分として計算）</td><td>14,400円</td></tr>
+<tr><td>こだま</td><td>約4時間（240分として計算）</td><td>14,400円</td></tr>
+</tbody></table></div>
+<p class="table-caption">※所要時間は列車により異なります。JR東海公式の個別列車案内では、のぞみ53号は東京17:12発→新大阪19:39着の2時間27分で、公式表の「約2時間30分」と近い値でした。</p>
+</section>
+<section><span class="section-no">02 / PER MINUTE</span><h2>差額320円を、短縮した分で割り直しました</h2>
+<div class="table-wrap"><table><thead><tr><th>比べ方</th><th>差額</th><th>短縮</th><th>1分あたり</th></tr></thead><tbody>
+<tr><td>のぞみ vs ひかり（新大阪）</td><td>320円</td><td>約30分</td><td>約10.7円</td></tr>
+<tr><td>のぞみ vs こだま（新大阪）</td><td>320円</td><td>約90分</td><td>約3.6円</td></tr>
+<tr><td>のぞみ vs ひかり（名古屋）</td><td>210円</td><td>約20分</td><td>約10.5円</td></tr>
+<tr><td>のぞみ vs こだま（名古屋）</td><td>210円</td><td>約60分</td><td>約3.5円</td></tr>
+</tbody></table></div>
+<p>計算式は（のぞみの料金 − 相手の料金）÷（相手の所要時間 − のぞみの所要時間）です。往復に広げると、東京〜新大阪の差額は640円、短縮は対ひかり約60分・対こだま約180分になります。区間が名古屋まで短くなっても、1分あたりの値は対ひかり約10.5〜10.7円、対こだま約3.5〜3.6円と近い水準でした。</p>
+</section>
+<section><span class="section-no">03 / SAME PRICE</span><h2>ひかり・こだまは同額で、差は時間だけでした</h2>
+<p>両区間とも、ひかり・こだまの指定席料金は同額でした（新大阪14,400円、名古屋11,090円）。同額どうしの時間差は、東京〜新大阪で約60分、東京〜名古屋で約40分です。なお自由席は、JR東海ツアーズ公式のFAQでも3種別とも同額とされています。そのため今回の差額計算は、差が出る指定席だけで行っています。</p>
+</section>
+<section><span class="section-no">04 / WHEN IT CHANGES</span><h2>条件が変わると、数字はこう動きました</h2>
+<ul class="source-list">
+<li>時期: 指定席料金は最繁忙期・繁忙期・閑散期で変わります。今回の数字は通常期のものです。時期が変わると差額320円・210円自体が動く場合があります。</li>
+<li>列車ごと: 所要時間は公式表の「約」表示です。停車駅の組み合わせや通過待ちで、実際の列車では前後します。</li>
+<li>割引商品: スマートEXの早特や「ぷらっとこだま」のような旅行商品を使うと、通常料金どうしの差額とは前提が変わります。今回の計算には入れていません。</li>
+<li>乗りたい駅: ひかり・こだまだけが停まる駅を使う場合は、時間と料金の比較以前に、停まる列車が限られます。</li>
+</ul>
+</section>
+<section><span class="section-no">05 / LIMITS</span><h2>弱いところを正直に書きます</h2>
+<ul class="source-list">
+<li>所要時間はJR東海ツアーズ公式表の概数（「約」表示）を分に直して計算しています。分単位の正確な列車別比較ではありません。</li>
+<li>「1分あたり約10.7円」は、差額を時間差で割った割り算の結果です。時間の価値そのものを測った数字ではありません。</li>
+<li>本数や乗り換えのしやすさ、座れる可能性といった要素は数字に入れていません。時間と料金だけの検証です。</li>
+</ul>
+<p>結局、公式表の範囲では、のぞみの追加分は東京〜新大阪で320円、その320円で短くなる時間は相手によって約30分と約90分の2通りでした。同じ320円でも、比べる相手で1分あたりの値が約3倍開く、というのが今回の計算の範囲でした。</p>
+</section>
+<!-- sources:start --><section class="src-box" data-sources="1"><h2>出典と加工の有無</h2><p>他人の文章・図表・画像は転載していません。所要時間と料金はJR東海グループ公式の公表値を使い、差額・時間差・1分あたり換算はすべてAI研究部が計算しました。商標・会社名・列車名は対象を指すための記述的な使用で、各社に帰属します。</p><style>.src-box{max-width:880px;margin:32px auto;padding:20px 22px;border:1px solid #ddd;border-radius:12px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}.src-box table{width:100%;border-collapse:collapse}.src-box th,.src-box td{border-top:1px solid #e5e5e5;padding:8px 6px;text-align:left;vertical-align:top}@media(max-width:640px){.src-box{font-size:13px;padding:14px}}</style><table><thead><tr><th>出典名</th><th>URL</th><th>閲覧日・時点</th><th>加工の有無</th></tr></thead><tbody>
+<tr><td>JR東海ツアーズ「東海道新幹線の停車駅まとめ｜のぞみ・ひかり・こだまの選び方とおトクな予約方法」（列車の種類別 所要時間と料金比較表：普通車指定席・通常期）</td><td><a href="https://travel.jr-central.co.jp/plan/tokushu/shinkansen/station/">https://travel.jr-central.co.jp/plan/tokushu/shinkansen/station/</a></td><td>2026年12月30日</td><td>公表データを加工して作成（差額・時間差・1分あたり換算）</td></tr>
+<tr><td>JR東海「のぞみ53号 個別列車案内」（東京17:12発→新大阪19:39着＝2時間27分）</td><td><a href="https://traininfo.jr-central.co.jp/shinkansen/sp/ja/ti07.html?traintype=6&train=53">https://traininfo.jr-central.co.jp/shinkansen/sp/ja/ti07.html?traintype=6&train=53</a></td><td>2026年12月30日</td><td>加工なし（具体列車の実例確認のみ）</td></tr>
+<tr><td>JR東海「東京駅 博多方面（下り）時刻表」</td><td><a href="https://traininfo.jr-central.co.jp/shinkansen/sp/ja/ti06.html?station=1&bound=2">https://traininfo.jr-central.co.jp/shinkansen/sp/ja/ti06.html?station=1&bound=2</a></td><td>2026年12月30日</td><td>加工なし（発車一覧の確認のみ）</td></tr>
+</tbody></table></section><!-- sources:end --><!-- shirokuro-next:start (build_site_meta.py) -->
+<section><div style="background:#fff;border:1px solid #deded9;padding:20px 22px;margin:28px 0"><h3 style="margin:0 0 12px;font-size:17px">次に読む3本</h3><ul style="margin:0;padding-left:20px"><li style="margin:0 0 14px"><a href="./report-045.html"><strong>洗濯乾燥の省エネモード、1回67分長く、電気は270Wh少なかった。週5回で年間290時間と70.2kWhの交換でした</strong></a><br><span style="font-size:12.5px;color:#666">時間・タイパ｜2026年12月26日</span></li><li style="margin:0 0 14px"><a href="./report-038.html"><strong>年末年始の高速渋滞、帰りを1日ずらすと何分得か？ 9か所中5か所は0分だった</strong></a><br><span style="font-size:12.5px;color:#666">時間・タイパ｜2026年12月20日</span></li><li style="margin:0 0 14px"><a href="./report-033.html"><strong>2027年3月JRダイヤ改正、速くなる区間と遅くなる区間はそれぞれ何分か？</strong></a><br><span style="font-size:12.5px;color:#666">時間・タイパ｜2026年12月16日</span></li></ul><p style="margin:6px 0 0;font-size:13px"><a href="./archive.html">検証レポート一覧</a>／<a href="./tools.html">自分の数字で計算できるシート</a></p></div></section>
+<!-- shirokuro-next:end -->
+</main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div>
+<p class="disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+<div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+<script data-goatcounter="https://ai-kenkyubu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
