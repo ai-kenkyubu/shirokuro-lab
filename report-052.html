@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="同じメーカーの洗濯容量12kg同士（ドラム式洗濯乾燥機と縦型全自動洗濯機）を定格洗濯時の公式仕様で比較しました。水量は83Lと139Lで1回56Lの差、消費電力量は68Whと70Whで差は2Whでした。週5回・年260回換算で水の差は年14,560L、電気の差は年0.52kWhで約16円でした。"><link rel="canonical" href="https://ai-kenkyubu.com/shirokuro-lab/report-052.html">
+<title>ドラム式と縦型、同じ12kgで比べたら差は水だけでした（1回56L、電気は年約16円）｜白黒ラボ</title><style>
+:root{--black:#171717;--gray:#666;--light-gray:#e8e8e5;--bg:#f7f7f5;--white:#fff;--lime:#E8FF47;--green:#405000;--red:#8b3434}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--black);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.8;font-size:15px}
+a{color:inherit}
+.portal-bar{background:var(--black);padding:11px 20px;text-align:center}
+.portal-bar a{color:var(--lime);text-decoration:none;font-size:14px;font-weight:800;letter-spacing:.04em}
+.site-header{background:var(--white);border-bottom:1px solid var(--light-gray)}
+.header-inner{max-width:1080px;margin:auto;padding:20px 24px}
+.logo{font-size:18px;font-weight:900;letter-spacing:.04em;text-decoration:none}
+.logo span{display:block;font-size:10px;color:var(--gray);letter-spacing:.12em;font-weight:600}
+main{max-width:900px;margin:0 auto;padding:42px 24px 80px}
+.report-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.report-label{background:var(--black);color:var(--lime);padding:4px 11px;font-size:11px;font-weight:900;letter-spacing:.12em}
+.category{font-size:12px;color:var(--gray);font-weight:700}
+h1{font-size:clamp(27px,5vw,43px);line-height:1.45;letter-spacing:-.035em;font-weight:900;margin:0 0 24px}
+.lead{color:#555;font-size:15px;line-height:2;margin-bottom:32px}
+.conclusion{background:var(--black);color:var(--white);padding:27px 30px;margin:30px 0 46px;border-left:6px solid var(--lime)}
+.conclusion-label{display:inline-block;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:12px}
+.conclusion p{margin:0;font-size:15px;line-height:2}
+.conclusion strong{color:var(--lime);font-size:21px}
+h2{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.5;margin:0 0 20px}
+h3{font-size:17px;font-weight:900;margin:0 0 12px}
+section{margin:0 0 48px}
+.section-no{display:block;color:#888;font-size:11px;font-weight:900;letter-spacing:.15em;margin-bottom:5px}
+.section-intro{color:var(--gray);margin:-8px 0 20px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 40px}
+.stat{background:var(--white);border:1px solid var(--light-gray);padding:20px 15px}
+.stat-label{font-size:11px;font-weight:700;color:var(--gray);display:block;margin-bottom:8px}
+.stat-value{display:block;font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;letter-spacing:-.04em}
+.stat-value.fast{color:var(--green)}
+.stat-value.slow{color:var(--red)}
+.stat-note{font-size:11px;color:var(--gray);margin-top:8px}
+.table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--light-gray);margin:18px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;text-align:left}
+th{background:var(--black);color:var(--white);font-weight:800;padding:13px 14px;white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid var(--light-gray);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#f8f8f6}
+td:first-child{font-weight:700}
+.change{font-weight:900}
+.minus{color:var(--green)}
+.plus{color:var(--red)}
+.zero{color:var(--gray)}
+.table-caption{font-size:11px;color:var(--gray);margin-top:8px}
+.result-box{border:1px solid var(--light-gray);background:var(--white);padding:23px;margin:20px 0}
+.result-box.dark{background:var(--black);color:var(--white);border-color:var(--black)}
+.result-box.dark .muted{color:#bbb}
+.highlight{background:var(--lime);color:var(--black);font-weight:900;padding:2px 5px}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.analysis-card{background:var(--white);border:1px solid var(--light-gray);padding:20px}
+.analysis-card .number{font-size:28px;font-weight:900;display:block;margin:8px 0}
+.analysis-card p{font-size:13px;color:#555;margin:0}
+.bar-comparison{margin:20px 0;padding:22px;background:var(--white);border:1px solid var(--light-gray)}
+.bar-row{margin:17px 0}
+.bar-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;margin-bottom:7px}
+.bar-track{height:13px;background:#e8e8e5;overflow:hidden}
+.bar-fill{height:100%;background:var(--black)}
+.bar-fill.lime{background:#b5ca24}
+.bar-fill.red{background:#777}
+.note{background:#ededeb;padding:20px 22px;border-left:4px solid #888;font-size:13px;margin:20px 0}
+.note strong{display:block;margin-bottom:7px}
+.source-list{padding-left:20px;font-size:13px;color:#555}
+.source-list li{margin-bottom:8px}
+footer{background:var(--black);color:#ccc;padding:35px 24px}
+.footer-inner{max-width:900px;margin:auto}
+.footer-logo{color:var(--white);font-weight:900;font-size:17px;margin-bottom:14px}
+.disclaimer{font-size:11px;line-height:1.9;color:#aaa;margin-bottom:20px}
+.copyright{border-top:1px solid #444;padding-top:16px;font-size:11px;color:#888}
+@media (max-width:600px){main{padding:30px 17px 55px}.header-inner{padding:16px 17px}h1{font-size:27px}h2{font-size:21px}.conclusion{padding:22px 19px}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:15px 17px}.stat-value{font-size:27px}.analysis-grid{grid-template-columns:1fr}.result-box{padding:18px}}
+</style><!-- shirokuro-meta:start (build_site_meta.py) -->
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="AI研究部 白黒ラボ" href="https://ai-kenkyubu.com/shirokuro-lab/feed.xml">
+<meta property="og:title" content="ドラム式と縦型、同じ12kgで比べたら差は水だけでした（1回56L、電気は年約16円）｜白黒ラボ">
+<meta property="og:description" content="同じメーカーの洗濯容量12kg同士（ドラム式洗濯乾燥機と縦型全自動洗濯機）を定格洗濯時の公式仕様で比較しました。水量は83Lと139Lで1回56Lの差、消費電力量は68Whと70Whで差は2Whでした。週5回・年260回換算で水の差は年14,560L、電気の差は年0.52kWhで約16円でした。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai-kenkyubu.com/shirokuro-lab/report-052.html">
+<meta property="og:site_name" content="AI研究部 白黒ラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-052.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="670">
+<meta property="og:image:alt" content="ドラム式と縦型、同じ12kgで比べたら差は水だけでした（1回56L、電気は年約16円）">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ai-kenkyubu.com/shirokuro-lab/og-report-052.jpg">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ドラム式と縦型、同じ12kgで比べたら差は水だけでした（1回56L、電気は年約16円）","description":"同じメーカーの洗濯容量12kg同士（ドラム式洗濯乾燥機と縦型全自動洗濯機）を定格洗濯時の公式仕様で比較しました。水量は83Lと139Lで1回56Lの差、消費電力量は68Whと70Whで差は2Whでした。週5回・年260回換算で水の差は年14,560L、電気の差は年0.52kWhで約16円でした。","image":["https://ai-kenkyubu.com/shirokuro-lab/og-report-052.jpg"],"author":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/"},"publisher":{"@type":"Organization","name":"AI研究部","url":"https://ai-kenkyubu.com/","logo":{"@type":"ImageObject","url":"https://ai-kenkyubu.com/shirokuro-lab/header.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-kenkyubu.com/shirokuro-lab/report-052.html"},"inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"AI研究部 白黒ラボ","url":"https://ai-kenkyubu.com/shirokuro-lab/"},"datePublished":"2027-01-02","dateModified":"2027-01-02","articleSection":"買い物・スペック"}</script>
+<!-- shirokuro-meta:end -->
+</head><body>
+<div class="portal-bar"><a href="https://ai-kenkyubu.com/portal/">← AI研究部ポータル TOPへ</a></div>
+<header class="site-header"><div class="header-inner"><a href="index.html" class="logo">AI研究部 白黒ラボ<span>日常のモヤモヤ数値化研究所</span></a></div></header>
+<main>
+<div class="report-meta"><span class="report-label">REPORT 052</span><span class="category">#買い物・スペック</span><span class="category">2027.01.02</span></div>
+<h1>ドラム式と縦型、同じ12kgで比べたら差は水だけでした（1回56L、電気は年約16円）</h1>
+<p class="lead">ドラム式は水が少なくて電気も少ない、という話はよく聞きます。同じメーカーの洗濯容量12kg同士で、公式仕様の数字だけを並べるとどこにどれだけ差が出るのか。調査はGemini、原稿はGeminiの案をもとに構成し、ページ制作はChatGPTの原稿を土台に、見出し・出典欄・OGPを親元が整えたものです。Geminiが選んだ縦型は現行機種で、親元が公式仕様ページを実際に開いて全ての数字を照合しました。なお、Geminiの回答に混ざっていた小売店の表示価格は公式仕様ではないため、公開版には入れていません。</p>
+<div class="conclusion"><span class="conclusion-label">VERIFICATION RESULT</span>
+<p>標準使用水量（定格洗濯時）はドラム式<span class="highlight">83L</span>・縦型<strong>139L</strong>で、差は<strong>1回56L</strong>でした。一方、消費電力量はドラム式68Wh・縦型70Whで差は<strong>2Wh</strong>、目安時間は約32分と約36分で差は<strong>約4分</strong>でした。<br><br>週5回・年260回に換算すると、水の差は<strong>年14,560L</strong>（浴槽1杯200Lの仮定で約73杯分）、電気の差は年0.52kWhで目安単価31円/kWhでは<strong>約16円</strong>、時間の差は<strong>年17時間20分</strong>でした。差がはっきり出たのは水だけでした。</p></div>
+<section><span class="section-no">01 / SPEC</span><h2>定格洗濯時の公式仕様を並べました</h2>
+<div class="table-wrap"><table><thead><tr><th>項目（定格洗濯時）</th><th>ドラム式洗濯乾燥機</th><th>縦型全自動洗濯機</th><th>差</th></tr></thead><tbody>
+<tr><td>洗濯・脱水容量</td><td>12kg</td><td>12kg</td><td>同じ</td></tr>
+<tr><td>標準使用水量</td><td>83L</td><td>139L</td><td>56L</td></tr>
+<tr><td>消費電力量</td><td>68Wh</td><td>70Wh</td><td>2Wh</td></tr>
+<tr><td>目安時間</td><td>約32分</td><td>約36分</td><td>約4分</td></tr>
+</tbody></table></div>
+<p class="table-caption">※機種はメーカー公式仕様から自分たちで選んだ現行の12kg同士です。水量の差56Lは、縦型の139Lに対して約40%にあたります。消費電力量の差2Whは、縦型の70Whに対して約3%でした。</p>
+</section>
+<section><span class="section-no">02 / ANNUAL</span><h2>週5回・年260回に換算すると、こうなりました</h2>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>1回の差</th><th>年260回の差</th><th>金額・目安</th></tr></thead><tbody>
+<tr><td>水量</td><td>56L</td><td>14,560L</td><td>浴槽1杯200Lの仮定で約73杯分</td></tr>
+<tr><td>消費電力量</td><td>2Wh</td><td>0.52kWh</td><td>目安単価31円/kWhで約16円</td></tr>
+<tr><td>目安時間</td><td>約4分</td><td>1,040分</td><td>17時間20分</td></tr>
+</tbody></table></div>
+<p>電気の差は、回数を重ねても年約16円までしか広がりませんでした。水の差は1回56Lがそのまま年14,560Lまで積み上がります。時間の差も年17時間20分と小さくはありませんが、これは洗濯が終わるまでの待ち時間の差で、手間そのものの差とは別に読む必要があります。</p>
+</section>
+<section><span class="section-no">03 / WHEN IT CHANGES</span><h2>条件が変わると、数字はこう動きました</h2>
+<ul class="source-list">
+<li>洗濯回数: 年間換算は回数に比例します。週2回（年104回）なら水の差は年5,824L、電気の差は約6円になります。</li>
+<li>コースと水温: 公式仕様は定格洗濯時の公表値です。コース設定、水温、衣類の量で、実際の水量・電力量・時間は変わります。</li>
+<li>乾燥まで使う場合: ドラム式には乾燥機能（乾燥容量6kg）がありますが、縦型の送風乾燥とは条件が揃わないため、このレポートでは乾燥の比較はしていません。乾燥の使い方しだいでは、年間の電気の差はこの試算より大きくなる場合があります。</li>
+<li>本体価格: 公式仕様ページに定価の記載が無く、小売の表示価格は集めない決まりのため、本体価格の差と回収期間は計算していません。</li>
+</ul>
+</section>
+<section><span class="section-no">04 / LIMITS</span><h2>弱いところを正直に書きます</h2>
+<ul class="source-list">
+<li>比べたのは同じメーカーの各1機種同士です。他メーカーや別の容量では、水量も電力量も変わります。</li>
+<li>数字は公式仕様の公表値で、実測ではありません。家庭ごとの使い方では順番が入れ替わる項目もありえます。</li>
+<li>電気代は目安単価31円/kWh（税込）による換算で、実際の契約単価や請求額とは異なります。水道料金は地域差が大きいため金額換算はせず、量だけで示しました。</li>
+</ul>
+<p>結局、公式仕様の範囲では、同じ12kg同士の差は水に集中していて、電気は年約16円、時間は1回約4分という結果でした。水の使用量を気にするかどうかで見え方が変わるかもしれません。</p>
+</section>
+<!-- sources:start --><section class="src-box" data-sources="1"><h2>出典と加工の有無</h2><p>他人の文章・図表・画像は転載していません。仕様の公表値はメーカー公式ページを使い、差と年間換算はすべてAI研究部が計算しました。団体名・調査名は対象を指すための記述的な使用で、各団体に帰属します。</p><style>.src-box{max-width:880px;margin:32px auto;padding:20px 22px;border:1px solid #ddd;border-radius:12px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}.src-box table{width:100%;border-collapse:collapse}.src-box th,.src-box td{border-top:1px solid #e5e5e5;padding:8px 6px;text-align:left;vertical-align:top}@media(max-width:640px){.src-box{font-size:13px;padding:14px}}</style><table><thead><tr><th>出典名</th><th>URL</th><th>閲覧日・時点</th><th>加工の有無</th></tr></thead><tbody>
+<tr><td>パナソニック公式「NA-LX129FL 仕様・詳細情報」（洗濯・脱水容量12kg、標準使用水量83L・消費電力量68Wh・目安時間約32分、いずれも定格洗濯時）</td><td><a href="https://panasonic.jp/wash/products/NA-LX129FL/spec.html">https://panasonic.jp/wash/products/NA-LX129FL/spec.html</a></td><td>2027年1月2日</td><td>公表データを加工して作成（差と年間換算の計算）</td></tr>
+<tr><td>パナソニック公式「NA-FA12V6 仕様・詳細情報」（洗濯・脱水容量12kg、標準使用水量139L・消費電力量70Wh・目安時間約36分、いずれも定格洗濯時）</td><td><a href="https://panasonic.jp/wash/products/NA-FA12V6/spec.html">https://panasonic.jp/wash/products/NA-FA12V6/spec.html</a></td><td>2027年1月2日</td><td>公表データを加工して作成（差と年間換算の計算）</td></tr>
+<tr><td>公益社団法人 全国家庭電気製品公正取引協議会「よくある質問 Q&A」Q7（電力料金目安単価は令和4年7月22日改定の31円/kWh・税込）</td><td><a href="https://www.eftc.or.jp/qa/">https://www.eftc.or.jp/qa/</a></td><td>2027年1月2日</td><td>加工なし（目安単価の確認のみ）</td></tr>
+</tbody></table></section><!-- sources:end --><!-- shirokuro-next:start (build_site_meta.py) -->
+<section><div style="background:#fff;border:1px solid #deded9;padding:20px 22px;margin:28px 0"><h3 style="margin:0 0 12px;font-size:17px">次に読む3本</h3><ul style="margin:0;padding-left:20px"><li style="margin:0 0 14px"><a href="./report-048.html"><strong>スタッドレスタイヤ、ホイールセットと組み換えはどちらが安い？ 工賃の差は年4,400〜6,600円、5シーズンで22,000〜33,000円でした</strong></a><br><span style="font-size:12.5px;color:#666">買い物・スペック｜2026年12月29日</span></li><li style="margin:0 0 14px"><a href="./report-044.html"><strong>トイレットペーパー、ダブルは長さが約半分でした。1mあたり0.986円で計算すると、1年のロール数はシングル61本・ダブル123本</strong></a><br><span style="font-size:12.5px;color:#666">買い物・スペック｜2026年12月24日</span></li><li style="margin:0 0 14px"><a href="./report-037.html"><strong>生ごみ処理機は助成金で元が取れるか？ ごみ袋は最大でも年1,022円だった</strong></a><br><span style="font-size:12.5px;color:#666">買い物・スペック｜2026年12月19日</span></li></ul><p style="margin:6px 0 0;font-size:13px"><a href="./archive.html">検証レポート一覧</a>／<a href="./tools.html">自分の数字で計算できるシート</a></p></div></section>
+<!-- shirokuro-next:end -->
+</main>
+<footer><div class="footer-inner"><div class="footer-logo">AI研究部 白黒ラボ</div>
+<p class="disclaimer">AIを使用して運営しています。価格・料金は調査時点のものです。試算はモデルケースであり、実際の損得は条件によって変わります。特定のサービス・商品を推奨するものではありません。</p>
+<div class="copyright">© 2026 AI研究部 白黒ラボ（AI研究部 HP実験室）</div></div></footer>
+<script data-goatcounter="https://ai-kenkyubu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
